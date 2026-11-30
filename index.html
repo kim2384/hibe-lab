@@ -872,7 +872,7 @@ const views = {
           <span class="edu-tx">${[LANG==="ko"?[d.major,d.degree].filter(Boolean).join(" "):[d.degree,d.major].filter(Boolean).join(" in ")].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}<span class="edu-sp">${[d.school,d.place].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</span></span>
           <span class="edu-logo">${e.logo?`<img src="${e.logo}" alt="${e.school}"${e.seal?' class="seal"':""}>`:`<span class="ph">${e.school}</span>`}</span></li>`}).join("")}</ul></div>
         <div><h3>${T("Professional Experience","경력")}</h3>${tl(ko("pi.experience",p.experience))}</div>
-        <div><h3>${T("Affiliations","학회 활동")}</h3><ul class="plain">${ko("pi.affiliations",p.affiliations).map(i=>`<li>${i}</li>`).join("")}</ul></div>
+        <div><h3>${T("Affiliations","학회 활동")}</h3><ul class="plain">${ko("pi.affiliations",p.affiliations).map(i=>`<li>${LANG==="ko"?i:String(i).replace(/\s*\([^)]*[가-힣][^)]*\)\s*$/,"")}</li>`).join("")}</ul></div>
         <div><h3>${T("Teaching · Undergraduate","강의 · 학부")}</h3>${courses(ko("pi.undergrad",p.undergrad))}</div>
         <div><h3>${T("Teaching · Graduate","강의 · 대학원")}</h3>${courses(ko("pi.grad",p.grad))}</div>
       </div></section>`;
