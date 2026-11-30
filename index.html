@@ -860,7 +860,7 @@ const views = {
   pi(){
     const p = SITE.pi;
     const tl = arr => `<ul class="tl">${arr.map(([y,t])=>`<li><span class="y">${y}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
-    const courses = arr => `<ul class="tl">${arr.map(([c,t])=>`<li class="course"><code>${c}</code><span>${esc(t)}</span></li>`).join("")}</ul>`;
+    const courses = arr => `<ul class="tl">${arr.map(([c,t])=>`<li class="course"><code>${c}</code><span>${esc(LANG==="ko"?t:String(t).replace(/\s*\([^)]*[가-힣][^)]*\)\s*$/,""))}</span></li>`).join("")}</ul>`;/* 영문: 괄호 속 국문 과목명 뺌 */
     return `<section class="page wrap">${peopleHead("pi")}
       <div class="pi-head"><div class="photo${p.photo?" has":""}">${p.photo?`<img src="${p.photo}" alt="${p.name}">`:"MK"}</div><div>
         <h2 class="pi-name">${p.name}</h2><p class="pi-role">${ko("pi.role",p.role)}</p>
