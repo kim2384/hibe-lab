@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "source": "Google Scholar (via SerpApi)",
-  "total": 414,
+  "total": 415,
   "h_index": 7,
   "i10_index": 5,
   "articles": [
@@ -66,6 +66,12 @@
       "cites": 2
     },
     {
+      "title": "Sensitivity Analysis of Albedo Assumptions in Urban-Scale Solar Irradiance Simulations",
+      "key": "sensitivityanalysisofalbedoassumptionsinurbanscalesolarirradiancesimulations",
+      "year": "2025",
+      "cites": 1
+    },
+    {
       "title": "Development of mobile app to enable local update on mapping API: Construction sites monitoring through digital twin",
       "key": "developmentofmobileapptoenablelocalupdateonmappingapiconstructionsitesmonitoringthroughdigitaltwin",
       "year": "2023",
@@ -74,12 +80,6 @@
     {
       "title": "Sensitivity analysis of albedo input settings for vertical facades in community-scale solar irradiance simulation",
       "key": "sensitivityanalysisofalbedoinputsettingsforverticalfacadesincommunityscalesolarirradiancesimulation",
-      "year": "2025",
-      "cites": 0
-    },
-    {
-      "title": "Sensitivity Analysis of Albedo Assumptions in Urban-Scale Solar Irradiance Simulations",
-      "key": "sensitivityanalysisofalbedoassumptionsinurbanscalesolarirradiancesimulations",
       "year": "2025",
       "cites": 0
     },
