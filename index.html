@@ -27,6 +27,7 @@ body{margin:0}
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+/* 한글은 어절 단위로 줄바꿈(글자 중간에서 끊지 않음), 문단 끝 한 글자만 남는 줄 방지 (2026-12-03) */html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}p,li,dd{text-wrap:pretty}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav-bg)}
 a{color:var(--teal)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
@@ -794,7 +795,7 @@ const KO = {
     who: ["지원 자격: 혁신에 열정이 있는 학부 3·4학년 학생.","학업 성적: 학부 전체 평점 3.50 / 4.50 이상.","우대 사항(필수 아님): Python, MATLAB 또는 데이터 분석; 영어 능력(논문 작성과 국제 교류); 설계 도구(AutoCAD, SketchUp 등)."],
     should: ["전문가를 꿈꾸는 학생: 지속가능한 건축 분야의 최고 전문가가 되고 싶은 분.","연구자를 꿈꾸는 학생: 학계나 연구기관 진로를 고민하는 분.","성장하는 자세: 새로운 기술을 배우는 데 적극적이고 성장 지향적인 분."],
     perks: ["연구 공간: 207관 336호 연구실의 개인 고성능 워크스테이션과 전용 책상.","연구비 지원: 과제 참여 시 매월 연구 장려금 지급.","국제 교류: 국내외 학술대회 등록비와 출장비 지원."],
-    apply: ["간단한 자기소개 (한글 500자 이내, 영문 100단어 이내).","최근 공식 성적증명서 (PDF)."]
+    apply: ["간단한 자기소개 (한글 500자 이내, 영문 100단어 이내).","최근 공인 성적증명서 (PDF)."]
   }
 };
 
@@ -941,7 +942,7 @@ const views = {
         <div class="af-row"><label>${T("Name","이름")} *<input name="name" required maxlength="60" autocomplete="name"></label><label>${T("Email","이메일")} *<input name="email" type="email" required maxlength="120" autocomplete="email"></label></div>
         <div class="af-row"><label>${T("School / Major / Year","학교·학과·학년")}<input name="aff" maxlength="160"></label><label>${T("Desired program","희망 과정")}<select name="program">${[["Undergraduate RA","학부연구생"],["M.S.","석사"],["Ph.D.","박사"],["Integrated M.S.–Ph.D.","석박통합"],["Postdoc / Other","박사후연구원·기타"]].map(([e,k])=>`<option>${T(e,k)}</option>`).join("")}</select></label></div>
         <label>${T("Brief introduction","간단한 자기소개")} * <small class="af-cnt" id="afCnt"></small><textarea name="intro" rows="7" required></textarea></label>
-        <label>${T("Recent official transcript (PDF, up to 10 MB)","최근 공식 성적증명서 (PDF, 10MB 이하)")} *<input name="pdf" type="file" accept="application/pdf" required></label>
+        <label>${T("Recent official transcript (PDF, up to 10 MB)","최근 공인 성적증명서 (PDF, 10MB 이하)")} *<input name="pdf" type="file" accept="application/pdf" required></label>
         <div id="tsBox"></div><button class="btn-post" type="submit">${T("Send application","지원서 보내기")}</button><p class="af-msg" id="afMsg" role="status"></p></form>`:""}
     </section>`;
   }
@@ -970,7 +971,7 @@ function applyInit(){const f=document.getElementById("applyForm");if(!f)return;l
 /* 지원 메일: 메일 앱을 제목·본문 양식이 채워진 채로 엶 */
 function joinMailto(){const ko=LANG==="ko";
   const sub=ko?"[hibe lab 지원] 이름 / 학교·학과 / 희망 과정":"[hibe lab application] Name / School & Major / Desired program";
-  const body=ko?"교수님 안녕하세요,\n\n1. 자기소개 (500자 이내)\n- 이름:\n- 학교·학과·학년:\n- 희망 과정 (학부연구생/석사/박사/석박통합):\n- 관심 연구 분야:\n- 소개:\n\n2. 최근 공식 성적증명서 (PDF 첨부)\n\n감사합니다.\n"
+  const body=ko?"교수님 안녕하세요,\n\n1. 자기소개 (500자 이내)\n- 이름:\n- 학교·학과·학년:\n- 희망 과정 (학부연구생/석사/박사/석박통합):\n- 관심 연구 분야:\n- 소개:\n\n2. 최근 공인 성적증명서 (PDF 첨부)\n\n감사합니다.\n"
     :"Dear Prof. Kim,\n\n1. Brief introduction (within 100 words)\n- Name:\n- School / Major / Year:\n- Desired program (Undergraduate RA / M.S. / Ph.D. / Integrated):\n- Research interests:\n- About me:\n\n2. Recent official transcript (PDF attached)\n\nBest regards,\n";
   return "mailto:myk127@cau.ac.kr?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);}
 /* 연구비 USD 환산: 1 USD = USD_RATE원 (환율이 바뀌면 이 숫자만 고치면 됨) */
