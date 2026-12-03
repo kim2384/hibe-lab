@@ -58,8 +58,8 @@ const DRAFT_ITEM = {
         date: { type: "string", description: "posts/awards: event or award date YYYY-MM-DD; empty if unknown" },
         title: { type: "string", description: "posts: event name; awards: '<award name>, <event/organizer> (<date>)' in the original language of the certificate; pubs: paper title; projects: English project title" },
         text: { type: "string", description: "posts/awards: 1-4 short lines, e.g. '장소: …\n날짜: …' for events, or who received what for awards" },
-        news: { type: "string", description: "posts/awards: one English news sentence, e.g. 'Kyungmin Kang won the Best Student Paper Award at ALC2026 in Nagoya, Japan'" },
-        newsKo: { type: "string", description: "posts/awards: the same news sentence in Korean" },
+        news: { type: "string", description: "posts/awards: one English news sentence, e.g. 'Kyungmin Kang won the Best Student Paper Award at ALC2026 in Nagoya, Japan' (one person) or 'Three hibe lab students presented at the 2025 KIAEBS Fall Conference' (two or more people: count, no names)" },
+        newsKo: { type: "string", description: "posts/awards: the same news sentence in Korean; two or more people: count, no names (e.g. '연구실 학생 3명이 … 발표')" },
         cat: { type: "string", enum: ["conf", "out", ""], description: "posts only: conf = attended a scientific conference, out = outreach, seminar, lab event or other" },
         pubcat: { type: "string", enum: ["sci", "kci", "intconf", "domconf", ""], description: "pubs only: sci = international journal, kci = Korean journal, intconf = international conference, domconf = Korean conference" },
         year: { type: "string", description: "pubs: publication year" },
@@ -108,6 +108,7 @@ Menus you may choose from: ${allowed.join(", ")}.
 For each entry choose the best menu, then fill only the fields that menu uses and leave all other fields as empty strings.
 Use only what the material or the admin's note says. Leave a field empty rather than guessing; say in each entry's "reason" (one Korean sentence) what is missing.
 Names of lab members in English sentences use 'Given Family' order (e.g. Kyungmin Kang).
+News sentences (news, newsKo): If two or more people are involved, never list their names in news/newsKo; give the number and group instead (e.g. 'Three hibe lab students presented at …', '연구실 학생 3명이 … 발표'; with Prof. Kim: 'Prof. Kim and three students …', '김영수 교수와 학생 3명이 …'). Name a person only when exactly one is involved.
 ${note ? `Admin's note: ${note}` : ""}`;
 
 const origins = (env) => String(env.SITE_ORIGINS || "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -313,7 +314,7 @@ ${entry}
 
 The admin's request: ${ins}
 
-Apply the request. Return in "fields" only the fields you change, each with its full new value; leave everything else out. Keep each field's language: labels that say 국문 or keys ending in Ko are Korean, 영문 fields are English. For a select field, use one of the option values listed in its label. Do not invent facts that are not in the entry or the request. Names of lab members in English sentences use 'Given Family' order.`;
+Apply the request. Return in "fields" only the fields you change, each with its full new value; leave everything else out. Keep each field's language: labels that say 국문 or keys ending in Ko are Korean, 영문 fields are English. For a select field, use one of the option values listed in its label. Do not invent facts that are not in the entry or the request. Names of lab members in English sentences use 'Given Family' order. Whenever you write or translate news or newsKo: If two or more people are involved, never list their names in news/newsKo; give the number and group instead (e.g. 'Three hibe lab students presented at …', '연구실 학생 3명이 … 발표'; with Prof. Kim: 'Prof. Kim and three students …', '김영수 교수와 학생 3명이 …'). Name a person only when exactly one is involved.`;
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "anthropic-beta": "server-side-fallback-2026-07-01", "content-type": "application/json" },
