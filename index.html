@@ -1277,9 +1277,16 @@ function route(){
   if(id==="home"){const feed=document.getElementById("newsFeed"),ALL=newsItems(),PAGE=25;let shown=0;
     const card=(n,x)=>`<button type="button" class="ncard" data-x="${x}"><div class="nimg${n.img?(n.fit==="contain"?"":" "+n.fit):" txt"}">${n.img?`<img src="${n.img}" alt="" loading="lazy" data-v="${esc(n.venue||"")}" onerror="imgFail(this)">`:`<span>${esc(n.venue||"")}</span>`}</div>
       <div class="nbody"><span class="nmeta"><b>${T(...n.c)}</b> · ${newsDate(n.d)}</span><span class="nt">${esc(n.t)}</span></div></button>`;
-    const more=()=>{if(shown>=ALL.length)return;feed.insertAdjacentHTML("beforeend",ALL.slice(shown,shown+PAGE).map((n,k)=>card(n,shown+k)).join(""));shown=Math.min(ALL.length,shown+PAGE);toneGrid(feed);
+    /* 데스크탑(13인치 이상, 1024px+)은 최신순 5행만. 폰·태블릿은 처음 5행, 스크롤하면 5행씩 더 */
+    const DESK=matchMedia("(min-width:1024px)"),ROWS=5,cols=()=>Math.max(1,getComputedStyle(feed).gridTemplateColumns.split(" ").filter(Boolean).length);
+    const draw=()=>{feed.innerHTML="";shown=0;const end=document.getElementById("newsEnd");
+      if(DESK.matches){const n=cols()*ROWS;feed.innerHTML=ALL.slice(0,n).map((c,k)=>card(c,k)).join("");shown=Math.min(ALL.length,n);toneGrid(feed);end.hidden=true;}else more();};
+    let lastCols=0;if(window.homeResize)removeEventListener("resize",window.homeResize);window.homeResize=()=>{if(!document.body.contains(feed))return;const c=DESK.matches?cols():0;if(c!==lastCols){lastCols=c;draw();}};addEventListener("resize",window.homeResize);
+    const more=()=>{if(DESK.matches||shown>=ALL.length)return;const step=cols()*ROWS;feed.insertAdjacentHTML("beforeend",ALL.slice(shown,shown+step).map((n,k)=>card(n,shown+k)).join(""));shown=Math.min(ALL.length,shown+step);toneGrid(feed);
       const end=document.getElementById("newsEnd");end.hidden=shown<ALL.length;end.textContent=T("You're all caught up.","모든 소식을 다 봤습니다.");};
-    more();new IntersectionObserver(es=>{if(es[0].isIntersecting)more();},{rootMargin:"500px"}).observe(document.getElementById("newsSentinel"));
+    lastCols=DESK.matches?cols():0;draw();if(window.homeScroll)removeEventListener("scroll",window.homeScroll);
+    /* 사용자가 스크롤할 때만 다음 5행 (처음 화면에서는 5행 고정) */
+    window.homeScroll=()=>{const st=document.getElementById("newsSentinel");if(!st||!document.body.contains(feed))return;if(st.getBoundingClientRect().top<innerHeight+200)more();};addEventListener("scroll",window.homeScroll,{passive:true});
     feed.onclick=e=>{const b=e.target.closest(".ncard");if(!b)return;const [sec,key]=ALL[+b.dataset.x].go;
       ({awards:openAward,activities:openActivity,projects:openProject,publications:openPub})[sec]?.(key);};}
   if(id==="admin") admRender();
