@@ -1145,7 +1145,11 @@ function openActivity(id){const p=OLD_POSTS.find(x=>x.id===id);if(!p)return;
   openModal(`${galHTML(p.full?.length?p.full:p.imgs,p.caps)}<div class="modal-body"><span class="meta" style="font-size:13px;color:var(--muted)">${p.date?p.date.replaceAll("-",". ")+" · ":""}${esc(actCat(p.cat))}</span><h3 id="mTitle">${esc(p.title)}</h3>${p.text?`<div class="ptext">${esc(p.text)}</div>`:""}</div>`);$mc._full=p.full||p.imgs;$mc._caps=p.caps||[];admModalTools("posts",OLD_POSTS.indexOf(p));}
 /* 스마트폰: 홈 타이틀·부제를 각각 한 줄에 맞춤 (화면 폭에 맞춰 글씨 크기를 줄임) */
 function heroFit(){document.querySelectorAll(".hero h1,.hero .ko").forEach(el=>{el.style.fontSize="";
-  if(Math.min(innerWidth,screen.width||innerWidth)>560)return;const w=el.clientWidth,sw=el.scrollWidth;if(w&&sw>w){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(f*w/sw*10)/10+"px";}});
+  if(Math.min(innerWidth,screen.width||innerWidth)>560)return;
+  /* 영문 타이틀: 긴 줄이 화면 가로의 약 90%를 채우도록 글씨 크기를 늘리거나 줄임 */
+  if(el.classList.contains("t-en")){const cw=el.clientWidth;if(!cw)return;el.style.width="max-content";const tw=el.getBoundingClientRect().width;el.style.width="";
+    const target=Math.min(innerWidth*.9,cw),f=parseFloat(getComputedStyle(el).fontSize);if(tw)el.style.fontSize=Math.floor(f*target/tw*10)/10+"px";return;}
+  const w=el.clientWidth,sw=el.scrollWidth;if(w&&sw>w){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(f*w/sw*10)/10+"px";}});
   /* 부제가 제목보다 커 보이지 않게 */const h=document.querySelector(".hero h1"),k=document.querySelector(".hero .ko");
   if(h&&k&&Math.min(innerWidth,screen.width||innerWidth)<=560){const hf=parseFloat(getComputedStyle(h).fontSize);if(parseFloat(getComputedStyle(k).fontSize)>hf)k.style.fontSize=hf+"px";}}
 addEventListener("resize",heroFit);addEventListener("resize",()=>{const f=document.getElementById("newsFeed");if(f)toneGrid(f);});addEventListener("load",heroFit);document.fonts?.ready.then(heroFit);
