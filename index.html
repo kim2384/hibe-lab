@@ -811,7 +811,7 @@ const $main = document.getElementById("main");
 const $nav = document.getElementById("nav");
 function buildNav(){
   if($lang && $lang.parentNode===$nav) $nav.after($lang);
-  $nav.innerHTML = SITE.nav.map(([id,en,kr]) => `<a href="#${id}" data-id="${id}">${en}</a>`).join("");
+  $nav.innerHTML = SITE.nav.map(([id,en,kr]) => `<a href="#${id==="pi"?peopleTab():id}" data-id="${id}">${en}</a>`).join("");
   $nav.setAttribute("aria-label", "Main menu");
   document.getElementById("menuBtn").textContent = "Menu";
   document.documentElement.lang = LANG;
@@ -1157,6 +1157,8 @@ addEventListener("resize",heroFit);addEventListener("resize",()=>{const f=docume
 let STAT_REF=document.referrer;
 function statHit(id){try{if(!GH_AUTH||id==="admin"||sessionStorage.getItem("hibeGh")||/^(localhost|127\.|\[)/.test(location.hostname)||!navigator.sendBeacon)return;
   navigator.sendBeacon(GH_AUTH+"/hit",JSON.stringify({p:id,r:STAT_REF}));STAT_REF="";}catch(e){}}
+/* People 메뉴: 마지막에 연 탭(P.I./Members)을 기억해 다음에 그 탭으로 열기 */
+function peopleTab(){try{const t=localStorage.getItem("hibe-people");if(t==="pi"||t==="members")return t}catch(e){}return "pi"}
 function route(){
   let id = location.hash.slice(1);
   if(!views[id]) id = "home";
@@ -1165,6 +1167,7 @@ function route(){
   heroFit();
   statHit(id);
   admBar();
+  if(id==="pi"||id==="members"){try{localStorage.setItem("hibe-people",id)}catch(e){}const pa=$nav.querySelector('a[data-id="pi"]');if(pa)pa.setAttribute("href","#"+id);}
   $nav.querySelectorAll("a").forEach(a=>{ if(a.dataset.id===id||(a.dataset.id==="pi"&&id==="members")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $nav.classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false");
   if(id==="publications"){
