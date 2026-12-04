@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) skips dot-folders by default; the Android app
+# needs /.well-known/assetlinks.json to open without a URL bar.
+include:
+  - .well-known
