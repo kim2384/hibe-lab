@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId 'kr.ac.cau.hibe'
-        minSdk 21
+        minSdk 24
         targetSdk 34
         versionCode((System.getenv('APP_VERSION_CODE') ?: '1') as int)
         versionName System.getenv('APP_VERSION_NAME') ?: '1.0'
