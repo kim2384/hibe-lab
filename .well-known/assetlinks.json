@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.ac.cau.hibe",
+      "sha256_cert_fingerprints": [
+        "2B:02:A9:CA:43:4A:35:9D:DE:E4:A2:81:D1:28:4A:DB:B3:38:AE:68:BC:F4:3D:FF:B2:DB:0F:E7:17:9C:BC:12"
+      ]
+    }
+  }
+]

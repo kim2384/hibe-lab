@@ -1,0 +1,51 @@
+name: android-apk
+
+# Builds the unsigned release APK of the Android app (android/) and
+# commits it to the "android-apk-build" branch. The APK is signed
+# afterwards with the lab's keystore, which is never stored in this repo.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Check site HTTPS and assetlinks
+        continue-on-error: true
+        run: |
+          curl -sSI https://hibe.cau.ac.kr/ | head -5 || true
+          curl -sS https://hibe.cau.ac.kr/.well-known/assetlinks.json || true
+      - name: Build unsigned release APK
+        working-directory: android
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: gradle --no-daemon assembleRelease
+      - name: Commit APK to android-apk-build branch
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          mkdir -p /tmp/out && cp "$APK" /tmp/out/hibe-lab-unsigned.apk
+          echo "${GITHUB_SHA} run ${GITHUB_RUN_NUMBER}" > /tmp/out/BUILD.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898869+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan android-apk-build
+          git rm -rf --quiet . && git clean -fdxq
+          cp /tmp/out/* .
+          git add hibe-lab-unsigned.apk BUILD.txt
+          git commit -q -m "APK build ${GITHUB_RUN_NUMBER} from ${GITHUB_SHA}"
+          git push -f origin android-apk-build

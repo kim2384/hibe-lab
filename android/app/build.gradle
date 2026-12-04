@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'kr.ac.cau.hibe'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'kr.ac.cau.hibe'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('APP_VERSION_CODE') ?: '1') as int)
+        versionName System.getenv('APP_VERSION_NAME') ?: '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed outside of CI: the keystore is never in this repository.
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
