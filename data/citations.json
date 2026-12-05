@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-05",
   "source": "Google Scholar (via SerpApi)",
-  "total": 415,
+  "total": 418,
   "h_index": 7,
   "i10_index": 5,
   "articles": [
@@ -9,13 +9,13 @@
       "title": "The effect of lighting environment on task performance in buildings–A review",
       "key": "theeffectoflightingenvironmentontaskperformanceinbuildingsareview",
       "year": "2020",
-      "cites": 249
+      "cites": 251
     },
     {
       "title": "Real-time daylight glare control using a low-cost, window-mounted HDRI sensor",
       "key": "realtimedaylightglarecontrolusingalowcostwindowmountedhdrisensor",
       "year": "2020",
-      "cites": 60
+      "cites": 61
     },
     {
       "title": "Performance evaluation of non-intrusive luminance mapping towards human-centered daylighting control",
