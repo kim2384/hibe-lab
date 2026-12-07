@@ -11,11 +11,11 @@
   "amountNoteKo": "hibe lab 확보 직접비: 2026년·2027년 각 6천만 원 (2028.02까지)",
   "total": "KRW 8,000 Million",
   "descKo": "서울 앵커10 챌린지는 탄소중립 서울을 위한 AI 기반 Net-Zero 플랫폼을 구축합니다. 다섯 개 세부과제(건물, 수송, 탄소포집, 폐기물, 탄소시장)는 따로 떨어진 연구가 아니라 하나의 통합 최적화 플랫폼에 들어가는 입력 모듈로 설계됩니다. 각 세부과제는 부문별 배출량과 기술 성능·비용 변수(에너지 효율, 탄소 감축, CAPEX/OPEX)를 공통 데이터 형식으로 산출합니다. 이 값들이 슈퍼스트럭처 최적화 모델에 들어가 서울의 최소비용 Net-Zero 경로를 도출하고, 그 결과는 다시 S-Map 시각화와 탄소시장 의사결정으로 이어집니다.\n우리 연구실은 서울 온실가스 배출의 68.8%를 차지하는 최대 배출원인 건물 부문(BIPV·그린빌딩)을 맡습니다.\n• S-Map, V-World, 기상청 데이터로 서울 건물·기후 통합 데이터셋을 구축하고, 생성형 AI 도시 증강 모델로 빈 데이터를 보완\n• 도시 규모 일사량 예측을 위한 GPU 가속 물리정보 신경망(PINN) 대리모델 개발\n• 공공건물 태양광 데이터와 연계한 발전량·에너지 자립률·CO₂ 감축량 예측\n• 서울시, SH, 서울에너지공사와 함께 서울시 BIPV 보급 로드맵·정책 가이드라인과 S-Map 연계 GIS 시각화 API 마련",
+  "funderKo": "서울특별시",
   "img": "images/projects/project-1.jpg",
   "more": [
    "images/projects/project-1-overview.jpg"
-  ],
-  "funderKo": "서울특별시"
+  ]
  },
  {
   "title": "2026 Green Remodeling Talent Development Platform",
@@ -58,9 +58,9 @@
   "ministryKo": "과학기술정보통신부",
   "funderKo": "한국연구재단",
   "total": "",
+  "annual": "KRW 141.10 Million",
   "img": "images/projects/project-3.jpg",
-  "more": [],
-  "annual": "KRW 141.10 Million"
+  "more": []
  },
  {
   "title": "Center for Carbon Neutrality in Buildings (C·CNB)",
@@ -72,9 +72,7 @@
   "role": "Co-PI",
   "amountNote": "",
   "amountNoteKo": "",
-  "total": "KRW 2,302 Million",
-  "img": "images/projects/project-4.jpg",
-  "more": [],
+  "total": "KRW 15,497.16 Million",
   "program": "",
   "programKo": "",
   "task": "",
@@ -83,7 +81,9 @@
   "ministryKo": "과학기술정보통신부",
   "funderKo": "한국연구재단",
   "descKo": "",
-  "annual": "KRW 20 Million"
+  "annual": "KRW 20 Million",
+  "img": "images/projects/project-4.jpg",
+  "more": []
  },
  {
   "title": "Rapid Urban-Scale Solar Simulation Leveraging Augmented Urban Digital Twin and Physically-Informed Neural Networks",
@@ -94,11 +94,11 @@
   "desc": "The ultimate objective of this project is to develop a model that supports the design and operation of net-zero energy buildings at the community scale, thereby enabling informed decision-making regarding the urban applicability of photovoltaic systems. The specific objectives are as follows: (1) to preprocess and database public GIS data and construct foundational datasets for urban-scale machine learning and simulation; (2) use generative AI technics to massively augment realistic 3D urban models; and (3) to develop a physics-informed neural network (PINN) surrogate model that embeds radiative transfer constraints into the loss function, enabling fast prediction of urban-scale solar irradiance and photovoltaic potential, and to experimentally validate the proposed approach.",
   "role": "PI",
   "descKo": "이 과제의 최종 목표는 커뮤니티 규모의 제로에너지건물 설계·운영을 지원하는 모델을 개발해, 도시에 태양광 시스템을 적용할 수 있는지 판단하는 의사결정을 돕는 것입니다. 세부 목표는 다음과 같습니다. (1) 공공 GIS 데이터를 전처리·데이터베이스화하여 도시 규모 머신러닝과 시뮬레이션을 위한 기초 데이터셋을 구축하고, (2) 생성형 AI 기법으로 실제와 같은 3D 도시 모델을 대량 증강하며, (3) 복사 전달 제약을 손실 함수에 넣은 물리정보 신경망(PINN) 대리모델을 개발해 도시 규모 일사량과 태양광 잠재량을 빠르게 예측하고, 제안한 방법을 실험으로 검증합니다.",
-  "img": "images/projects/project-5.jpg",
-  "more": [],
   "ministry": "Ministry of Science and ICT",
   "ministryKo": "과학기술정보통신부",
-  "funderKo": "한국연구재단"
+  "funderKo": "한국연구재단",
+  "img": "images/projects/project-5.jpg",
+  "more": []
  },
  {
   "title": "Data-driven energy optimization for supporting the design process of developing net-zero energy communities (SoftwareEcom)",
@@ -112,10 +112,10 @@
   "amountNoteKo": "hibe lab 배정액 (44,204,800원)",
   "total": "KRW 212.62 Million",
   "descKo": "한국–영국 국제 컨소시엄 공동연구로, 커뮤니티 규모의 제로에너지건물을 설계·운영하기 위한 소프트웨어 제품군을 개발합니다.\n우리 연구실의 목표는 다음과 같습니다. i) 건물에 부착하거나 일체화한 태양광 패널의 일사 수확 잠재량을 커뮤니티·도시 규모에서 추정하는 계산 효율적인 시뮬레이션 방법 개발, ii) 개발한 시뮬레이션 방법을 공공 데이터셋으로 실험 검증, iii) 커뮤니티의 에너지 자립도를 최대화하는 커뮤니티 규모 BAPV·BIPV 시간분해 설계 최적화 알고리즘 개발.",
-  "img": "images/projects/project-6.jpg",
-  "more": [],
   "ministry": "Ministry of Land, Infrastructure and Transport",
   "ministryKo": "국토교통부",
-  "funderKo": "국토교통과학기술진흥원"
+  "funderKo": "국토교통과학기술진흥원",
+  "img": "images/projects/project-6.jpg",
+  "more": []
  }
 ]
