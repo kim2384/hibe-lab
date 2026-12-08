@@ -220,6 +220,7 @@ html[lang=ko] .edu-sp{display:block}html[lang=ko] .edu-sp>span+span::before{cont
 @media (max-width:480px){.members{grid-template-columns:repeat(2,1fr);gap:12px}.member{padding:12px}}
 @media (max-width:560px){.member .avatar{width:80%;max-width:120px}}
 .member h4{margin:0;font-family:var(--display);font-size:17px;font-weight:500}
+.name-en{display:block;font-size:.62em;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:0}.pi-name .name-en{font-size:.5em;margin-top:4px}
 .member .role{font-size:14px;color:var(--muted);margin:2px 0 16px}
 .member .ri{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
 .member ul{margin:0 0 18px;padding-left:18px;font-size:15px;line-height:1.6;display:grid;gap:2px}
@@ -667,7 +668,7 @@ const SITE = {
     ]
   },
   pi: {
-    name: "Kim, Michael (Youngsu), Ph.D.", role: "Assistant Professor",
+    name: "Kim, Michael (Youngsu), Ph.D.", nameKo: "김영수", role: "Assistant Professor",
     office: ["Bldg. 208 - Rm. 402","School of Architecture and Building Science","Chung-Ang University (CAU), Seoul, Korea"],
     email: "myk127@cau.ac.kr",
     scholar: "https://scholar.google.com/citations?user=cXEf9b4AAAAJ&hl=en",
@@ -686,14 +687,14 @@ const SITE = {
     grad: [["47555","Building Performance Simulation (건물에너지분석)"],["58184","Building Illumination & Daylighting Seminar (건물빛환경세미나)"],["51811","Advanced Building Systems Seminar (첨단건축설비세미나)"]]
   },
   members: [
-    {group:"Graduate Research Assistants", name:"Yoon, Daemin", role:"Master's Researcher (2nd year)", interests:["Urban Energy Modelling","Photovoltaics (BAPV & BIPV)","High Dynamic Range Imaging"], email:"ydm900407@cau.ac.kr", cv:"images/uploads/cv/Yoon-Daemin-CV.pdf", photo:"images/members/yoon-daemin.webp"},
-    {group:"Graduate Research Assistants", name:"Cho, Hyung Joon", role:"Master's Researcher (1st year)", interests:["Urban Energy Modelling & Building Digital Twin","Building Envelopes","Photovoltaics (BAPV & BIPV)"], email:"ericcho@cau.ac.kr", cv:"images/uploads/cv/Cho-HyungJoon-CV.pdf", photo:"images/members/cho-hyungjoon.webp"},
-    {group:"Graduate Research Assistants", name:"Jang, Hyeonjin", role:"Master's Researcher (1st year)", interests:["Urban Energy Modeling","Machine Learning","Photovoltaics (BAPV & BIPV)"], email:"jhyeonjin74@cau.ac.kr", cv:"images/uploads/cv/Jang-Hyeonjin-CV.pdf", photo:"images/members/jang-hyeonjin.webp"},
-    {group:"Graduate Research Assistants", name:"Kang, Kyungmin", role:"Master's Researcher (1st year)", interests:["Human-Centric Lighting Environment","HDR Image-Based Daylighting Simulation","Computer Vision"], email:"stars9207@cau.ac.kr", cv:"images/uploads/cv/Kang-Kyungmin-CV.pdf", photo:"images/members/kang-kyungmin.webp"},
-    {group:"Undergraduate Research Assistants", name:"Kang, Yeongjun", role:"Undergrad. Researcher (Senior)", interests:["Human-Centric Lighting & Visual Comfort","Daylighting","Building Performance(Energy) Modeling"], email:"thunder11@cau.ac.kr", cv:"images/uploads/cv/Kang-Yeongjun-CV.pdf", photo:"images/members/kang-yeongjun.webp"},
-    {group:"Undergraduate Research Assistants", name:"Lee, Sunghyun", role:"Undergrad. Researcher (Senior)", interests:["Daylighting","Building Envelopes","Building Performance (Energy) Modelling"], email:"sunghyun05@cau.ac.kr", cv:"images/uploads/cv/Lee-Sunghyun-CV.pdf", photo:"images/members/lee-sunghyun.webp"},
-    {group:"Undergraduate Research Assistants", name:"Yong, Taehyun", role:"Undergrad. Researcher (Senior)", interests:["Urban Energy Modelling","Building Energy Performance","Photovoltaic (PV) System Design"], email:"yth0428@cau.ac.kr", cv:"images/uploads/cv/Yong-Taehyun-CV.pdf", photo:"images/members/yong-taehyun.webp"},
-    {group:"Undergraduate Research Assistants", name:"Kim, Yunseong", role:"Undergrad. Researcher (Senior)", interests:["Urban energy modeling","Daylighting","Building Performance (Energy) Modelling"], email:"mc3061@cau.ac.kr", cv:"images/uploads/cv/Kim-Yunseong-CV.pdf", photo:"images/members/kim-yunseong.webp"}
+    {group:"Graduate Research Assistants", name:"Yoon, Daemin", nameKo:"윤대민", role:"Master's Researcher (2nd year)", interests:["Urban Energy Modelling","Photovoltaics (BAPV & BIPV)","High Dynamic Range Imaging"], email:"ydm900407@cau.ac.kr", cv:"images/uploads/cv/Yoon-Daemin-CV.pdf", photo:"images/members/yoon-daemin.webp"},
+    {group:"Graduate Research Assistants", name:"Cho, Hyung Joon", nameKo:"조형준", role:"Master's Researcher (1st year)", interests:["Urban Energy Modelling & Building Digital Twin","Building Envelopes","Photovoltaics (BAPV & BIPV)"], email:"ericcho@cau.ac.kr", cv:"images/uploads/cv/Cho-HyungJoon-CV.pdf", photo:"images/members/cho-hyungjoon.webp"},
+    {group:"Graduate Research Assistants", name:"Jang, Hyeonjin", nameKo:"장현진", role:"Master's Researcher (1st year)", interests:["Urban Energy Modeling","Machine Learning","Photovoltaics (BAPV & BIPV)"], email:"jhyeonjin74@cau.ac.kr", cv:"images/uploads/cv/Jang-Hyeonjin-CV.pdf", photo:"images/members/jang-hyeonjin.webp"},
+    {group:"Graduate Research Assistants", name:"Kang, Kyungmin", nameKo:"강경민", role:"Master's Researcher (1st year)", interests:["Human-Centric Lighting Environment","HDR Image-Based Daylighting Simulation","Computer Vision"], email:"stars9207@cau.ac.kr", cv:"images/uploads/cv/Kang-Kyungmin-CV.pdf", photo:"images/members/kang-kyungmin.webp"},
+    {group:"Undergraduate Research Assistants", name:"Kang, Yeongjun", nameKo:"강영준", role:"Undergrad. Researcher (Senior)", interests:["Human-Centric Lighting & Visual Comfort","Daylighting","Building Performance(Energy) Modeling"], email:"thunder11@cau.ac.kr", cv:"images/uploads/cv/Kang-Yeongjun-CV.pdf", photo:"images/members/kang-yeongjun.webp"},
+    {group:"Undergraduate Research Assistants", name:"Lee, Sunghyun", nameKo:"이성현", role:"Undergrad. Researcher (Senior)", interests:["Daylighting","Building Envelopes","Building Performance (Energy) Modelling"], email:"sunghyun05@cau.ac.kr", cv:"images/uploads/cv/Lee-Sunghyun-CV.pdf", photo:"images/members/lee-sunghyun.webp"},
+    {group:"Undergraduate Research Assistants", name:"Yong, Taehyun", nameKo:"용태현", role:"Undergrad. Researcher (Senior)", interests:["Urban Energy Modelling","Building Energy Performance","Photovoltaic (PV) System Design"], email:"yth0428@cau.ac.kr", cv:"images/uploads/cv/Yong-Taehyun-CV.pdf", photo:"images/members/yong-taehyun.webp"},
+    {group:"Undergraduate Research Assistants", name:"Kim, Yunseong", nameKo:"김윤성", role:"Undergrad. Researcher (Senior)", interests:["Urban energy modeling","Daylighting","Building Performance (Energy) Modelling"], email:"mc3061@cau.ac.kr", cv:"images/uploads/cv/Kim-Yunseong-CV.pdf", photo:"images/members/kim-yunseong.webp"}
   ],
   projects: [
     "Seoul ANCHOR 10 Challenge",
@@ -815,6 +816,8 @@ let CITES_TOTAL = Object.values(CITES).reduce((a,b)=>a+b,0);
 let LANG = "en";
 try { LANG = localStorage.getItem("hibe-lang")==="ko" ? "ko" : "en"; } catch(e) {}
 const T = (en, ko) => LANG==="ko" ? ko : en;
+/* 사람 이름: 국문 화면에서는 한글 이름(nameKo)을 크게, 영문 이름을 작게 함께 (2026-12-08) */
+const pName = o => LANG==="ko"&&o.nameKo ? `${esc(o.nameKo)}<span class="name-en">${esc(o.name)}</span>` : esc(o.name);
 const ko = (path, fallback) => { if(LANG!=="ko") return fallback; let v=KO; for(const k of path.split(".")){ v=v?.[k]; } return v ?? fallback; };
 
 /* ---- 렌더링 ---- */
@@ -876,7 +879,7 @@ const views = {
     const courses = arr => `<ul class="tl">${arr.map(([c,t])=>`<li class="course"><code>${c}</code><span>${esc(LANG==="ko"?t:String(t).replace(/\s*\([^)]*[가-힣][^)]*\)\s*$/,""))}</span></li>`).join("")}</ul>`;/* 영문: 괄호 속 국문 과목명 뺌 */
     return `<section class="page wrap">${peopleHead("pi")}
       <div class="pi-head"><div class="photo${p.photo?" has":""}">${p.photo?`<img src="${p.photo}" alt="${p.name}">`:"MK"}</div><div>
-        <h2 class="pi-name">${p.name}</h2><p class="pi-role">${ko("pi.role",p.role)}</p>
+        <h2 class="pi-name">${pName(p)}</h2><p class="pi-role">${ko("pi.role",p.role)}</p>
         <p>${ko("pi.office",p.office).join("<br>")}</p>
         <div class="contact"><span>${p.email}</span><a href="${p.scholar}" target="_blank" rel="noopener">Google Scholar</a>${p.cv&&!/google\.com/.test(p.cv)?`<a href="${esc(p.cv)}" data-cv="${esc(p.name||"P.I.")}">CV</a>`:""}</div>
       </div></div>
@@ -895,7 +898,7 @@ const views = {
     return `<section class="page wrap">${peopleHead("members")}
       ${groups.map(g=>{const ms=SITE.members.filter(m=>m.group===g);return `<h2 class="group-title">${LANG==="ko"?KO.groups[g]||g:g}<span class="n">${ms.length}</span></h2>
       <div class="members">${ms.map(m=>`<article class="member"><div class="avatar" aria-hidden="true">${m.photo?`<img src="${m.photo}" alt="" loading="lazy">`:initials(m.name)}</div>
-        <h4>${m.name}</h4><div class="role">${roleHTML(m.role)}</div>
+        <h4>${pName(m)}</h4><div class="role">${roleHTML(m.role)}</div>
         ${m.interests?.length?`<ul class="m-ints">${m.interests.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
         <div class="m-links">${m.email?`<a href="mailto:${esc(m.email)}" title="${esc(m.email)}" aria-label="Email ${esc(m.email)}">${ICON_MAIL}<span>Email</span></a>`:""}${m.cv&&!/google\.com/.test(m.cv)?`<a href="${esc(m.cv)}" data-cv="${esc(m.name)}" aria-label="CV">${ICON_DOC}<span>CV</span></a>`:""}</div></article>`).join("")}</div>`}).join("")}
     </section>`;
@@ -1235,7 +1238,7 @@ function route(){
   if(id==="members"){
     const openM=k=>{const m=SITE.members[k];
       openModal(`<div class="modal-body m-detail"><div class="avatar">${m.photo?`<img src="${m.photo}" alt="">`:initials(m.name)}</div><div>
-        <h3 id="mTitle">${m.name}</h3><div class="role">${roleHTML(m.role)}</div>
+        <h3 id="mTitle">${pName(m)}</h3><div class="role">${roleHTML(m.role)}</div>
         <div class="ri">${T("Research Interests","연구 주제")}</div><ul>${m.interests.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
         <div class="links"><a href="mailto:${m.email}">${m.email}</a>${m.cv?`<a href="${esc(m.cv)}" data-cv="${esc(m.name)}">CV</a>`:""}</div></div></div>`);};
     const sec=$main.querySelector("section.page");
@@ -1402,11 +1405,11 @@ const ADM = {
       ["period","기간 (예: 2026.03 – 2031.02)","text"],["program","사업명 (영문, 비우면 표시 안 함)","text"],["programKo","사업명 (국문, 예: 개인기초연구사업)","text"],["task","연구과제명 (영문, 공식 과제명이 위 제목과 다를 때)","text"],["taskKo","연구과제명 (국문)","text"],["ministry","주무부처 (영문, 예: Ministry of Science and ICT)","text"],["ministryKo","주무부처 (국문, 예: 과학기술정보통신부)","text"],["funder","지원 기관 (영문)","text"],["funderKo","지원 기관 (국문, 예: 한국연구재단)","text"],["total","과제 전체 연구비 (비우면 표시 안 함)","money"],["amount","hibe lab 배정 연구비 (총액)","money"],["annual","hibe lab 연간 배정 연구비 (선택, 적으면 '연 ○○원'으로 표시)","money"],["amountNote","연구비 기타 설명 (영문, 선택. 보통 비워 두세요)","text"],["amountNoteKo","연구비 기타 설명 (국문, 선택)","text"],["no","과제 번호","text"],["desc","과제 설명 (영문)","textarea"],["descKo","과제 설명 (국문, 비우면 영문을 보여 줌)","textarea"],
       ["img","대표 이미지 (카로셀)","image"],["more","팝업에 추가로 보일 그림","images"]]},
   members: {label:["Members","구성원"], ordered:true, get:()=>SITE.members.map(m=>({...m,interests:[...(m.interests||[])]})), set:a=>{SITE.members=a;},
-    title:m=>m.name, sub:m=>`${m.group} · ${m.role}`, thumb:m=>m.photo,
-    blank:()=>({group:"Graduate Research Assistants",name:"",role:"Master's Researcher (1st year)",interests:[],email:"",cv:"",photo:""}),
+    title:m=>m.nameKo?`${m.name} (${m.nameKo})`:m.name, sub:m=>`${m.group} · ${m.role}`, thumb:m=>m.photo,
+    blank:()=>({group:"Graduate Research Assistants",name:"",nameKo:"",role:"Master's Researcher (1st year)",interests:[],email:"",cv:"",photo:""}),
     prep:m=>{Object.assign(m,roleParse(m.role));const [l,...r]=String(m.name||"").split(",");m.last=(l||"").trim();m.first=r.join(",").trim();},
     fin:m=>{m.name=[m.last,m.first].filter(Boolean).join(", ");delete m.last;delete m.first;m.role=roleMake(m.deg,+m.yr);m.group=roleGroup(m.deg);delete m.deg;delete m.yr;},
-    fields:[["last","성 (영문, 예: Hong)","text",1],["first","이름 (영문, 예: Gildong)","text",1],
+    fields:[["last","성 (영문, 예: Hong)","text",1],["first","이름 (영문, 예: Gildong)","text",1],["nameKo","이름 (국문, 예: 홍길동)","text"],
       ["deg","학위과정 (고르면 대학원·학부 연구원으로 자동 분류)","select",DEG.map(([k,ko])=>[k,ko])],["yr","학년 (대학원은 N년차, 학사는 N학년)","select",[1,2,3,4,5,6].map(n=>[String(n),String(n)])],["interests","연구 주제 (최대 5개, 칸을 누르면 다른 구성원이 쓴 주제를 고를 수 있습니다)","pick5"],
       ["email","이메일","email"],["cv","CV (PDF 파일 올리기)","pdf"],["photo","증명사진 (올리면 배경 지우기·크기 맞추기·하단 모서리 둥글게가 자동으로 됩니다)","image"]]},
   pi: {label:["P.I.","P.I."], single:true, get:()=>[{name:SITE.pi.name,cv:SITE.pi.cv||""}], set:a=>{if(a[0])SITE.pi.cv=a[0].cv||"";},
