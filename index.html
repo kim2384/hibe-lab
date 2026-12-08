@@ -173,8 +173,6 @@ p{max-width:68ch}
 .tl li{display:grid;grid-template-columns:52px 1fr;gap:10px}
 .tl .y{font-family:var(--mono);color:var(--teal);font-size:14px;font-variant-numeric:tabular-nums}
 .plain{margin:0;padding-left:18px;display:grid;gap:4px}
-.course{display:grid;grid-template-columns:56px 1fr;gap:10px}
-.course code{font-family:var(--mono);font-size:13px;color:var(--muted)}
 
 .edu-tl li{grid-template-columns:52px 1fr 84px;align-items:center;gap:14px}
 .adv{display:block;font-size:.88em;color:var(--muted);margin-top:2px}.adv a{color:var(--teal);text-decoration:none}.adv a:hover{text-decoration:underline}
@@ -684,8 +682,8 @@ const SITE = {
     experience: [["2014","Research Assistant, Korea Institute of Civil Engineering and Building Technology (KICT), Goyang, Korea"],["2023","Post-Doctoral Research Fellow, Concordia University, QC, Canada",{name:"Andreas Athienitis", url:"https://scholar.google.com/citations?user=9FE0208AAAAJ&hl=en"}]],
     interests: ["Human-Centric Intelligent Built Environment","Vision-aided Technologies for Human-Centric Daylighting","Indoor Environmental Quality (IEQ) & Human-Building Interaction","Renewable Energy Systems, Building-Integrated Photovoltaics (BIPV)","Computer Vision & A.I. Application in Building Systems"],
     affiliations: ["Director, KIIEE (국제 이사, 한국조명전기설비학회)","Director & Associate Editor, KIEAE (정책부 이사 & 편집위원, 한국생태환경건축학회)","Director, KIAEBS (총무 이사, 한국건축친환경설비학회)","Director, KGBC (이사, 한국그린빌딩협의회)"],
-    undergrad: [["57486","Introduction to Building Science (건축환경및설비)"],["58107","Building HVAC Systems (공기조화설비)"],["58105","Sustainable Building Systems (친환경설비설계)"],["42751","Building System Design (건축 시스템 설계)"]],
-    grad: [["47555","Building Performance Simulation (건물에너지분석)"],["58184","Building Illumination & Daylighting Seminar (건물빛환경세미나)"],["51811","Advanced Building Systems Seminar (첨단건축설비세미나)"]]
+    undergrad: ["Introduction to Building Science (건축환경및설비)","Building HVAC Systems (공기조화설비)","Sustainable Building Systems (친환경설비설계)","Building System Design (건축 시스템 설계)"],
+    grad: ["Building Performance Simulation (건물에너지분석)","Building Illumination & Daylighting Seminar (건물빛환경세미나)","Advanced Building Systems Seminar (첨단건축설비세미나)"]
   },
   members: [
     {group:"Graduate Research Assistants", name:"Yoon, Daemin", nameKo:"윤대민", role:"Master's Researcher (2nd year)", interests:["Urban Energy Modelling","Photovoltaics (BAPV & BIPV)","High Dynamic Range Imaging"], email:"ydm900407@cau.ac.kr", cv:"images/uploads/cv/Yoon-Daemin-CV.pdf", photo:"images/members/yoon-daemin.webp"},
@@ -790,8 +788,8 @@ const KO = {
     experience: [["2014","연구원, 한국건설기술연구원(KICT), 고양"],["2023","박사후연구원, 콘코디아대학교, 캐나다 퀘벡",{name:"Andreas Athienitis", url:"https://scholar.google.com/citations?user=9FE0208AAAAJ&hl=en"}]],
     interests: ["인간 중심 지능형 건축 환경","인간 중심 자연채광을 위한 비전 기반 기술","실내환경 품질(IEQ)과 인간-건물 상호작용","신재생 에너지 시스템, 건물일체형 태양광(BIPV)","건물 시스템의 컴퓨터 비전·AI 응용"],
     affiliations: ["한국조명전기설비학회(KIIEE) 국제 이사","한국생태환경건축학회(KIEAE) 정책부 이사 & 편집위원","한국건축친환경설비학회(KIAEBS) 총무 이사","한국그린빌딩협의회(KGBC) 이사"],
-    undergrad: [["57486","건축환경및설비"],["58107","공기조화설비"],["58105","친환경설비설계"],["42751","건축 시스템 설계"]],
-    grad: [["47555","건물에너지분석"],["58184","건물빛환경세미나"],["51811","첨단건축설비세미나"]]
+    undergrad: ["건축환경및설비","공기조화설비","친환경설비설계","건축 시스템 설계"],
+    grad: ["건물에너지분석","건물빛환경세미나","첨단건축설비세미나"]
   },
   projects: {"funders": {"Seoul Metropolitan Government": "서울특별시", "Ministry of Land, Infrastructure and Transport": "국토교통부", "National Research Foundation of Korea": "한국연구재단", "Korea Agency for Infrastructure Technology Advancement": "국토교통과학기술진흥원"}, "amounts": {"KRW 44.20 Million": "4,420만 원", "KRW 120 Million": "1억 2천만 원", "KRW 80 Million": "8천만 원", "KRW 8,000 Million": "80억 원", "KRW 500 Million": "5억 원", "KRW 141.10 Million": "1억 4,110만 원", "KRW 2,302.00 Million": "23억 200만 원", "KRW 92.84 Million": "9,284만 원", "KRW 212.62 Million": "2억 1,262만 원"}},
   groups: {"Graduate Research Assistants":"대학원 연구원","Undergraduate Research Assistants":"학부 연구원","Alumni":"졸업생"},
@@ -879,7 +877,7 @@ const views = {
     /* 지도교수: 이름에 링크 (2026-12-08) */
     const adv = a => a?.name ? `<span class="adv">${T("Advisor: ","지도교수: ")}${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${T("Prof. ","")}${esc(a.name)}</a>`:`${T("Prof. ","")}${esc(a.name)}`}${T(""," 교수")}</span>` : "";
     const tl = arr => `<ul class="tl">${arr.map(([y,t,a])=>`<li><span class="y">${y}</span><span>${esc(t)}${adv(a)}</span></li>`).join("")}</ul>`;
-    const courses = arr => `<ul class="tl">${arr.map(([c,t])=>`<li class="course"><code>${c}</code><span>${esc(LANG==="ko"?t:String(t).replace(/\s*\([^)]*[가-힣][^)]*\)\s*$/,""))}</span></li>`).join("")}</ul>`;/* 영문: 괄호 속 국문 과목명 뺌 */
+    const courses = arr => `<ul class="plain">${arr.map(t=>`<li>${esc(LANG==="ko"?t:String(t).replace(/\s*\([^)]*[가-힣][^)]*\)\s*$/,""))}</li>`).join("")}</ul>`;/* 과목 코드(학정번호)는 표시 안 함 (2026-12-08). 영문: 괄호 속 국문 과목명 뺌 */
     return `<section class="page wrap">${peopleHead("pi")}
       <div class="pi-head"><div class="photo${p.photo?" has":""}">${p.photo?`<img src="${p.photo}" alt="${p.name}">`:"MK"}</div><div>
         <h2 class="pi-name">${pName(p)}</h2><p class="pi-role">${ko("pi.role",p.role)}</p>
