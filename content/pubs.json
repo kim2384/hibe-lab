@@ -25,7 +25,7 @@
   "added": "2026-11-26",
   "cover": "images/papers/2026-asim-cho-physics-structured-surrogate.webp",
   "pdf": "images/uploads/papers/2026-asim-cho-physics-structured-surrogate.pdf",
-  "oa": ""
+  "oa": "1"
  },
  {
   "cat": "intconf",
@@ -39,7 +39,7 @@
   "added": "2026-11-26",
   "cover": "images/papers/2026-asim-yoon-fisheye-equivalent-albedo.webp",
   "pdf": "images/uploads/papers/2026-asim-yoon-fisheye-equivalent-albedo.pdf",
-  "oa": ""
+  "oa": "1"
  },
  {
   "cat": "intconf",
@@ -53,7 +53,7 @@
   "added": "2026-11-26",
   "cover": "images/papers/2026-asim-kang-eye-level-vertical-illuminance.webp",
   "pdf": "images/uploads/papers/2026-asim-kang-eye-level-vertical-illuminance.pdf",
-  "oa": ""
+  "oa": "1"
  },
  {
   "cat": "intconf",
@@ -67,7 +67,7 @@
   "added": "2026-11-26",
   "cover": "images/papers/2026-asim-kang-visual-field-errors-ibl.webp",
   "pdf": "images/uploads/papers/2026-asim-kang-visual-field-errors-ibl.pdf",
-  "oa": ""
+  "oa": "1"
  },
  {
   "cat": "intconf",
@@ -81,7 +81,7 @@
   "added": "2026-11-26",
   "cover": "images/papers/2026-asim-jang-generative-urban-digital-twins.webp",
   "pdf": "images/uploads/papers/2026-asim-jang-generative-urban-digital-twins.pdf",
-  "oa": ""
+  "oa": "1"
  },
  {
   "cat": "intconf",
@@ -324,15 +324,15 @@
  {
   "cat": "intconf",
   "year": 2022,
-  "authors": "Kim, M., & Tzempelikos, A.",
+  "authors": "Kim, M., Konstantzos, I., & Tzempelikos, A.",
   "title": "A Programmable Image Sensor for Smart Daylighting and Glare Control in Buildings",
   "venue": "Presented in Indoor Air 2020 Conference, Athens, Greece, May 2022.",
   "doi": "",
   "summary": "",
   "corr": "",
-  "added": "",
-  "cover": "",
-  "pdf": "",
+  "added": "2026-12-10",
+  "cover": "images/papers/2022-ashrae-iaq2020-kim-programmable-image-sensor.webp",
+  "pdf": "images/uploads/papers/2022-ashrae-iaq2020-kim-programmable-image-sensor.pdf",
   "oa": ""
  },
  {
@@ -344,9 +344,9 @@
   "doi": "",
   "summary": "",
   "corr": "",
-  "added": "",
-  "cover": "",
-  "pdf": "",
+  "added": "2026-12-10",
+  "cover": "images/papers/2022-ashrae-iaq2020-kim-low-cost-sensing-network.webp",
+  "pdf": "images/uploads/papers/2022-ashrae-iaq2020-kim-low-cost-sensing-network.pdf",
   "oa": ""
  },
  {
@@ -400,9 +400,9 @@
   "doi": "",
   "summary": "",
   "corr": "",
-  "added": "",
-  "cover": "",
-  "pdf": "",
+  "added": "2026-12-10",
+  "cover": "images/papers/2021-ashrae-trans-zhang-sensing-control-thermal-comfort.webp",
+  "pdf": "images/uploads/papers/2021-ashrae-trans-zhang-sensing-control-thermal-comfort.pdf",
   "oa": ""
  },
  {
