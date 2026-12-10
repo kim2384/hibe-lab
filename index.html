@@ -1360,10 +1360,10 @@ const admIdb=()=>new Promise((ok,no)=>{const q=indexedDB.open("hibe-adm",1);q.on
 async function admIdbSet(v){try{const db=await admIdb();await new Promise(ok=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,"files");t.oncomplete=t.onerror=ok;});}catch(e){}}
 async function admIdbGet(){try{const db=await admIdb();return await new Promise(ok=>{const q=db.transaction("kv").objectStore("kv").get("files");q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([]);});}catch(e){return []}}
 let admFilesSaved=null,admDraftOK=false;
-function admDraftSave(){if(!admDraftOK)return;const A=ADM_AUTO;try{const o={out:A.out,note:A.note||"",to:A.to||"",pc:A.pc||"",ac:A.ac||""};
+function admDraftSave(){if(!admDraftOK)return;const A=ADM_AUTO;try{const o={out:A.out,note:A.note||"",to:A.to||"",pc:A.pc||"",ac:A.ac||"",each:A.each??null,pdfFull:!!A.pdfFull};
   if(A.out?.length||o.note)localStorage.setItem(ADM_DKEY,JSON.stringify(o));else localStorage.removeItem(ADM_DKEY);}catch(e){}
   if(admFilesSaved!==A.files){admFilesSaved=A.files;admIdbSet(A.files);}}
-async function admDraftLoad(){const A=ADM_AUTO;try{const o=JSON.parse(localStorage.getItem(ADM_DKEY)||"null");if(o){A.out=o.out||null;A.note=o.note||"";A.to=o.to||"";A.pc=o.pc||"";A.ac=o.ac||"";}}catch(e){}
+async function admDraftLoad(){const A=ADM_AUTO;try{const o=JSON.parse(localStorage.getItem(ADM_DKEY)||"null");if(o){A.out=o.out||null;A.note=o.note||"";A.to=o.to||"";A.pc=o.pc||"";A.ac=o.ac||"";A.each=o.each??null;A.pdfFull=!!o.pdfFull;}}catch(e){}
   const f=await admIdbGet();if(f?.length&&!A.files.length){A.files=f;admFilesSaved=f;}}
 admDraftLoad().finally(()=>{admDraftOK=true;admRender();});
 const ADM_URL=new Map();const admFileUrl=f=>{if(!ADM_URL.has(f))ADM_URL.set(f,URL.createObjectURL(f));return ADM_URL.get(f);};
@@ -1796,17 +1796,19 @@ function admAutoHTML(){const A=ADM_AUTO,o=A.out;
       ${A.to==="pubs"?`<span class="adm-sub">›</span><div class="seg" id="admAutoPc">${[["","분류 자동"],...SITE.pubCats.map(([k,,kr])=>[k,kr])].map(([k,l])=>`<button type="button" data-pc="${k}" aria-pressed="${(A.pc||"")===k}">${l}</button>`).join("")}</div>`:""}
       ${A.to==="posts"?`<span class="adm-sub">›</span><div class="seg" id="admAutoAc">${[["","분류 자동"],...actCats().map(c=>[c.k,c.ko]),["__new","+ 새 분류"]].map(([k,l])=>`<button type="button" data-ac="${esc(k)}" aria-pressed="${(A.acNew?"__new":(A.ac||""))===k}">${esc(l)}</button>`).join("")}</div>
         ${A.acNew?`<div class="adm-newcat-row" id="admAcNew"><input id="acKo" placeholder="새 분류 국문 (예: 산학 협력)" autocomplete="off"><input id="acEn" placeholder="영문 (예: Industry Collaboration)" autocomplete="off"><button type="button" class="btn-post" id="acGo">만들기</button></div>`:""}`:""}</div>
+    ${A.files.length>1?`<div class="adm-auto-to"><span>여러 파일</span><div class="seg" id="admAutoEach">${[[1,"파일마다 게시물 따로"],[0,"Claude가 판단 (같은 행사 사진은 하나로)"]].map(([v,l])=>`<button type="button" data-each="${v}" aria-pressed="${+admEach(A)===v}">${l}</button>`).join("")}</div></div>`:""}
     <div class="adm-auto-act"><button type="button" class="btn-post" id="admAutoGo"${A.busy?" disabled":""}>${A.busy?"읽는 중… (1분 정도)":"초안 만들기"}</button>${A.files.length?`<button type="button" class="btn-ghost" id="admAutoClear">파일 비우기</button>`:""}${o?.length?`<button type="button" class="btn-ghost danger" id="admAutoDel">초안 지우기</button>`:""}<span class="adm-msg" id="admAutoMsg">${esc(A.msg||"")}</span></div>
     ${o?.length?`<div class="adm-auto-out"><p><b>초안 ${o.length}건</b> <small>각 건의 메뉴를 확인하고, 하나씩 열어 고치거나 고른 것을 한꺼번에 저장하세요.</small></p>
       <ol class="adm-drafts">${o.map((d,n)=>`<li data-n="${n}" class="${d.done?"done":""}"><label class="adm-dchk"><input type="checkbox" data-chk="${n}"${d.done?" disabled":d.skip?"":" checked"}></label>
         <div class="adm-dtx"><select data-sec="${n}"${d.done?" disabled":""}>${admSecOpts().map(([v,l])=>`<option value="${v}"${v===admSecVal(d)?" selected":""}>${l}</option>`).join("")}</select>
-        <b>${esc(d.fields?.title||d.fields?.name||"(제목 없음)")}</b>${d.reason?`<small>${esc(d.reason)}</small>`:""}${(()=>{const ix=(d.images||[]).filter(x=>x.use&&A.files[x.index]).map(x=>x.index);return ix.length?admThumbs(ix.map(k=>A.files[k]),ix,false):"";})()}${d.opened&&!d.done?`<em>편집 창에서 열었음 · 저장 전이라 다시 열 수 있어요</em>`:""}${(()=>{if(d.done)return "";const di=admDupIdx(d.section,d);if(di<0)return "";const ex=ADM[d.section].get()[di];
+        <b>${esc(d.fields?.title||d.fields?.name||"(제목 없음)")}</b>${(d.src||[]).some(k=>A.files[k])?`<small>📄 ${esc(d.src.filter(k=>A.files[k]).map(k=>A.files[k].name).join(", "))}</small>`:""}${d.reason?`<small>${esc(d.reason)}</small>`:""}${(()=>{const ix=(d.images||[]).filter(x=>x.use&&A.files[x.index]).map(x=>x.index);return ix.length?admThumbs(ix.map(k=>A.files[k]),ix,false):"";})()}${d.opened&&!d.done?`<em>편집 창에서 열었음 · 저장 전이라 다시 열 수 있어요</em>`:""}${(()=>{if(d.done)return "";const di=admDupIdx(d.section,d);if(di<0)return "";const ex=ADM[d.section].get()[di];
           return `<div class="adm-dup"><span>⚠ 이미 올라간 항목과 겹쳐요: "${esc(ex.title||ex.name)}"</span><select data-dup="${n}">${[["skip","건너뛰기"],["upd","기존 항목을 이 내용으로 업데이트"],["new","그래도 따로 새로 추가"]].map(([v,l])=>`<option value="${v}"${(d.dup||"skip")===v?" selected":""}>${l}</option>`).join("")}</select></div>`;})()}${d.done?`<em>${esc(d.done)}</em>`:""}</div>
         ${d.done?"":`<button type="button" class="btn-ghost" data-open="${n}">열어서 고치기</button>`}</li>`).join("")}</ol>
       ${o.some(d=>!d.done)?`<div class="adm-rev"><label for="admRev"><b>초안 고치기</b> <small>고른 초안을 어떻게 고칠지 적으면 Claude가 다시 써 줍니다.</small></label>
         <textarea id="admRev" rows="2" placeholder="예) 제목을 영어로 바꿔 줘 · 날짜는 2026-11-20 · 2번은 수상으로 옮겨 줘 · 설명을 두 줄로 줄여 줘">${esc(A.rev||"")}</textarea>
         <div class="adm-auto-act"><button type="button" class="btn-post" id="admRevGo"${A.rbusy||A.busy?" disabled":""}>${A.rbusy?"고치는 중… (1분 정도)":`고른 ${o.filter(d=>!d.done&&!d.skip).length}건 고치기`}</button></div></div>`:""}
-      ${o.some(d=>!d.done)?`<div class="adm-auto-act"><button type="button" class="btn-post" id="admAutoAll">고른 ${o.filter(d=>!d.done&&!d.skip).length}건 한꺼번에 저장</button><small class="adm-note">한꺼번에 저장할 때는 사진·PDF를 붙이지 않습니다. 사진이 필요한 건은 '열어서 고치기'로 올려 주세요.</small></div>`:""}</div>`:""}</div>`;}
+      ${o.some(d=>!d.done)?`${o.some(d=>!d.done&&!d.skip&&d.section==="pubs"&&admDraftFiles(A,o,d).some(f=>f.type==="application/pdf"))?`<div class="adm-auto-to"><span>논문 PDF</span><div class="seg" id="admPdfMode">${[[0,"표지 이미지만"],[1,"PDF 전체도 올리기 (Open Access로 공개)"]].map(([v,l])=>`<button type="button" data-pf="${v}" aria-pressed="${+!!A.pdfFull===v}">${l}</button>`).join("")}</div></div>`:""}
+      <div class="adm-auto-act"><button type="button" class="btn-post" id="admAutoAll">고른 ${o.filter(d=>!d.done&&!d.skip).length}건 한꺼번에 저장</button><small class="adm-note">각 초안의 사진·논문 표지(PDF 첫 페이지)도 함께 올립니다. 사진 설명이나 세부 내용은 저장 뒤 편집에서 고칠 수 있어요.</small></div>`:""}</div>`:""}</div>`;}
 /* 중복 찾기: 같은 메뉴에 제목(구성원은 이름)이 같거나 거의 같은 항목 */
 const admNorm=t=>String(t||"").toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]+/g," ").trim();
 function admDupIdx(sec,d){const S=ADM[sec];if(!S)return -1;const t=admNorm(d.fields?.title||d.fields?.name);if(t.length<4)return -1;const w=new Set(t.split(" "));
@@ -1829,10 +1831,25 @@ async function admAutoFiles(A){let size=0;const files=[];
     else if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){size+=f.size;files.push({name:f.name,mime:"application/pdf",data:await fileB64(f)});}
     else files.push({name:f.name,text:await f.text()});}
   if(size>24e6)throw new Error("파일이 너무 큽니다 (합계 24MB 이하로 줄여 주세요).");return files;}
+/* 여러 파일: 파일마다 게시물 따로 만들지 (직접 고르지 않았으면 사진이 아닌 파일이 2개 이상일 때 따로) */
+const admEach=A=>A.files.length>1&&(A.each!=null?!!A.each:A.files.filter(f=>!/^image\//.test(f.type)).length>=2);
+/* 초안에 붙일 파일: Claude가 쓰라고 한 사진 + 그 초안을 만든 원본 파일 */
+const admDraftFiles=(A,O,d)=>{const use=new Set([...(d.images||[]).filter(x=>x.use).map(x=>x.index),...(d.src||[])]);
+  return A.files.filter((f,i)=>use.has(i)||(!d.src&&O.length===1&&(!(d.images||[]).length||f.type==="application/pdf")));};
+async function admPdfPut(file,name){const data=await fileB64(file),path=`images/uploads/papers/${Date.now()}-${(name.replace(/\.pdf$/i,"").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,40)||"paper")}.pdf`;
+  const r=await ghPut(path,{message:`관리 화면: 논문 PDF 올림 (${ADMIN.login})`,content:data});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status);ADM_PREVIEW[path]=URL.createObjectURL(file);return path;}
+/* 한꺼번에 저장할 때 초안의 사진·논문 표지(·PDF 전체)를 올려 항목에 넣음 (편집 창에서 올리는 것과 같은 규격) */
+async function admAttach(sec,it,files,full,say){const imgs=files.filter(x=>/^image\//.test(x.type)),pdfs=files.filter(x=>x.type==="application/pdf");
+  if(sec==="posts"||sec==="awards"){for(const [n,f] of imgs.entries()){say(`사진 올리는 중… (${n+1}/${imgs.length})`);(it.imgs=it.imgs||[]).push(await admUpload(f,900,sec));(it.full=it.full||[]).push(await admUpload(f,2048,sec+"/full"));}}
+  else if(sec==="pubs"){if(pdfs.length){const file=pdfs[0];say("논문 첫 페이지를 그리는 중…");const blob=await pdfFirstPage(file),from=pdfFirstPage.page||1;it.cover=await admUpload(blob,1400,"papers");
+      if(full){let up=file;if(from>1){try{up=await pdfFromPage(file,from);}catch(e){up=file;}}say("PDF 전체를 올리는 중…");it.pdf=await admPdfPut(up,file.name);it.oa="1";}}
+    else if(imgs.length)it.cover=await admUpload(imgs[0],1600,sec);}
+  else if(sec==="projects"){if(imgs.length)it.img=await admUpload(imgs[0],1600,sec);for(const f of imgs.slice(1))(it.more=it.more||[]).push(await admUpload(f,2048,sec));}
+  else if(sec==="members"&&imgs.length){it.photo=await admUpload(await portraitFix(imgs[0],say),800,sec);}}
 /* 초안 결과에 고른 메뉴·분류를 덮어씀 */
 const admAutoForce=(A,x)=>{if(A.to)x.section=A.to;if(A.pc&&x.fields)x.fields.pubcat=A.pc;if(A.ac&&x.section==="posts"){x.fields=x.fields||{};x.fields.cat=A.ac;}};
 function admAutoBind(root){const A=ADM_AUTO,box=root.querySelector("#admAuto");if(!box)return;
-  const take=fl=>{A.files=[...A.files,...[...fl].filter(x=>/^image\/|application\/pdf|^text\//.test(x.type)||/\.(pdf|txt|md)$/i.test(x.name))].slice(0,12);A.msg="";admRender();};
+  const take=fl=>{A.files=[...A.files,...[...fl].filter(x=>/^image\/|application\/pdf|^text\//.test(x.type)||/\.(pdf|txt|md)$/i.test(x.name))].slice(0,30);A.msg="";admRender();};
   box.querySelector("#admAutoIn").onchange=e=>take(e.target.files);
   const drop=box.querySelector("#admDrop");
   drop.ondragover=e=>{e.preventDefault();drop.classList.add("on");};drop.ondragleave=()=>drop.classList.remove("on");
@@ -1852,13 +1869,27 @@ function admAutoBind(root){const A=ADM_AUTO,box=root.querySelector("#admAuto");i
   const clr=box.querySelector("#admAutoClear");if(clr)clr.onclick=()=>{A.files=[];A.msg="";admRender();};
   const del=box.querySelector("#admAutoDel");if(del)del.onclick=()=>{if(!confirm("만든 초안을 모두 지울까요? (첨부 파일과 메모는 남습니다)"))return;A.out=null;A.rev="";A.msg="";admRender();};
   box.querySelector(".adm-thumbs")?.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-rmf]");if(!b)return;e.preventDefault();const k=+b.dataset.rmf;A.files=A.files.filter((x,j)=>j!==k);
-    (A.out||[]).forEach(d=>{d.images=(d.images||[]).filter(x=>x.index!==k).map(x=>x.index>k?{...x,index:x.index-1}:x);});admRender();});
+    (A.out||[]).forEach(d=>{d.images=(d.images||[]).filter(x=>x.index!==k).map(x=>x.index>k?{...x,index:x.index-1}:x);if(d.src)d.src=d.src.filter(x=>x!==k).map(x=>x>k?x-1:x);});admRender();});
+  const ea=box.querySelector("#admAutoEach");if(ea)ea.onclick=e=>{const b=e.target.closest("[data-each]");if(!b)return;A.each=+b.dataset.each;admRender();};
+  const pfm=box.querySelector("#admPdfMode");if(pfm)pfm.onclick=e=>{const b=e.target.closest("[data-pf]");if(!b)return;A.pdfFull=b.dataset.pf==="1";admRender();};
   box.querySelector("#admAutoGo").onclick=async()=>{if(!A.files.length&&!(A.note||"").trim()){A.msg="파일이나 메모를 넣어 주세요.";return admRender();}
     if(A.out?.some(d=>!d.done)&&!confirm("새 초안을 만들면 지금 초안은 바뀝니다. 계속할까요?"))return;
+    const each=admEach(A);if(!each&&A.files.length>12){A.msg="묶어서 만들 때는 파일 12개까지입니다. '파일마다 게시물 따로'를 고르거나 파일을 줄여 주세요.";return admRender();}
     A.busy=true;A.msg="";admRender();
-    try{const files=await admAutoFiles(A);
-      const r=await fetch(`${GH_AUTH}/draft`,{method:"POST",headers:{Authorization:`Bearer ${GH_TOKEN}`,"Content-Type":"application/json"},body:JSON.stringify({files,note:A.note||"",today:new Date().toISOString().slice(0,10),section:A.to||"",pubcat:A.pc||""})});
-      const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||r.status);const out=(Array.isArray(d.items)?d.items:[d]).filter(x=>x&&x.section);out.forEach(x=>admAutoForce(A,x));if(!out.length)throw new Error("자료에서 올릴 내용을 찾지 못했습니다");A.out=out;}
+    const ask=async fl=>{const files=await admAutoFiles({files:fl});
+      for(let t=0;;t++){const r=await fetch(`${GH_AUTH}/draft`,{method:"POST",headers:{Authorization:`Bearer ${GH_TOKEN}`,"Content-Type":"application/json"},body:JSON.stringify({files,note:A.note||"",today:new Date().toISOString().slice(0,10),section:A.to||"",pubcat:A.pc||""})});
+        const d=await r.json().catch(()=>({}));if(r.status===429&&t<2){await new Promise(ok=>setTimeout(ok,8000*(t+1)));continue;}
+        if(!r.ok||d.error)throw new Error(d.error||r.status);return (Array.isArray(d.items)?d.items:[d]).filter(x=>x&&x.section);}};
+    try{let out=[];
+      if(!each){out=await ask(A.files);}
+      else{/* 파일마다 따로: 파일 하나씩 초안을 만들고, 사진 번호를 전체 파일 번호로 바꾸고 원본 파일(src)을 기억 */
+        const fl=[...A.files],res=Array(fl.length),bad=[];let next=0,fin=0;const say=()=>{const m=document.getElementById("admAutoMsg");if(m)m.textContent=`파일마다 초안 만드는 중… (${fin}/${fl.length})`;};say();
+        const run=async()=>{while(next<fl.length){const i=next++;
+          try{res[i]=(await ask([fl[i]])).map(x=>({...x,src:[i],images:(x.images||[]).filter(m=>m.index===0).map(m=>({...m,index:i}))}));}
+          catch(err){bad.push(`${fl[i].name} (${err.message||err})`);}fin++;say();}};
+        await Promise.all([run(),run()]);out=res.flat().filter(Boolean);
+        if(bad.length)A.msg=`초안을 만들지 못한 파일 ${bad.length}개: ${bad.join(", ")}`;}
+      out.forEach(x=>admAutoForce(A,x));if(!out.length)throw new Error(A.msg||"자료에서 올릴 내용을 찾지 못했습니다");A.out=out;}
     catch(err){A.msg="초안을 만들지 못했습니다: "+(err.message||err);}
     A.busy=false;if(document.getElementById("admAuto"))admRender();};
   const list=box.querySelector(".adm-drafts");if(!list)return;const O=A.out;
@@ -1872,7 +1903,7 @@ function admAutoBind(root){const A=ADM_AUTO,box=root.querySelector("#admAuto");i
         body:JSON.stringify({files,note:(A.note?A.note+"\n\n":"")+"수정 요청: "+ins,today:new Date().toISOString().slice(0,10),section:A.to||"",pubcat:A.pc||"",drafts})});
       const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||r.status);
       const items=(Array.isArray(d.items)?d.items:[d]).filter(x=>x&&x.section);if(!items.length)throw new Error("고친 초안이 비어 있습니다");items.forEach(x=>admAutoForce(A,x));
-      const set=new Set(idx);A.out=items.length===idx.length?O.map((x,i)=>set.has(i)?items[idx.indexOf(i)]:x):[...O.filter((x,i)=>i<idx[0]&&!set.has(i)),...items,...O.filter((x,i)=>i>idx[0]&&!set.has(i))];
+      const set=new Set(idx);A.out=items.length===idx.length?O.map((x,i)=>set.has(i)?{...items[idx.indexOf(i)],...(x.src?{src:x.src}:{})}:x):[...O.filter((x,i)=>i<idx[0]&&!set.has(i)),...items,...O.filter((x,i)=>i>idx[0]&&!set.has(i))];
       A.rev="";A.msg=`요청대로 초안을 고쳤습니다 (${items.length}건). 내용을 확인해 주세요.`;}
     catch(err){A.msg="초안을 고치지 못했습니다: "+(err.message||err);}
     A.rbusy=false;if(document.getElementById("admAuto"))admRender();};
@@ -1881,20 +1912,22 @@ function admAutoBind(root){const A=ADM_AUTO,box=root.querySelector("#admAuto");i
     if(c){O[+c.dataset.chk].skip=!c.checked;admRender();}if(q){const d=O[+q.dataset.sec],[sec,pc]=q.value.split(":");d.section=sec;if(pc){d.fields=d.fields||{};d.fields[sec==="posts"?"cat":"pubcat"]=pc;}admRender();}
     const u=e.target.closest("[data-dup]");if(u)O[+u.dataset.dup].dup=u.value;};
   list.onclick=e=>{const b=e.target.closest("[data-open]");if(!b)return;const d=O[+b.dataset.open],sec=d.section;
-    const use=new Set((d.images||[]).filter(x=>x.use).map(x=>x.index)),files=A.files.filter((f,i)=>use.has(i)||(O.length===1&&(!(d.images||[]).length||f.type==="application/pdf")));
+    const files=admDraftFiles(A,O,d);
     const di=d.dup==="new"?-1:admDupIdx(sec,d);d.opened=1;ADMTAB=sec;admRender();
     admEdit(sec,di,{fields:admAutoFields(sec,d.fields),files,onSaved:()=>{d.done=di>=0?"기존 항목을 업데이트함":`${ADM[sec].label[1]}에 저장함`;left();admRender();}});};
   const all=box.querySelector("#admAutoAll");
   if(all)all.onclick=async()=>{const todo=O.filter(d=>!d.done&&!d.skip);if(!todo.length){A.msg="저장할 초안을 골라 주세요.";return admRender();}
-    all.disabled=true;all.textContent="저장 중…";const by={};todo.forEach(d=>(by[d.section]||(by[d.section]=[])).push(d));
+    all.disabled=true;all.textContent="저장 중…";const say=t=>{const m=document.getElementById("admAutoMsg");if(m)m.textContent=t;},bad=[];const by={};todo.forEach(d=>(by[d.section]||(by[d.section]=[])).push(d));
     for(const [sec,ds] of Object.entries(by)){const S=ADM[sec],arr=S.get(),add=[],upd=[];
       for(const d of ds){const di=admDupIdx(sec,d),mode=di<0?"new":(d.dup||"skip");
         if(mode==="skip"){d.done="이미 있는 항목이라 건너뜀";continue;}
         if(mode==="upd"){const it={...arr[di],...admAutoFields(sec,d.fields)};S.prep?.(it);S.fin?.(it);arr[di]=it;upd.push(d);continue;}
-        const it={...S.blank(),...admAutoFields(sec,d.fields)};S.prep?.(it);S.fin?.(it);it.added=new Date().toISOString().slice(0,10);add.push([d,it]);}
+        const it={...S.blank(),...admAutoFields(sec,d.fields)};S.prep?.(it);
+        const fl=admDraftFiles(A,O,d);if(fl.length){try{await admAttach(sec,it,fl,!!A.pdfFull,t=>say(`"${it.title||it.name||""}" ${t}`));}catch(err){bad.push(`${it.title||it.name} (${err.message||err})`);continue;}}
+        S.fin?.(it);it.added=new Date().toISOString().slice(0,10);add.push([d,it]);}
       if(!add.length&&!upd.length)continue;
       if(await admSave(sec,[...add.map(([,it])=>it).reverse(),...arr])){add.forEach(([d])=>{d.done=`${S.label[1]}에 저장함`;});upd.forEach(d=>{d.done="기존 항목을 업데이트함";});}}
-    left();admRender();};
+    A.msg=bad.length?`사진·PDF를 올리지 못해 저장하지 않은 초안: ${bad.join(", ")}. '열어서 고치기'로 다시 해 주세요.`:"";left();admRender();};
 }
 async function admAdmins(){
   const body=document.getElementById("admBody");body.innerHTML=`<p>불러오는 중…</p>`;
