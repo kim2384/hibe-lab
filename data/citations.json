@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "source": "Google Scholar (via SerpApi)",
-  "total": 418,
+  "total": 422,
   "h_index": 7,
   "i10_index": 5,
   "articles": [
@@ -15,19 +15,19 @@
       "title": "Real-time daylight glare control using a low-cost, window-mounted HDRI sensor",
       "key": "realtimedaylightglarecontrolusingalowcostwindowmountedhdrisensor",
       "year": "2020",
-      "cites": 61
+      "cites": 62
     },
     {
       "title": "Performance evaluation of non-intrusive luminance mapping towards human-centered daylighting control",
       "key": "performanceevaluationofnonintrusiveluminancemappingtowardshumancentereddaylightingcontrol",
       "year": "2022",
-      "cites": 35
+      "cites": 36
     },
     {
       "title": "Semi-automated luminance map re-projection via high dynamic range imaging and indoor space 3-D reconstruction",
       "key": "semiautomatedluminancemapreprojectionviahighdynamicrangeimagingandindoorspace3dreconstruction",
       "year": "2021",
-      "cites": 27
+      "cites": 28
     },
     {
       "title": "An integrated method and web tool to assess visual environment in spaces with window shades",
@@ -45,7 +45,7 @@
       "title": "Utilization of programmable cameras for web-based sensing and control of daylight in buildings",
       "key": "utilizationofprogrammablecamerasforwebbasedsensingandcontrolofdaylightinbuildings",
       "year": "2021",
-      "cites": 7
+      "cites": 8
     },
     {
       "title": "A new control framework for the visual environment based on low-cost HDR luminance acquisition",
