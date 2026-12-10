@@ -288,7 +288,7 @@ html[lang=ko] .edu-sp{display:block}html[lang=ko] .edu-sp>span+span::before{cont
 .cv-bar span{display:flex;gap:8px}.cv-bar .btn-ghost{font-size:13px;padding:5px 12px;text-decoration:none}.cv-view iframe{flex:1;width:100%;border:0;background:#fff}
 .cv-bar .btn-ghost{white-space:nowrap}.pdf-pages{flex:1;align-self:stretch;width:100%;box-sizing:border-box;overflow:auto;background:#e9efeb;padding:8px;display:flex;flex-direction:column;gap:8px}.pdf-pages canvas{width:100%;height:auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}.pdf-wait{margin:auto;color:var(--muted)}
 .pub-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}.pub-links .btn-post{font-size:14px;padding:8px 16px}
-.adm-pchoice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.adm-pchoice b{width:100%;font-size:14px}
+.adm-fullchk,.adm-form label.adm-fullchk{display:flex;align-items:flex-start;gap:8px;margin:6px 0;font-size:14px;color:var(--ink);cursor:pointer}.adm-fullchk input,.adm-form .adm-fullchk input{flex:none;width:18px;height:18px;margin:1px 0 0;padding:0;accent-color:var(--teal)}.adm-fullchk b{font-weight:600}.adm-drafts .adm-fullchk{font-size:13px;margin:4px 0 0}
 .modal-box{background:var(--surface);color:var(--ink);border-radius:14px;width:min(640px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 @media (min-width:768px){.modal-box{width:min(1000px,92vw);max-width:96vw;max-height:min(92vh,1100px);min-width:420px;min-height:260px;resize:both}
   .modal-body{padding:28px 40px 36px}.modal-body h3{font-size:19px}.modal-body dl{grid-template-columns:120px 1fr;font-size:16px}.modal-body .pdesc,.modal-body .ptext,.modal-body .sum{font-size:16.5px}
@@ -1117,7 +1117,7 @@ let modalDown=null;$modal.addEventListener("mousedown",e=>{modalDown=e.target;})
 const modalLocked=()=>!!$mc.querySelector("#admForm");
 $modal.addEventListener("click",e=>{if(e.target===$modal&&modalDown===$modal&&!modalLocked())closeModal();modalDown=null;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$modal.hidden&&!modalLocked())closeModal();});
-function pubPdfBox(v){return v?`<a href="${esc(ADM_PREVIEW[v]||v)}" target="_blank" rel="noopener">올린 PDF 보기</a> <button type="button" class="btn-ghost" data-pdfdel>빼기</button>`:"<small>올린 PDF 없음 (첫 페이지 이미지만 쓰는 중)</small>";}
+function pubPdfBox(v){return v?`<a href="${esc(ADM_PREVIEW[v]||v)}" target="_blank" rel="noopener">올린 전문 PDF 보기</a> <button type="button" class="btn-ghost" data-pdfdel>빼기</button>`:"<small>올린 전문 PDF 없음 (표제 이미지만 쓰는 중)</small>";}
 /* 논문 PDF 보기: 창 안에서 보기 + 내려받기. 컴퓨터는 브라우저 PDF 뷰어, 휴대폰은 페이지를 그림으로 그려 보여 줌 */
 function openPdf(url,title){const src=new URL(url,location.href).href,name=(title||"paper").replace(/[\\/:*?"<>|]+/g," ").slice(0,80)+".pdf",touch=matchMedia("(pointer:coarse)").matches;
   openModal(`<div class="cv-view"><div class="cv-bar"><b id="mTitle">PDF</b><span><a class="btn-ghost" href="${esc(src)}" download="${esc(name)}">${T("Download","내려받기")}</a><a class="btn-ghost" href="${esc(src)}" target="_blank" rel="noopener">${T("Open in new tab","새 창에서 열기")}</a></span></div>
@@ -1360,10 +1360,10 @@ const admIdb=()=>new Promise((ok,no)=>{const q=indexedDB.open("hibe-adm",1);q.on
 async function admIdbSet(v){try{const db=await admIdb();await new Promise(ok=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,"files");t.oncomplete=t.onerror=ok;});}catch(e){}}
 async function admIdbGet(){try{const db=await admIdb();return await new Promise(ok=>{const q=db.transaction("kv").objectStore("kv").get("files");q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([]);});}catch(e){return []}}
 let admFilesSaved=null,admDraftOK=false;
-function admDraftSave(){if(!admDraftOK)return;const A=ADM_AUTO;try{const o={out:A.out,note:A.note||"",to:A.to||"",pc:A.pc||"",ac:A.ac||"",each:A.each??null,pdfFull:!!A.pdfFull};
+function admDraftSave(){if(!admDraftOK)return;const A=ADM_AUTO;try{const o={out:A.out,note:A.note||"",to:A.to||"",pc:A.pc||"",ac:A.ac||"",each:A.each??null};
   if(A.out?.length||o.note)localStorage.setItem(ADM_DKEY,JSON.stringify(o));else localStorage.removeItem(ADM_DKEY);}catch(e){}
   if(admFilesSaved!==A.files){admFilesSaved=A.files;admIdbSet(A.files);}}
-async function admDraftLoad(){const A=ADM_AUTO;try{const o=JSON.parse(localStorage.getItem(ADM_DKEY)||"null");if(o){A.out=o.out||null;A.note=o.note||"";A.to=o.to||"";A.pc=o.pc||"";A.ac=o.ac||"";A.each=o.each??null;A.pdfFull=!!o.pdfFull;}}catch(e){}
+async function admDraftLoad(){const A=ADM_AUTO;try{const o=JSON.parse(localStorage.getItem(ADM_DKEY)||"null");if(o){A.out=o.out||null;A.note=o.note||"";A.to=o.to||"";A.pc=o.pc||"";A.ac=o.ac||"";A.each=o.each??null;}}catch(e){}
   const f=await admIdbGet();if(f?.length&&!A.files.length){A.files=f;admFilesSaved=f;}}
 admDraftLoad().finally(()=>{admDraftOK=true;admRender();});
 const ADM_URL=new Map();const admFileUrl=f=>{if(!ADM_URL.has(f))ADM_URL.set(f,URL.createObjectURL(f));return ADM_URL.get(f);};
@@ -1422,7 +1422,7 @@ const ADM = {
     sort:(a,b)=>b.year-a.year, title:p=>p.title, sub:p=>`${p.year} · ${(SITE.pubCats.find(c=>c[0]===p.cat)||[,""])[1]}`,
     blank:()=>({cat:"sci",year:new Date().getFullYear(),authors:"",title:"",venue:"",doi:"",summary:"",corr:"",cover:"",pdf:"",oa:""}),
     fields:[["cat","분류","select",()=>SITE.pubCats.map(([k,en,kr])=>[k,kr+" · "+en])],["year","연도","number"],["title","제목","text",1],["authors","저자 (예: Kim, J., Lee, H., & Kim, M.)","text"],
-      ["venue","학술지·학회 (권호, 쪽)","text"],["doi","DOI (예: 10.1016/j.buildenv.2020.106912)","text"],["corr","교신저자 표시할 이름 (예: Kim, M.)","text"],["summary","요약","textarea"],["pdf","논문 PDF (첫 페이지 이미지만 또는 PDF 전체)","pdfpage"],["oa","오픈 액세스 여부 (OA일 때만 팝업에 Open Access 표시와 PDF 보기 버튼)","select",()=>[["","OA 아님: PDF는 표지·초록용으로만 저장"],["1","오픈 액세스: PDF 공개"]]],["cover","논문 첫 페이지 이미지 (직접 올려도 됩니다)","image"]]},
+      ["venue","학술지·학회 (권호, 쪽)","text"],["doi","DOI (예: 10.1016/j.buildenv.2020.106912)","text"],["corr","교신저자 표시할 이름 (예: Kim, M.)","text"],["summary","요약","textarea"],["pdf","논문 PDF (표제 이미지만 또는 전문)","pdfpage"],["oa","오픈 액세스 여부 (OA일 때만 팝업에 Open Access 표시와 PDF 보기 버튼)","select",()=>[["","OA 아님: PDF는 표지·초록용으로만 저장"],["1","오픈 액세스: PDF 공개"]]],["cover","논문 첫 페이지 이미지 (직접 올려도 됩니다)","image"]]},
 };
 const ADM_KEYS=Object.keys(ADM);
 
@@ -1636,9 +1636,10 @@ function admEdit(key,i,pre){
   if(pre?.fields)Object.assign(it,pre.fields);S.prep?.(it);
   const imgList=(name,urls,caps)=>`<div class="adm-imgs${caps?" has-caps":""}" data-f="${name}">${urls.map((u,j)=>`<figure data-j="${j}"><img src="${esc(u)}" alt=""><span><button type="button" data-m="l" aria-label="앞으로">←</button><button type="button" data-m="r" aria-label="뒤로">→</button><button type="button" data-m="x" aria-label="빼기">✕</button></span>${caps?`<button type="button" class="adm-cap${caps[j]?" on":""}" data-cap="${j}" title="${esc(caps[j]||"")}">${caps[j]?"✎ "+esc(caps[j]):"+ 사진 설명"}</button>`:""}</figure>`).join("")}</div>`;
   const fld=([k,label,type,opt])=>{const v=it[k];
-    if(type==="pdfpage")return `<div class="adm-f adm-plan"><span>${label}</span><div class="adm-pdf" data-pf>${pubPdfBox(v)}</div><label class="adm-pdfpick">PDF 파일 고르기<input type="file" id="admPdf" accept="application/pdf"></label>
-      <div class="adm-pchoice" hidden><b>이 PDF를 어떻게 올릴까요?</b><button type="button" class="btn-ghost" data-pm="page">첫 페이지 이미지만</button><button type="button" class="btn-post" data-pm="full">PDF 전체 올리기</button></div>
-      <small>첫 페이지 이미지만: PDF는 저장하지 않고 첫 페이지를 표지 이미지로만 씁니다. PDF 전체: 방문자가 논문 창에서 PDF를 열어 보고 내려받을 수 있습니다 (표지 이미지도 함께 만듭니다). 공개해도 되는 PDF만 올려 주세요. 공개 PDF가 있는 논문은 저장 후 표지가 자동으로도 만들어집니다.</small><p class="adm-msg" id="admPdfMsg"></p></div>`;
+    if(type==="pdfpage")return `<div class="adm-f adm-plan"><span>${label}</span><div class="adm-pdf" data-pf>${pubPdfBox(v)}</div>
+      <label class="adm-fullchk"><input type="checkbox" id="admPdfFull"${v||pre?.full?" checked":""}><span><b>전문(PDF 전체) 올리기</b> · 체크하지 않으면 표제(제목·저자·초록 쪽) 이미지만 올립니다</span></label>
+      <label class="adm-pdfpick">PDF 파일 고르기<input type="file" id="admPdf" accept="application/pdf"></label>
+      <small>표제 이미지는 항상 만듭니다. 전문을 체크하면 방문자가 논문 창에서 PDF를 열어 보고 내려받을 수 있습니다 (오픈 액세스로 표시). 공개해도 되는 PDF(OA)만 체크해 주세요. 체크는 PDF를 고른 뒤에 바꿔도 됩니다.</small><p class="adm-msg" id="admPdfMsg"></p></div>`;
     if(type==="plan")return i>=0?"":`<div class="adm-f adm-plan"><label>${label}<input type="file" id="admPlan" accept="application/pdf,.txt,.md,text/plain"></label><small>PDF를 올리면 과제명·기간·기관·연구비·역할·설명을 채워 넣습니다. 채워진 내용은 꼭 확인해 주세요.</small><p class="adm-msg" id="admPlanMsg"></p></div>`;
     if(type==="money"){const kr=amtKRW(v);return `<div class="adm-f"><span>${label}</span><div class="adm-money" data-k="${k}"><input type="text" inputmode="decimal" class="am-n" value="${kr==null?"":Math.round(kr).toLocaleString("en-US")}" placeholder="금액 (숫자만)" autocomplete="off"><select class="am-c"><option value="KRW">KRW (원)</option><option value="USD">USD ($)</option></select></div><input type="hidden" name="${k}" value="${esc(v??"")}"><small class="adm-amt" data-for="${k}"></small></div>`;}
     if(type==="pick5"){const all=[...new Set(SITE.members.flatMap(m=>m.interests||[]).map(x=>x.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -1723,24 +1724,29 @@ function admEdit(key,i,pre){
   /* 자동 작성에서 넘어온 파일: 사진은 알맞은 칸에 올리고, 논문 PDF는 첫 페이지를 표지로 */
   if(pre?.files?.length)(async()=>{const imgs=pre.files.filter(x=>/^image\//.test(x.type)),pdfs=pre.files.filter(x=>x.type==="application/pdf");
     if(key==="posts"||key==="awards"){if(imgs.length)await addImgs("gallery",0,imgs);}
-    else if(key==="pubs"){if(pdfs.length){try{msg("논문 첫 페이지를 그리는 중…");it.cover=await admUpload(await pdfFirstPage(pdfs[0]),1400,"papers");redraw("cover");msg("");}catch(err){msg("첫 페이지 이미지를 만들지 못했습니다: "+(err.message||err));}}
-      else if(imgs.length)await addImgs("cover",1,imgs.slice(0,1));}
+    else if(key==="pubs"){if(!pdfs.length&&imgs.length)await addImgs("cover",1,imgs.slice(0,1));}
     else if(key==="projects"){if(imgs.length)await addImgs("img",1,imgs.slice(0,1));if(imgs.length>1)await addImgs("more",0,imgs.slice(1));}
     else if(key==="members"){if(imgs.length)await addImgs("photo",1,imgs.slice(0,1));}})();
   const pdfIn=f.querySelector("#admPdf");
-  if(pdfIn){const ch=f.querySelector(".adm-pchoice"),pm=t=>{f.querySelector("#admPdfMsg").textContent=t;},box=f.querySelector(".adm-pdf[data-pf]");let pf=null;
-    const pbox=()=>{box.innerHTML=pubPdfBox(it.pdf);};
-    box.addEventListener("click",e=>{if(e.target.closest("[data-pdfdel]")){it.pdf="";pbox();pm("PDF를 뺐습니다. 저장을 눌러 주세요.");}});
-    pdfIn.onchange=()=>{pf=pdfIn.files[0];pdfIn.value="";if(!pf)return;if(pf.size>25e6){pf=null;return pm("PDF가 너무 큽니다 (25MB 이하).");}ch.hidden=false;pm(`고른 파일: ${pf.name}`);};
-    ch.addEventListener("click",async e=>{const b=e.target.closest("[data-pm]");if(!b||!pf)return;const file=pf,full=b.dataset.pm==="full";pf=null;ch.hidden=true;
-      try{pm("첫 페이지를 그리는 중…");const blob=await pdfFirstPage(file),from=pdfFirstPage.page||1;pm("표지 이미지를 올리는 중…");it.cover=await admUpload(blob,1400,"papers");redraw("cover");
-        if(full){let up=file;if(from>1){pm(`앞의 ${from-1}쪽(광고·안내)을 빼는 중…`);try{up=await pdfFromPage(file,from);}catch(err){up=file;}}
-          pm("PDF 전체를 올리는 중…");const data=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(",")[1]);fr.readAsDataURL(up);});
-          const path=`images/uploads/papers/${Date.now()}-${(file.name.replace(/\.pdf$/i,"").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,40)||"paper")}.pdf`;
-          const r=await ghPut(path,{message:`관리 화면: 논문 PDF 올림 (${ADMIN.login})`,content:data});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status);
-          ADM_PREVIEW[path]=URL.createObjectURL(up);it.pdf=path;pbox();}
-        pm(full?"PDF 전체와 표지 이미지를 올렸습니다. 저장을 눌러 주세요.":"첫 페이지 이미지를 만들었습니다. 저장을 눌러 주세요.");}
-      catch(err){pm("올리지 못했습니다: "+(err.message||err));}});}
+  if(pdfIn){const chk=f.querySelector("#admPdfFull"),pm=t=>{f.querySelector("#admPdfMsg").textContent=t;},box=f.querySelector(".adm-pdf[data-pf]");let pf=null,busy=false;
+    const pbox=()=>{box.innerHTML=pubPdfBox(it.pdf);},oaSet=v=>{const o=f.elements.oa;if(o)o.value=v;};
+    box.addEventListener("click",e=>{if(e.target.closest("[data-pdfdel]")){it.pdf="";chk.checked=false;oaSet("");pbox();pm("PDF를 뺐습니다. 저장을 눌러 주세요.");}});
+    /* 전문 올리기: 표지 앞 광고·안내 쪽을 잘라낸 PDF를 올림 */
+    const putFull=async(file,from)=>{let up=file;if(from>1){pm(`앞의 ${from-1}쪽(광고·안내)을 빼는 중…`);try{up=await pdfFromPage(file,from);}catch(err){up=file;}}
+      pm("PDF 전체를 올리는 중…");it.pdf=await admPdfPut(up,file.name);oaSet("1");pbox();};
+    /* PDF를 고르면 바로: 표제 이미지는 항상, 전문은 체크했을 때만 */
+    const go=async file=>{busy=true;chk.disabled=true;
+      try{pm("표제 쪽을 그리는 중…");const blob=await pdfFirstPage(file),from=pdfFirstPage.page||1;pf={file,from};pm("표제 이미지를 올리는 중…");it.cover=await admUpload(blob,1400,"papers");redraw("cover");
+        if(chk.checked)await putFull(file,from);else if(it.pdf){it.pdf="";oaSet("");pbox();}
+        pm(chk.checked?"전문 PDF와 표제 이미지를 올렸습니다. 저장을 눌러 주세요.":"표제 이미지를 만들었습니다 (전문은 올리지 않음). 저장을 눌러 주세요.");}
+      catch(err){pm("올리지 못했습니다: "+(err.message||err));}busy=false;chk.disabled=false;};
+    pdfIn.onchange=()=>{const file=pdfIn.files[0];pdfIn.value="";if(!file||busy)return;if(file.size>25e6)return pm("PDF가 너무 큽니다 (25MB 이하).");go(file);};
+    /* 체크를 나중에 바꾸면: 켜면 고른 PDF 전문을 올리고, 끄면 전문을 뺌 (표제 이미지는 그대로) */
+    chk.onchange=async()=>{if(busy)return;
+      if(!chk.checked){if(it.pdf){it.pdf="";oaSet("");pbox();pm("전문을 뺐습니다. 표제 이미지만 남습니다. 저장을 눌러 주세요.");}return;}
+      if(it.pdf)return;if(!pf){pm("전문으로 올릴 PDF 파일을 골라 주세요.");return;}
+      busy=true;chk.disabled=true;try{await putFull(pf.file,pf.from);pm("전문 PDF를 올렸습니다. 저장을 눌러 주세요.");}catch(err){chk.checked=false;pm("올리지 못했습니다: "+(err.message||err));}busy=false;chk.disabled=false;};
+    const pre0=(pre?.files||[]).find(x=>x.type==="application/pdf");if(pre0)go(pre0);}
   const plan=f.querySelector("#admPlan");
   if(plan)plan.onchange=async()=>{const file=plan.files[0];if(!file)return;const pm=t=>{f.querySelector("#admPlanMsg").textContent=t;};
     if(file.size>20e6)return pm("파일이 너무 큽니다 (20MB 이하).");pm("계획서를 읽고 개요를 쓰는 중입니다… (1분 정도 걸릴 수 있어요)");
@@ -1801,14 +1807,13 @@ function admAutoHTML(){const A=ADM_AUTO,o=A.out;
     ${o?.length?`<div class="adm-auto-out"><p><b>초안 ${o.length}건</b> <small>각 건의 메뉴를 확인하고, 하나씩 열어 고치거나 고른 것을 한꺼번에 저장하세요.</small></p>
       <ol class="adm-drafts">${o.map((d,n)=>`<li data-n="${n}" class="${d.done?"done":""}"><label class="adm-dchk"><input type="checkbox" data-chk="${n}"${d.done?" disabled":d.skip?"":" checked"}></label>
         <div class="adm-dtx"><select data-sec="${n}"${d.done?" disabled":""}>${admSecOpts().map(([v,l])=>`<option value="${v}"${v===admSecVal(d)?" selected":""}>${l}</option>`).join("")}</select>
-        <b>${esc(d.fields?.title||d.fields?.name||"(제목 없음)")}</b>${(d.src||[]).some(k=>A.files[k])?`<small>📄 ${esc(d.src.filter(k=>A.files[k]).map(k=>A.files[k].name).join(", "))}</small>`:""}${d.reason?`<small>${esc(d.reason)}</small>`:""}${(()=>{const ix=(d.images||[]).filter(x=>x.use&&A.files[x.index]).map(x=>x.index);return ix.length?admThumbs(ix.map(k=>A.files[k]),ix,false):"";})()}${d.opened&&!d.done?`<em>편집 창에서 열었음 · 저장 전이라 다시 열 수 있어요</em>`:""}${(()=>{if(d.done)return "";const di=admDupIdx(d.section,d);if(di<0)return "";const ex=ADM[d.section].get()[di];
+        <b>${esc(d.fields?.title||d.fields?.name||"(제목 없음)")}</b>${(d.src||[]).some(k=>A.files[k])?`<small>📄 ${esc(d.src.filter(k=>A.files[k]).map(k=>A.files[k].name).join(", "))}</small>`:""}${d.reason?`<small>${esc(d.reason)}</small>`:""}${!d.done&&d.section==="pubs"&&admDraftFiles(A,o,d).some(f=>f.type==="application/pdf")?`<label class="adm-fullchk"><input type="checkbox" data-full="${n}"${d.full?" checked":""}><span><b>전문(PDF 전체) 올리기</b> · 체크하지 않으면 표제 이미지만</span></label>`:""}${(()=>{const ix=(d.images||[]).filter(x=>x.use&&A.files[x.index]).map(x=>x.index);return ix.length?admThumbs(ix.map(k=>A.files[k]),ix,false):"";})()}${d.opened&&!d.done?`<em>편집 창에서 열었음 · 저장 전이라 다시 열 수 있어요</em>`:""}${(()=>{if(d.done)return "";const di=admDupIdx(d.section,d);if(di<0)return "";const ex=ADM[d.section].get()[di];
           return `<div class="adm-dup"><span>⚠ 이미 올라간 항목과 겹쳐요: "${esc(ex.title||ex.name)}"</span><select data-dup="${n}">${[["skip","건너뛰기"],["upd","기존 항목을 이 내용으로 업데이트"],["new","그래도 따로 새로 추가"]].map(([v,l])=>`<option value="${v}"${(d.dup||"skip")===v?" selected":""}>${l}</option>`).join("")}</select></div>`;})()}${d.done?`<em>${esc(d.done)}</em>`:""}</div>
         ${d.done?"":`<button type="button" class="btn-ghost" data-open="${n}">열어서 고치기</button>`}</li>`).join("")}</ol>
       ${o.some(d=>!d.done)?`<div class="adm-rev"><label for="admRev"><b>초안 고치기</b> <small>고른 초안을 어떻게 고칠지 적으면 Claude가 다시 써 줍니다.</small></label>
         <textarea id="admRev" rows="2" placeholder="예) 제목을 영어로 바꿔 줘 · 날짜는 2026-11-20 · 2번은 수상으로 옮겨 줘 · 설명을 두 줄로 줄여 줘">${esc(A.rev||"")}</textarea>
         <div class="adm-auto-act"><button type="button" class="btn-post" id="admRevGo"${A.rbusy||A.busy?" disabled":""}>${A.rbusy?"고치는 중… (1분 정도)":`고른 ${o.filter(d=>!d.done&&!d.skip).length}건 고치기`}</button></div></div>`:""}
-      ${o.some(d=>!d.done)?`${o.some(d=>!d.done&&!d.skip&&d.section==="pubs"&&admDraftFiles(A,o,d).some(f=>f.type==="application/pdf"))?`<div class="adm-auto-to"><span>논문 PDF</span><div class="seg" id="admPdfMode">${[[0,"표지 이미지만"],[1,"PDF 전체도 올리기 (Open Access로 공개)"]].map(([v,l])=>`<button type="button" data-pf="${v}" aria-pressed="${+!!A.pdfFull===v}">${l}</button>`).join("")}</div></div>`:""}
-      <div class="adm-auto-act"><button type="button" class="btn-post" id="admAutoAll">고른 ${o.filter(d=>!d.done&&!d.skip).length}건 한꺼번에 저장</button><small class="adm-note">각 초안의 사진·논문 표지(PDF 첫 페이지)도 함께 올립니다. 사진 설명이나 세부 내용은 저장 뒤 편집에서 고칠 수 있어요.</small></div>`:""}</div>`:""}</div>`;}
+      ${o.some(d=>!d.done)?`      <div class="adm-auto-act"><button type="button" class="btn-post" id="admAutoAll">고른 ${o.filter(d=>!d.done&&!d.skip).length}건 한꺼번에 저장</button><small class="adm-note">각 초안의 사진과 논문 표제 이미지도 함께 올립니다. 논문 전문은 '전문 올리기'를 체크한 초안만 올립니다.</small></div>`:""}</div>`:""}</div>`;}
 /* 중복 찾기: 같은 메뉴에 제목(구성원은 이름)이 같거나 거의 같은 항목 */
 const admNorm=t=>String(t||"").toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]+/g," ").trim();
 function admDupIdx(sec,d){const S=ADM[sec];if(!S)return -1;const t=admNorm(d.fields?.title||d.fields?.name);if(t.length<4)return -1;const w=new Set(t.split(" "));
@@ -1871,7 +1876,6 @@ function admAutoBind(root){const A=ADM_AUTO,box=root.querySelector("#admAuto");i
   box.querySelector(".adm-thumbs")?.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-rmf]");if(!b)return;e.preventDefault();const k=+b.dataset.rmf;A.files=A.files.filter((x,j)=>j!==k);
     (A.out||[]).forEach(d=>{d.images=(d.images||[]).filter(x=>x.index!==k).map(x=>x.index>k?{...x,index:x.index-1}:x);if(d.src)d.src=d.src.filter(x=>x!==k).map(x=>x>k?x-1:x);});admRender();});
   const ea=box.querySelector("#admAutoEach");if(ea)ea.onclick=e=>{const b=e.target.closest("[data-each]");if(!b)return;A.each=+b.dataset.each;admRender();};
-  const pfm=box.querySelector("#admPdfMode");if(pfm)pfm.onclick=e=>{const b=e.target.closest("[data-pf]");if(!b)return;A.pdfFull=b.dataset.pf==="1";admRender();};
   box.querySelector("#admAutoGo").onclick=async()=>{if(!A.files.length&&!(A.note||"").trim()){A.msg="파일이나 메모를 넣어 주세요.";return admRender();}
     if(A.out?.some(d=>!d.done)&&!confirm("새 초안을 만들면 지금 초안은 바뀝니다. 계속할까요?"))return;
     const each=admEach(A);if(!each&&A.files.length>12){A.msg="묶어서 만들 때는 파일 12개까지입니다. '파일마다 게시물 따로'를 고르거나 파일을 줄여 주세요.";return admRender();}
@@ -1909,12 +1913,12 @@ function admAutoBind(root){const A=ADM_AUTO,box=root.querySelector("#admAuto");i
     A.rbusy=false;if(document.getElementById("admAuto"))admRender();};
   const left=()=>{if(O.every(d=>d.done)){A.files=[];A.note="";}};
   list.onchange=e=>{const c=e.target.closest("[data-chk]"),q=e.target.closest("[data-sec]");
-    if(c){O[+c.dataset.chk].skip=!c.checked;admRender();}if(q){const d=O[+q.dataset.sec],[sec,pc]=q.value.split(":");d.section=sec;if(pc){d.fields=d.fields||{};d.fields[sec==="posts"?"cat":"pubcat"]=pc;}admRender();}
+    if(c){O[+c.dataset.chk].skip=!c.checked;admRender();}const fu=e.target.closest("[data-full]");if(fu){O[+fu.dataset.full].full=fu.checked;admDraftSave();}if(q){const d=O[+q.dataset.sec],[sec,pc]=q.value.split(":");d.section=sec;if(pc){d.fields=d.fields||{};d.fields[sec==="posts"?"cat":"pubcat"]=pc;}admRender();}
     const u=e.target.closest("[data-dup]");if(u)O[+u.dataset.dup].dup=u.value;};
   list.onclick=e=>{const b=e.target.closest("[data-open]");if(!b)return;const d=O[+b.dataset.open],sec=d.section;
     const files=admDraftFiles(A,O,d);
     const di=d.dup==="new"?-1:admDupIdx(sec,d);d.opened=1;ADMTAB=sec;admRender();
-    admEdit(sec,di,{fields:admAutoFields(sec,d.fields),files,onSaved:()=>{d.done=di>=0?"기존 항목을 업데이트함":`${ADM[sec].label[1]}에 저장함`;left();admRender();}});};
+    admEdit(sec,di,{fields:admAutoFields(sec,d.fields),files,full:!!d.full,onSaved:()=>{d.done=di>=0?"기존 항목을 업데이트함":`${ADM[sec].label[1]}에 저장함`;left();admRender();}});};
   const all=box.querySelector("#admAutoAll");
   if(all)all.onclick=async()=>{const todo=O.filter(d=>!d.done&&!d.skip);if(!todo.length){A.msg="저장할 초안을 골라 주세요.";return admRender();}
     all.disabled=true;all.textContent="저장 중…";const say=t=>{const m=document.getElementById("admAutoMsg");if(m)m.textContent=t;},bad=[];const by={};todo.forEach(d=>(by[d.section]||(by[d.section]=[])).push(d));
@@ -1923,7 +1927,7 @@ function admAutoBind(root){const A=ADM_AUTO,box=root.querySelector("#admAuto");i
         if(mode==="skip"){d.done="이미 있는 항목이라 건너뜀";continue;}
         if(mode==="upd"){const it={...arr[di],...admAutoFields(sec,d.fields)};S.prep?.(it);S.fin?.(it);arr[di]=it;upd.push(d);continue;}
         const it={...S.blank(),...admAutoFields(sec,d.fields)};S.prep?.(it);
-        const fl=admDraftFiles(A,O,d);if(fl.length){try{await admAttach(sec,it,fl,!!A.pdfFull,t=>say(`"${it.title||it.name||""}" ${t}`));}catch(err){bad.push(`${it.title||it.name} (${err.message||err})`);continue;}}
+        const fl=admDraftFiles(A,O,d);if(fl.length){try{await admAttach(sec,it,fl,!!d.full,t=>say(`"${it.title||it.name||""}" ${t}`));}catch(err){bad.push(`${it.title||it.name} (${err.message||err})`);continue;}}
         S.fin?.(it);it.added=new Date().toISOString().slice(0,10);add.push([d,it]);}
       if(!add.length&&!upd.length)continue;
       if(await admSave(sec,[...add.map(([,it])=>it).reverse(),...arr])){add.forEach(([d])=>{d.done=`${S.label[1]}에 저장함`;});upd.forEach(d=>{d.done="기존 항목을 업데이트함";});}}
