@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "source": "Google Scholar (via SerpApi)",
-  "total": 422,
+  "total": 423,
   "h_index": 7,
   "i10_index": 5,
   "articles": [
@@ -9,7 +9,7 @@
       "title": "The effect of lighting environment on task performance in buildings–A review",
       "key": "theeffectoflightingenvironmentontaskperformanceinbuildingsareview",
       "year": "2020",
-      "cites": 251
+      "cites": 252
     },
     {
       "title": "Real-time daylight glare control using a low-cost, window-mounted HDRI sensor",
