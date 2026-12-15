@@ -27,13 +27,14 @@ var CV_CSS=`
 .cv ul.cols li{break-inside:avoid;margin:0 0 2px}
 .cv .note{font-size:12px;color:var(--cv-mute);margin:2px 0 0}
 @media (max-width:640px){.cv{padding:20px 15px;font-size:14px}.cv-hd h1{font-size:21px}.cv-ph{width:72px;height:88px}.cv ul.cols{columns:1}.cv-i{gap:10px}.cv-i .d{font-size:12.5px}}
-@media print{.cv{padding:0;max-width:none;font-size:10pt}.cv a{color:var(--cv-ink);text-decoration:none}.cv-hd p a{color:var(--cv-acc)}}
+@media print{.cv{padding:0;max-width:none;font-size:10pt}}
 `;
 function cvEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function cvMd(s){
   var h=cvEsc(s),links=[];
   h=h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(_,t,u){links.push('<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>');return "\u0000"+(links.length-1)+"\u0000";});
   h=h.replace(/(^|[\s(])(https?:\/\/[^\s<]+[^\s<.,;)])/g,function(_,p,u){links.push('<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>');return p+"\u0000"+(links.length-1)+"\u0000";});
+  h=h.replace(/(^|[\s(])(?:doi:\s*)?(10\.\d{4,9}\/[^\s<]+[^\s<.,;)])/gi,function(_,p,d){links.push('<a href="https://doi.org/'+d+'" target="_blank" rel="noopener">https://doi.org/'+d+'</a>');return p+"\u0000"+(links.length-1)+"\u0000";});
   h=h.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
   return h.replace(/\u0000(\d+)\u0000/g,function(_,i){return links[+i];});
 }
