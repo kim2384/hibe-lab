@@ -1,0 +1,291 @@
+{
+ "id": "cho-hyungjoon",
+ "name": "조형준, M.S.",
+ "lines": [
+  "ericcho@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "연구 분야",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "커뮤니티 규모 건물 외피 기반 태양광 잠재력 분석",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "공공데이터 기반 도시 스케일 일사 잠재력 분석 및 평가",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "물리정보 기반 딥러닝 모델을 활용한 도시 일사량 예측 자동화",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "학력",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "**중앙대학교**, 서울, 한국",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "M.S., Department of Architecture & Building Science",
+       "d": "2026.03 – Present",
+       "sub": []
+      },
+      {
+       "t": "B.S., School of Architecture & Building Science",
+       "d": "2020.03 – 2026.02",
+       "sub": [
+        "지도교수: 김영수 (Michael Kim)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "연구 경력",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Undergraduate Researcher, Chung-Ang University",
+       "d": "2024.03 – Present",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "연구 실적",
+   "groups": [
+    {
+     "title": "국가연구과제 (4회)",
+     "style": "num",
+     "items": [
+      {
+       "t": "증강 도시 디지털트윈 – 물리정보기반신경망 기반 초고속 일사 예측 시뮬레이션 기법 개발",
+       "d": "2025.09 – Present",
+       "sub": [
+        "[중앙대학교 산학협력단]"
+       ]
+      },
+      {
+       "t": "중앙대학교 탄소중립 ESG 미래선도 실전문제연구단",
+       "d": "2025.08 – 2025.12",
+       "sub": [
+        "[중앙대학교 산학협력단]"
+       ]
+      },
+      {
+       "t": "True Twin: 혼합현실에서의 다자간 분산 협업 및 설비 예지보전을 위한 AI 기반 초실감형 산업 디지털 트윈 원천기술 개발",
+       "d": "2025.07 – Present",
+       "sub": [
+        "[한국뉴욕주립대학교]"
+       ]
+      },
+      {
+       "t": "넷제로 에너지 달성을 위한 건물 커뮤니티용 데이터 기반 신재생에너지 설계 및 운영 최적화 응용기술 개발",
+       "d": "2024.08 – 2025.02",
+       "sub": [
+        "[중앙대학교 산학협력단]"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "국내외학술대회 논문 (8회)",
+     "style": "num",
+     "items": [
+      {
+       "t": "Yoon, Dae-Min. & Cho, Hyung-Joon. & Jang, Hyeon-Jin. & Kim, Young-Su (2025) “Sensitivity Study on Albedo Settings in Solar Irradiance Simulations via Image-Based Method”.",
+       "d": "",
+       "sub": [
+        "[KIEAE]"
+       ]
+      },
+      {
+       "t": "Hyeonjin Jang, Daemin Yoon, Hyungjoon Cho, & Michael Kim. (2025). Development of a Public GIS-Based Community Digital Twin Modeling Process for Optimized PV Design.",
+       "d": "",
+       "sub": [
+        "[KIEAE]"
+       ]
+      },
+      {
+       "t": "Daemin Yoon, Kyungmin Kang, Hyeonjin Jang, Hyungjoon Cho, Michael Kim (2025) ”Sensitivity Analysis of Albedo Input Settings for Vertical Facades in Community-Scale Solar Irradiance Simulation”",
+       "d": "",
+       "sub": [
+        "[Building Simulation 2025 (BS2025)]"
+       ]
+      },
+      {
+       "t": "Daemin Yoon, Kyungmin Kang, Hyeonjin Jang, Hyungjoon Cho, & Michael Kim. (2025). Fisheye Image-Based Methodology for Effective Albedo Estimation in Urban Solar Irradiance Modeling.",
+       "d": "",
+       "sub": [
+        "[KIAEBS]"
+       ]
+      },
+      {
+       "t": "Hyeonjin Jang, Hyungjoon Cho, Daemin Yoon, & Michael Kim. (2025). GIS-Based 3D Urban Modeling and Tensor Database Construction Process for Urban Solar Irradiance Analysis.",
+       "d": "",
+       "sub": [
+        "[KIAEBS]"
+       ]
+      },
+      {
+       "t": "Daemin Yoon, Hyeonjin Jang, Hyungjoon Cho, & Michael Kim. (2025). Sensitivity Analysis of Albedo Parameters in Community-Scale Solar Irradiance Simulation.",
+       "d": "",
+       "sub": [
+        "[KSES]"
+       ]
+      },
+      {
+       "t": "Hyeonjin Jang, Hyungjoon Cho, Daemin Yoon, & Michael Kim. (2025). Open GIS Data-Driven Pipeline for Community-Scale Digital Twin Construction.",
+       "d": "",
+       "sub": [
+        "[KSES]"
+       ]
+      },
+      {
+       "t": "Yoon, Dae-Min. & Jang, Hyeon-Jin. & Cho, Hyung-Joon. & Kim, Young-Su., (2024) “Community-Scale Rooftop PV Yield Simulation Pipeline Leveraging Public Database & GIS”.",
+       "d": "",
+       "sub": [
+        "[KIAEBS]"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "공모전 (3 회)",
+     "style": "num",
+     "items": [
+      {
+       "t": "Cho, Hyung-Joon. & Jang, Hyeon-Jin. (2025) “제로에너지 성능 향상을 위한 통합 그린리모델링 설계”.",
+       "d": "",
+       "sub": [
+        "[그린리모델링 창조센터]"
+       ]
+      },
+      {
+       "t": "Cho, Hyung-Joon. & Jang, Hyeon-Jin. (2025) “Construction of a Community-Scale 3D Solar Irradiance Database and Analysis of Building-Envelope Photovoltaic Potential”.",
+       "d": "",
+       "sub": [
+        "[한국건축친환경건축설비학회]"
+       ]
+      },
+      {
+       "t": "Cho, Hyung-Joon. & Yoon, Dae-Min. & Jang, Hyeon-Jin. (2024) “Development Rooftop PV Retrofit Index for Aged Urban Areas via Public Data and Solar Irrandiance Simulation”.",
+       "d": "",
+       "sub": [
+        "[한국건축친환경건축설비학회]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "수상 실적",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "한국건축친환경설비학회 건축환경설비기술 공모전 (공학기술트랙) 최우수상",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "한국건축친환경설비학회 건축환경설비기술 공모전 (공학기술트랙) 장려상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025 X-Corps Plus 페스티벌 최우수상 (한국연구재단 이사장상)",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025 제 61회 중앙건축전 우수상 (신현식 명예교수 상)",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025 제 61회 중앙건축전 봉사상 (중앙대학교 건축학부장 상)",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025 CAU 공학학술제 공과대학장상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025 Green Remodeling Challenge 장려상 (대한건축학회 회장상)",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "연구 툴",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "건물 에너지 시뮬레이션: Rhino_ClimateStudio; Rhino_Ladybug; Radiance, Design Builder",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "GIS 프로그램 ArcGIS Pro; QGIS",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "일반 공학계산 툴: MATLAB",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "프로그래밍 언어: Python; C++",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "건축 모델링 툴: AutoCAD; Revit; Rhino 8.0",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

@@ -1,0 +1,119 @@
+{
+ "id": "yong-taehyun",
+ "name": "Taehyun Yong, Undergraduate Student",
+ "lines": [
+  "yth0428@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "Research Interests",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Urban Energy Modelling",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building Energy Performance",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Photovoltaic (PV) System Design",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Chung-Ang University, Seoul, Republic of Korea",
+       "d": "2022. 3 – Present",
+       "sub": [
+        "Undergraduate Student, School of Architecture & Building Science"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PUBLICATION",
+   "groups": [
+    {
+     "title": "Journal Articles",
+     "style": "list",
+     "items": []
+    },
+    {
+     "title": "In Refereed Conference Proceedings",
+     "style": "list",
+     "items": []
+    }
+   ]
+  },
+  {
+   "title": "Professional Experience",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Republic of Korea Army - K9 Self-Propelled Howitzer Driver, Sergeant",
+       "d": "2023.07 – 2025.01",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Licenses & Certifications",
+   "groups": []
+  },
+  {
+   "title": "Research Experience",
+   "groups": []
+  },
+  {
+   "title": "Awards & Honors",
+   "groups": []
+  },
+  {
+   "title": "Research Tools",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Programming Languages: Python.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Architectural Modeling: Revit.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

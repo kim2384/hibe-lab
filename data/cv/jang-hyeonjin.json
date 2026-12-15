@@ -1,0 +1,273 @@
+{
+ "id": "jang-hyeonjin",
+ "name": "Hyeonjin Jang, M.S.",
+ "lines": [
+  "jhyeonjin74@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "Research Field",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "GIS-based Urban Building Energy Modeling",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Machine Learning for Urban Solar Potential",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "3D Digital Twins for Building Simulation",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Master - Chung-Ang University, Seoul, South Korea",
+       "d": "2026.03 – Present",
+       "sub": [
+        "Major: DEPARTMENT OF ARCHITECTURAL ENGINEERING",
+        "Concentration: Building Services and Energy"
+       ]
+      },
+      {
+       "t": "Bachelor - Chung-Ang University, Seoul, South Korea",
+       "d": "2020.03 – 2026.02",
+       "sub": [
+        "Major: DEPARTMENT OF ARCHITECTURAL ENGINEERING",
+        "ABEEK Accredited Program Graduate"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Internship",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Hyper-Intelegent Building Environment (HIBE) Lab",
+       "d": "2024.07 – 2026.02",
+       "sub": [
+        "Undergraduate Research Assistant",
+        "Participated in research paper seminars and projects"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Research Experience",
+   "groups": [
+    {
+     "title": "Projects",
+     "style": "dot",
+     "items": [
+      {
+       "t": "인간 중심적 도시 빛환경을 위한 총체적 프레임워크 연구, 한국연구재단(NRF)",
+       "d": "2026.03 – Present",
+       "sub": []
+      },
+      {
+       "t": "증강 도시 디지털트윈–물리정보기반신경망 기반 초고속 도시 일사 예측 시뮬레이션 기법 개 발, 한국연구재단(NRF)",
+       "d": "2025.09 – Present",
+       "sub": []
+      },
+      {
+       "t": "중앙대학교 탄소중립 ESG 미래선도 실천연구단, 중앙대학교 산학협력단",
+       "d": "2025.10 – 2025.12",
+       "sub": []
+      },
+      {
+       "t": "True Twin: 혼합현실에서의 다자간 분산 협업 및 설비 예지보전을 위한 AI 기반 초실감형 산 업 디지털 트윈 원천기술 개발, 한국뉴욕주립대학교",
+       "d": "2025.07 – Present",
+       "sub": []
+      },
+      {
+       "t": "넷제로 에너지 달성을 위한 건물 커뮤니티용 데이터 기반 신재생에너지 설계 및 운영 최적화 응용기술 개발, 중앙대학교 산학협력단",
+       "d": "2024.09 – 2024.12",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "Conference Papers",
+     "style": "dot",
+     "items": [
+      {
+       "t": "HyeonJin Jang, Daemin Yoon, Hyungjoon Cho, Michael Kim. GIS-Based 3D Urban Modeling and Tensor Database Construction Process for Urban Solar Irradiance Analysis. 2025 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS).",
+       "d": "2025.11",
+       "sub": []
+      },
+      {
+       "t": "Daemin Yoon, Kyungmin Kang, HyeonJin Jang, Hyungjoon Cho, Michael Kim. Fisheye Image-Based Methodology for Effective Albedo Estimation in Urban Solar Irradiance Modeling. 2025 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS).",
+       "d": "2025.11",
+       "sub": []
+      },
+      {
+       "t": "Daemin Yoon, Kyungmin Kang, HyeonJin Jang, Michael Kim. Sensitivity Analysis of Albedo Input Settings for Vertical Facades in Community-Scale Solar Irradiance Simulation. 19th International Building Performance Simulation Association (IBPSA) Conference.",
+       "d": "2025.08",
+       "sub": []
+      },
+      {
+       "t": "HyeonJin Jang, Daemin Yoon, Hyungjoon Cho, Michael Kim. Development of a Public GIS-Based Community Digital Twin Modeling Process for Optimized PV Design. 2025 Spring Conference of the Korea Institute of Ecological Architecture and Environment (KIEAE).",
+       "d": "2025.05",
+       "sub": []
+      },
+      {
+       "t": "Daemin Yoon, Hyungjoon Cho, HyeonJin Jang, Michael Kim. Sensitivity Study on Albedo Settings in Solar Irradiance Simulations via Image-Based Method. 2025 Spring Conference of the Korea Institute of Ecological Architecture and Environment (KIEAE).",
+       "d": "2025.05",
+       "sub": []
+      },
+      {
+       "t": "HyeonJin Jang, Daemin Yoon, Hyungjoon Cho, Michael Kim. Open GIS Data-Driven Pipeline for Community-Scale Digital Twin Construction. 2025 Spring Conference of the Korean Solar Energy Society (KSES).",
+       "d": "2025.04",
+       "sub": []
+      },
+      {
+       "t": "Daemin Yoon, HyeonJin Jang, Hyungjoon Cho, Michael Kim. Sensitivity Analysis of Albedo Parameters in Community-Scale Solar Irradiance Simulation. 2025 Spring Conference of the Korean Solar Energy Society (KSES).",
+       "d": "2025.04",
+       "sub": []
+      },
+      {
+       "t": "Daemin Yoon, HyeonJin Jang, Hyungjoon Cho, Michael Kim. Community-Scale Rooftop PV Yield Simulation Pipeline Leveraging Public Database and GIS. 2024 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS).",
+       "d": "2024.11",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Additional Experience",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Military Service (Republic of Korea Army)",
+       "d": "Apr. 2021 – Oct. 2022",
+       "sub": [
+        "Role: Tank Crewman",
+        "Honorably discharged as Sergeant after completing mandatory military service"
+       ]
+      },
+      {
+       "t": "Administrative Assistant (LX Hausys)",
+       "d": "Oct. 2022 – Jan. 2023",
+       "sub": [
+        "Supported financial management (Excel) and data research"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Awards",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "2026.06 CAU 3MT(Three Minute Thesis) Competition 본선 진출",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2026.04 대한건축학회 우수졸업논문전 [학사]장려상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025.12 제 5회 그린리모델링 챌린지, 장려상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025.12 중앙대학교 공학학술제, 학장상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025.11 탄소중립 ESG 실전문제연구단 X-Corps 페스티벌, 최우수상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025.11 한국건축친환경설비학회 건축환경설비기술 공모전, 장려상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2025.06 제 61회 중앙건축전, 우수상",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "2024.11 한국건축친환경설비학회 건축환경설비기술 공모전, 최우수상",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skills",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Geographic Information System: ArcGIS Pro, QGIS",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building Performance Simulation: ECO2, Rhino_Grasshopper, Rhino_ClimateStudio",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Architectural Modelling: AutoCAD; Revit, SketchUp",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Programming Language: Python",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

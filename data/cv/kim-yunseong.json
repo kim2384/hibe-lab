@@ -1,0 +1,108 @@
+{
+ "id": "kim-yunseong",
+ "name": "YunSeong Kim, Undergraduate Student",
+ "lines": [
+  "mc3061@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "Research Interests",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Urban energy modeling",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Daylighting simulation with occupant-centric shading/lighting control strategies",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building performance modeling linking energy, daylight, and thermal comfort optimization",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Chung-Ang University, Seoul, Republic of Korea",
+       "d": "2021. 3 – Present",
+       "sub": [
+        "Undergraduate Student, School of Architecture & Building Science"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PUBLICATION",
+   "groups": []
+  },
+  {
+   "title": "Professional Experience",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Republic of Korea AirForce – Air Control Specialist, Sergeant",
+       "d": "2023. 02 – 2024. 11",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Licenses & Certifications",
+   "groups": []
+  },
+  {
+   "title": "Research Experience",
+   "groups": []
+  },
+  {
+   "title": "Awards & Honors",
+   "groups": []
+  },
+  {
+   "title": "Research Tools",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Programming Languages: Python.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Architectural Modeling: Revit.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

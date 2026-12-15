@@ -1,0 +1,298 @@
+{
+ "id": "kang-kyungmin",
+ "name": "Kyungmin Kang, M.S.",
+ "lines": [
+  "stars9207@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "RESEARCH INTERESTS",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "HDRI–Computer Vision Integrated Human-Centric Lighting Simulation and Control Framework",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Raspberry Pi–Based Real-Time Environmental Sensing",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "AI–Physics Hybrid Digital Twin for Building Energy and Environmental Modeling",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "EDUCATION",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Chung-Ang University, Seoul, Republic of Korea",
+       "d": "2026. 3 – Present",
+       "sub": [
+        "M.S., Department of Architectural Engineering (Building Equipment and Energy)",
+        "Advisor: Michael Kim"
+       ]
+      },
+      {
+       "t": "Chung-Ang University, Seoul, Republic of Korea",
+       "d": "2020. 3 – 2026. 2",
+       "sub": [
+        "B.S., School of Architecture & Building Science (Summa Cum Laude)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PUBLICATION",
+   "groups": [
+    {
+     "title": "In Refereed Conference Proceedings",
+     "style": "num",
+     "items": [
+      {
+       "t": "Kang, K., Kang, Y., & Kim, M. (2026). Far-Field Assumption Error Analysis in Image-Based Lighting Simulation toward Human-Centric Lighting Control. The 17th Asia Lighting Conference (ALC 2026), Nagoya, Japan, August 19–21, 2026.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Kang, Y., Yoon, D., & Kim, M. (2025). Automated Solar Disk Definition Algorithm for High Dynamic Range Image-Based Daylighting Simulation. 2025 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS), Chungbuk, Republic of Korea, November 13–14, 2025.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Yoon, D., Kang, K., Jang, H., Cho, H., & Kim, M. (2025). Fisheye Image-Based Methodology for Effective Albedo Estimation in Urban Solar Irradiance Modeling. 2025 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS), Chungbuk, Republic of Korea, November 13–14, 2025.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Yoon, D., Kang, K., Jang, H., Cho, H., & Kim, M. (2025). Sensitivity Analysis of Albedo Input Settings for Vertical Facades in Community-Scale Solar Irradiance Simulation. 19th International Building Performance Simulation Association (IBPSA) Conference, Brisbane, Australia, August 24–27, 2025. https://doi.org/10.26868/25222708.2025.1773.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Yoon, D., & Kim, M. (2025). User-Friendly, Image-Based Lighting Module for Credible Daylight Simulation. 2025 Spring Conference of the Korea Institute of Ecological Architecture and Environment (KIEAE), Seoul, Republic of Korea, May 23, 2025.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Yoon, D., & Kim, M. (2025). Feasibility Study on Image-Based Lighting Method for Urban Daylighting & Solar Simulation. 2025 Spring Conference of the Korean Solar Energy Society (KSES), Boryeong, Republic of Korea, April 16–18, 2025.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Lee, G., Lee, H., & Kim, M. (2024). Analysis of Airflow Surrounding Clark-Y Shape Exterior BIPV Louvers. 2024 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS), Jeju, Republic of Korea, November 14–16, 2024.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PROFESSIONAL EXPERIENCE",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Teaching Assistant(TA), School of Architecture & Building Science",
+       "d": "2026. 03 – Present",
+       "sub": []
+      },
+      {
+       "t": "Internship Experience, (주)친환경계획그룹 청연",
+       "d": "2024. 09 – 2024. 12",
+       "sub": []
+      },
+      {
+       "t": "Republic of Korea Army – Construction (Field Engineering Unit)",
+       "d": "2020. 12 – 2022. 06",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "RESEARCH EXPERIENCE",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "중앙대학교 그린리모델링 인재양성 플랫폼, 국토교통부",
+       "d": "2026. 09 – Present",
+       "sub": []
+      },
+      {
+       "t": "인간 중심적 도시 빛환경을 위한 총체적 프레임워크 연구, 한국연구재단(NRF)",
+       "d": "2026. 03 – Present",
+       "sub": []
+      },
+      {
+       "t": "증강 도시 디지털트윈–물리정보기반신경망 기반 초고속 도시 일사 예측 시뮬레이션 기법 개발, 한국연구재단(NRF)",
+       "d": "2025. 09 – Present",
+       "sub": []
+      },
+      {
+       "t": "중앙대학교 탄소중립 ESG 미래선도 실천연구단, 중앙대학교 산학협력단",
+       "d": "2025. 08 – 2025. 12",
+       "sub": []
+      },
+      {
+       "t": "True Twin: 혼합현실에서의 다자간 분산 협업 및 설비 예지보전을 위한 AI 기반 초실감형 산업 디지털 트윈 원천기술 개발, 한국뉴욕주립대학교",
+       "d": "2025. 07 – 2026. 02",
+       "sub": []
+      },
+      {
+       "t": "넷제로 에너지 달성을 위한 건물 커뮤니티용 데이터 기반 신재생에너지 설계 및 운영 최적화 응용기술 개발, 국토교통과학기술진흥원",
+       "d": "2024. 09 – 2024. 12",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AWARDS & HONORS",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "The 17th Asia Lighting Conference(ALC 2026), Merit Student Paper Award",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Certificate of Summa Cum Laude, Chung-Ang University",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "2025 X-Corps Plus Festival, 최우수상, 과학기술정보통신부∙한국연구재단(NRF)",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "추계학술발표대회, 우수논문발표상, 한국건축친환경설비학회",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "건축 친환경 설비 기술 공모전(공학 기술 부문), 최우수상, 한국그린빌딩협의회",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "2025 대한민국 녹색 건축대전, 후원업체상, 한국태양에너지학회",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "The 16th Asia Lighting Conference(ALC 2025), Best Student Award",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "춘계학술발표대회, 우수논문발표상, 한국생태환경건축학회",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Scholarship for Academic Excellence, Chung-Ang University",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "추계학술발표대회, 우수논문발표상, 한국건축친환경설비학회",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "건축 친환경 설비 기술 공모전(창의 아이디어 부문), 최우수상, 한국그린빌딩협의회",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "엔지니어링 산업 경진대회, 엔지니어링공제조합 이사장상, 산업통상자원부",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "Scholarship for Academic Excellence, Chung-Ang University",
+       "d": "2023",
+       "sub": []
+      },
+      {
+       "t": "위험성 폭발물 개척 평가, 최정예 EHCT, 육군 제1군단장",
+       "d": "2021",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "TECHNICAL SKILLS",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Building Energy Simulation: Ladybug; ClimateStudio; DesignBuilder; EnergyPlus.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building Performance Analysis: RADIANCE; Ansys.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Engineering Computation: MATLAB.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Programming Languages: Python; C++.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Computer Vision: OpenCV.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Architectural Modeling: Rhino; AutoCAD; SketchUp; Revit.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

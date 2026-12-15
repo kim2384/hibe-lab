@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>CV · hibe lab</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+html,body{margin:0;background:#eef4f1}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;background:#0f6b5c;color:#fff;font:500 14px "Roboto","Noto Sans KR",sans-serif}
+.bar a,.bar button{display:inline-flex;align-items:center;color:#fff;font:inherit;text-decoration:none;background:rgba(255,255,255,.14);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:36px}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.26)}
+.bar span{display:flex;gap:8px}
+main{padding:18px 10px 40px}
+main .cv{box-shadow:0 1px 10px rgba(15,60,50,.12)}
+.msg{max-width:600px;margin:40px auto;font:16px "Roboto","Noto Sans KR",sans-serif;color:#33413c;text-align:center}
+.upd{max-width:210mm;margin:8px auto 0;text-align:right;font:12px "Roboto",sans-serif;color:#5d6d67}
+@media (max-width:640px){main{padding:0}main .cv{box-shadow:none}.upd{padding:0 15px 16px}}
+@page{size:A4;margin:14mm 14mm 14mm}
+@media print{.bar,.upd{display:none}html,body,main{background:#fff;padding:0}main .cv{box-shadow:none}}
+</style>
+<style id="cvcss"></style>
+</head>
+<body>
+<div class="bar"><a href="./#pi" id="back">← hibe lab</a><span><button type="button" id="pdf">PDF · Print</button></span></div>
+<main id="out"><p class="msg">Loading…</p></main>
+<p class="upd" id="upd"></p>
+<script src="cv-render.js"></script>
+<script>
+{
+  document.getElementById("cvcss").textContent=CV_CSS;
+  const id=(new URLSearchParams(location.search).get("p")||"pi").replace(/[^a-z0-9-]/gi,"");
+  document.getElementById("pdf").onclick=()=>window.print();
+  if(window.opener&&window.name==="hibeCV"){const b=document.getElementById("back");b.textContent="✕ Close";b.onclick=e=>{e.preventDefault();window.close();};}
+  fetch("data/cv/"+id+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(cv=>{
+    document.getElementById("out").innerHTML=cvRender(cv);
+    document.title=(cv.name||"CV")+" · CV";
+    if(cv.updated)document.getElementById("upd").textContent="Last updated "+cv.updated;
+  }).catch(()=>{document.getElementById("out").innerHTML='<p class="msg">CV not found.</p>';});
+}
+</script>
+</body>
+</html>
