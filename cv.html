@@ -19,6 +19,19 @@ main{padding:18px 10px 40px}
 main .cv{box-shadow:0 1px 10px rgba(15,60,50,.12)}
 .msg{max-width:600px;margin:40px auto;font:16px "Roboto","Noto Sans KR",sans-serif;color:#33413c;text-align:center}
 .upd{max-width:210mm;margin:8px auto 0;text-align:right;font:12px "Roboto",sans-serif;color:#5d6d67}
+.bar .on{background:#fff;color:#0a4a40}
+.bar button:disabled{opacity:.45;cursor:default}
+.bar .st{font-size:13px;opacity:.9;align-self:center}
+dialog{border:0;border-radius:12px;padding:18px;width:min(640px,94vw);box-shadow:0 10px 40px rgba(0,0,0,.25);font:15px "Roboto","Noto Sans KR",sans-serif;color:#1b2422}
+dialog::backdrop{background:rgba(10,40,34,.35)}
+dialog h2{font-size:17px;margin:0 0 10px}
+dialog label{display:block;font-size:13px;color:#5b6b66;margin:10px 0 3px}
+dialog input,dialog textarea{width:100%;box-sizing:border-box;font:16px "Roboto","Noto Sans KR",sans-serif;border:1px solid #cfdcd7;border-radius:7px;padding:8px 10px}
+dialog textarea{min-height:70px;resize:vertical}
+dialog .hint{font-size:12.5px;color:#5b6b66;margin:8px 0 0}
+dialog .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+dialog .btns button{font:inherit;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:#e3eeea;color:#0a4a40}
+dialog .btns .pri{background:#0f6b5c;color:#fff}
 @media (max-width:640px){main{padding:0}main .cv{box-shadow:none}.upd{padding:0 15px 16px}}
 @page{size:A4;margin:14mm 14mm 14mm}
 @media print{.bar,.upd{display:none}html,body,main{background:#fff;padding:0}main .cv{box-shadow:none}}
@@ -26,21 +39,74 @@ main .cv{box-shadow:0 1px 10px rgba(15,60,50,.12)}
 <style id="cvcss"></style>
 </head>
 <body>
-<div class="bar"><a href="./#pi" id="back">← hibe lab</a><span><button type="button" id="pdf">PDF · Print</button></span></div>
+<div class="bar"><a href="./#pi" id="back">← hibe lab</a><span><span class="st" id="st"></span><button type="button" id="edit" hidden>편집</button><button type="button" id="save" hidden disabled>저장</button><button type="button" id="pdf">PDF · Print</button></span></div>
 <main id="out"><p class="msg">Loading…</p></main>
 <p class="upd" id="upd"></p>
+<dialog id="dlg"><form method="dialog" id="frm"><h2 id="dT">항목 수정</h2><div id="dF"></div>
+<p class="hint">굵게 **글자**, 링크 [이름](https://주소), DOI는 10.xxxx/… 만 적어도 링크가 됩니다.</p>
+<div class="btns"><button value="cancel" type="submit">취소</button><button value="ok" class="pri" type="submit">확인</button></div></form></dialog>
 <script src="cv-render.js"></script>
 <script>
 {
   document.getElementById("cvcss").textContent=CV_CSS;
-  const id=(new URLSearchParams(location.search).get("p")||"pi").replace(/[^a-z0-9-]/gi,"");
-  document.getElementById("pdf").onclick=()=>window.print();
-  if(window.opener&&window.name==="hibeCV"){const b=document.getElementById("back");b.textContent="✕ Close";b.onclick=e=>{e.preventDefault();window.close();};}
-  fetch("data/cv/"+id+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(cv=>{
-    document.getElementById("out").innerHTML=cvRender(cv);
-    document.title=(cv.name||"CV")+" · CV";
-    if(cv.updated)document.getElementById("upd").textContent="Last updated "+cv.updated;
-  }).catch(()=>{document.getElementById("out").innerHTML='<p class="msg">CV not found.</p>';});
+  const $=x=>document.getElementById(x),REPO="kim2384/hibe-lab";
+  const id=(new URLSearchParams(location.search).get("p")||"pi").replace(/[^a-z0-9-]/gi,""),path="data/cv/"+id+".json";
+  $("pdf").onclick=()=>window.print();
+  if(window.opener&&window.name==="hibeCV"){const b=$("back");b.textContent="✕ Close";b.onclick=e=>{e.preventDefault();window.close();};}
+  let cv=null,sha=null,tok=null,editing=false,dirty=false;
+  const esc=cvEsc,st=t=>$("st").textContent=t;
+  const draw=()=>{$("out").innerHTML=cvRender(cv,{edit:editing});document.title=(cv.name||"CV")+" · CV";$("upd").textContent=cv.updated?"Last updated "+cv.updated:"";};
+  const fail=()=>{$("out").innerHTML='<p class="msg">CV not found.</p>';};
+  fetch(path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{if(!cv){cv=d;draw();}}).catch(()=>{if(!cv)fail();});
+  /* 관리자(저장소 쓰기 권한)만 편집: 홈페이지에서 로그인한 GitHub 토큰을 그대로 씀 */
+  const gh=(u,o={})=>fetch("https://api.github.com"+u,{cache:"no-store",...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json",...(o.body?{"Content-Type":"application/json"}:{})}});
+  const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+  const b64e=t=>{const u=new TextEncoder().encode(t);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+  (async()=>{
+    try{tok=sessionStorage.getItem("hibeGh");}catch(e){}
+    if(!tok)try{tok=window.opener&&window.opener.GH_TOKEN;}catch(e){}
+    if(!tok)return;
+    try{const r=await gh("/repos/"+REPO);if(!r.ok)return;const perm=(await r.json()).permissions||{};if(!perm.push)return;
+      const f=await gh("/repos/"+REPO+"/contents/"+path+"?ref=main");
+      if(f.ok){const j=await f.json();sha=j.sha;cv=JSON.parse(b64d(j.content));draw();}
+      $("edit").hidden=false;$("save").hidden=false;
+    }catch(e){}
+  })();
+  const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+  const mark=()=>{dirty=true;$("save").disabled=false;st("저장 안 됨");draw();};
+  $("edit").onclick=()=>{editing=!editing;$("edit").classList.toggle("on",editing);$("edit").textContent=editing?"편집 끝":"편집";draw();};
+  $("save").onclick=async()=>{
+    if(!dirty)return;$("save").disabled=true;st("저장 중…");cv.updated=today();
+    try{const r=await gh("/repos/"+REPO+"/contents/"+path,{method:"PUT",body:JSON.stringify({message:"CV 수정: "+id,branch:"main",content:b64e(JSON.stringify(cv,null,1)+"\n"),...(sha?{sha}:{})})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){st(r.status===409?"다른 곳에서 먼저 고쳐졌습니다. 새로고침 후 다시 해 주세요.":"저장 실패 ("+r.status+")");$("save").disabled=false;return;}
+      sha=j.content&&j.content.sha;dirty=false;st("저장됨 · 1~2분 뒤 홈페이지 반영");draw();
+    }catch(e){st("저장 실패: 연결 확인");$("save").disabled=false;}
+  };
+  window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+  /* 항목 수정 창 */
+  let onOk=null;
+  $("frm").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value==="ok"&&onOk)onOk();});
+  const open=(title,fields,ok)=>{$("dT").textContent=title;
+    $("dF").innerHTML=fields.map((f,n)=>'<label for="f'+n+'">'+esc(f[0])+'</label>'+(f[2]?'<textarea id="f'+n+'" rows="'+Math.min(8,Math.max(2,String(f[1]).split("\n").length+1))+'">'+esc(f[1])+'</textarea>':'<input id="f'+n+'" value="'+esc(f[1])+'">')).join("");
+    onOk=()=>ok(fields.map((f,n)=>$("f"+n).value));$("dlg").showModal();setTimeout(()=>{const x=$("f0");if(x)x.focus();},30);};
+  const lines=v=>v.split("\n").map(x=>x.trim()).filter(Boolean);
+  const grp=k=>{const p=k.split(".").map(Number);return [cv.sections[p[0]].groups[p[1]],p[2]];};
+  const editItem=(g,i,isNew)=>{const it=isNew?{t:"",d:"",sub:[]}:g.items[i];
+    const f=[["내용",it.t,1],["기간 (예: 2023 – Present)",it.d||""]];if(g.style!=="cols")f.push(["아래 세부 줄 (한 줄에 하나)",(it.sub||[]).join("\n"),1]);
+    open(isNew?"항목 추가":"항목 수정",f,v=>{const n={t:v[0].trim(),d:v[1].trim(),sub:v[2]!==undefined?lines(v[2]):[]};if(!n.t&&!n.d)return;
+      if(isNew)g.items.push(n);else g.items[i]=n;mark();});};
+  $("out").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-a]");if(!b||!cv||!editing)return;const a=b.dataset.a,k=b.dataset.k;
+    if(k==="hd"){open("머리말 수정",[["이름",cv.name],["머리말 줄 (직위, 주소, 이메일… 한 줄에 하나)",(cv.lines||[]).join("\n"),1]],v=>{cv.name=v[0].trim();cv.lines=lines(v[1]);mark();});return;}
+    if(a==="add"){const p=k.split(".").map(Number);editItem(cv.sections[p[0]].groups[p[1]],0,true);return;}
+    const [g,i]=grp(k);
+    if(a==="edit")editItem(g,i,false);
+    if(a==="up"&&i>0){[g.items[i-1],g.items[i]]=[g.items[i],g.items[i-1]];mark();}
+    if(a==="down"&&i<g.items.length-1){[g.items[i+1],g.items[i]]=[g.items[i],g.items[i+1]];mark();}
+    if(a==="del"){if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="삭제?";b.style.minWidth="52px";setTimeout(()=>{if(b.isConnected){b.dataset.ok="";b.textContent="✕";b.style.minWidth="";}},3000);return;}
+      g.items.splice(i,1);mark();}
+  });
 }
 </script>
 </body>
