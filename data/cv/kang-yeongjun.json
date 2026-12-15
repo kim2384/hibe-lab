@@ -1,0 +1,247 @@
+{
+ "id": "kang-yeongjun",
+ "name": "Yeongjun Kang, B.S.",
+ "lines": [
+  "Thunder11@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "Research Interests",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Human-centric lighting integrating visual comfort and non-visual comfort",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Daylighting simulation with occupant-centric shading/lighting control strategies",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building performance modeling linking energy, daylight, and thermal comfort optimization",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Chung-Ang University, Seoul, Republic of Korea",
+       "d": "2021. 3 – Present",
+       "sub": [
+        "B.S., School of Architecture & Building Science"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PUBLICATION",
+   "groups": [
+    {
+     "title": "Journal Articles",
+     "style": "num",
+     "items": [
+      {
+       "t": "Deamin Yoon, Hyungjoon Cho, Hyeonjin Jang, Yeongjun Kang, & Michael Kim. (2025). Sensitivity Analysis of Albedo Assumptions in Urban-Scale Solar Irradiance Simulations. KIEAE Journal, 25(2), 5–13. https://doi.org/10.12813/kieae.2025.25.2.005",
+       "d": "",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "In Refereed Conference Proceedings",
+     "style": "num",
+     "items": [
+      {
+       "t": "Kyungmin Kang, Yeongjun Kang, Daemin Yoon, & Michael Kim. (2025). Automated Solar Disk Definition Algorithm for High Dynamic Range Image-Based Daylighting Simulation. Proceedings of the 2025 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS), Chungbuk, Republic of Korea, November 14, 2025.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Kang, Y., Yoon, D., & Kim, M. (2026). An HDR Image-Based Framework for Reproducing Daylight Environments in Indoor Lighting Control. Proceedings of the 2026 Spring Conference of the Korean Institute of Illuminating and Electrical Installation Engineers (KIIEE), Pyeongchang, Republic of Korea, May 13–15, 2026.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, Y., Kang, K., & Kim, M. (2026). Eye-Level Vertical Illuminance as an Indicator for Integrated Assessment of Glare and Circadian Lighting in Sidelit Open-Plan Offices. Proceedings of the 17th Asia Lighting Conference (ALC2026), Daido University, Nagoya, Japan, August 20–21, 2026.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Kang, Y., & Kim, M. (2026). Far-Field Assumption Error Analysis in Image-Based Lighting Simulation Toward Human-Centric Lighting Control. Proceedings of the 17th Asia Lighting Conference (ALC2026), Daido University, Nagoya, Japan, August 20–21, 2026.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Professional Experience",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Republic of Korea Army – Artillery Gunner (155mm Self-Propelled Artillery), Sergeant",
+       "d": "2022. 09 – 2024. 03",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Licenses & Certifications",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Engineer Architecture (National Technical Qualification), Human Resources Development Service of Korea",
+       "d": "Jun. 2026",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Research Experience",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "A Holistic Framework Towards Human-Centric Urban Lightscape",
+       "d": "2026. 03 – Present",
+       "sub": []
+      },
+      {
+       "t": "Rapid Urban-Scale Solar Simulation Leveraging Augmented Urban Digital Twin and Physically-Informed Neural Networks",
+       "d": "2025. 09 – 2026.08",
+       "sub": []
+      },
+      {
+       "t": "Data-Driven Energy Optimization for Supporting the Design Process of Developing Net-Zero Energy Communities (SoftwareEcom)",
+       "d": "2024. 09 – 2024. 12",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Awards & Honors",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Best Student Paper Award, 17th Asia Lighting Conference (ALC 2026)",
+       "d": "2026.08",
+       "sub": []
+      },
+      {
+       "t": "Merit Student Paper Award, 17th Asia Lighting Conference (ALC 2026)",
+       "d": "2026.08",
+       "sub": []
+      },
+      {
+       "t": "Excellence Award, 62nd Chung-Ang Architecture Exhibition, Chung-Ang University",
+       "d": "2026.06",
+       "sub": []
+      },
+      {
+       "t": "Duksin EPC Architectural Safety Scholarship, Duksin EPC",
+       "d": "2026.02",
+       "sub": []
+      },
+      {
+       "t": "Outstanding Paper Presentation Award, 2025 Fall Conference of the Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS)",
+       "d": "2025. 11",
+       "sub": []
+      },
+      {
+       "t": "Excellence Award (Engineering Technology Division), 2025 Building Environment & Systems Technology Competition, KGBC & KIAEBS",
+       "d": "2025. 11",
+       "sub": []
+      },
+      {
+       "t": "Scholarship for 61st Chung-Ang Architecture Exhibition, Chung-Ang University",
+       "d": "2025. 06",
+       "sub": []
+      },
+      {
+       "t": "Scholarship for Top Student in Major, Chung-Ang University",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Scholarship for Year-level Academic Excellence, Chung-Ang University",
+       "d": "2021",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Research Tools",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Building Energy Simulation: Ladybug; honeybee; ClimateStudio; Lark Spectral Lighting.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building Performance Analysis: RADIANCE; OpenFOAM",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Engineering Computation: MATLAB.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Programming Languages: Python.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Architectural Modeling: Rhino; Revit.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

@@ -1,0 +1,615 @@
+{
+ "id": "pi",
+ "name": "YOUNGSU (MICHAEL) KIM, Ph.D.",
+ "lines": [
+  "Assistant Professor, School of Architecture and Building Science, Chung-Ang University",
+  "84 Heukseok-ro, Dongjak-gu, Seoul 06974, Republic of Korea",
+  "myk127@cau.ac.kr / [hibe.cau.ac.kr](https://hibe.cau.ac.kr)"
+ ],
+ "photo": "images/pi.webp",
+ "sections": [
+  {
+   "title": "Research Interests",
+   "groups": [
+    {
+     "title": "",
+     "style": "cols",
+     "items": [
+      {
+       "t": "AI-Driven Occupant-Centric Building Control",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Indoor Environmental Quality (IEQ)",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Urban Energy Simulation",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Human-Centric Lighting and Daylighting",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Image-Based and Spectral Lighting Simulation",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building-Integrated Photovoltaic Systems",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "**Ph.D., Civil Engineering, Purdue University**, West Lafayette, IN, USA",
+       "d": "2016 – 2021",
+       "sub": [
+        "Dissertation: Luminance Monitoring and Daylighting Control in Buildings Using Low-Cost Cameras",
+        "Academic advisor: [Athanasios Tzempelikos](https://scholar.google.com/citations?user=GhghoIEAAAAJ&hl=en)"
+       ]
+      },
+      {
+       "t": "**M.S., Building Performance and Diagnostics, Carnegie Mellon University**, Pittsburgh, PA, USA",
+       "d": "2014 – 2016",
+       "sub": [
+        "Thesis: Exploratory Graphical Representation of Cross-building POE+M",
+        "Academic advisors: [Vivian Loftness](https://scholar.google.com/scholar?q=author%3A%22Vivian+Loftness%22) & [Azizan Aziz](https://scholar.google.com/scholar?q=author%3A%22Azizan+Aziz%22)"
+       ]
+      },
+      {
+       "t": "**B.S., Architectural Engineering, Yonsei University**, Seoul, Republic of Korea",
+       "d": "2006 – 2014",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Professional Experience",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "**Assistant Professor,** School of Architecture and Building Science, Chung-Ang University, Seoul, Korea",
+       "d": "2023 – Present",
+       "sub": [
+        "Director, Hyper-Intelligent Built Environment (HIBE) Lab",
+        "Courses: Building HVAC Systems; Eco-Friendly Building Services Design; Building Environment and Services; Building Energy Analysis; Advanced Building Services Seminar (graduate)"
+       ]
+      },
+      {
+       "t": "**Postdoctoral Research Fellow,** Department of Building, Civil and Environmental Engineering, Concordia University, Montreal, QC, Canada",
+       "d": "2023",
+       "sub": [
+        "Supervisor: [Andreas Athienitis](https://scholar.google.com/citations?user=9FE0208AAAAJ&hl=en)",
+        "Control-oriented modeling of net-zero energy building systems; image-based daylighting simulation"
+       ]
+      },
+      {
+       "t": "**Research Assistant,** Green Building Research Division, Korea Institute of Civil Engineering and Building Technology (KICT)",
+       "d": "2014",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Research Projects and Programs",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "**PI** — “A Holistic Framework for Human-Centric Urban Luminous Environments”. NRF Young Researcher Program (Type B), MSIT; KRW 705M",
+       "d": "2026 – 2031",
+       "sub": []
+      },
+      {
+       "t": "**Program Director** — “Green Remodeling Talent Development Platform – Specialized University”. KALIS, MOLIT; KRW 500M",
+       "d": "2026 – 2028",
+       "sub": []
+      },
+      {
+       "t": "**PI** — “Ultra-Fast Urban Solar Irradiance Prediction via Augmented Urban Digital Twin and Physics-Informed Neural Networks”. NRF Seed Program, MSIT; KRW 93M",
+       "d": "2025 – 2026",
+       "sub": []
+      },
+      {
+       "t": "**Co-PI** — “AI-Based Net-Zero City Platform for Seoul Carbon Neutrality” (BIPV and Green Buildings). Seoul RISE Anchor 10 Challenge, Seoul Metropolitan Government",
+       "d": "2026 – 2035",
+       "sub": []
+      },
+      {
+       "t": "**Co-PI** — “Center for Carbon-Neutral Buildings Based on Circular Economy (C·CNB)” (Urban-Scale Building PV Potential and Design). NRF Leading Research Center, MSIT",
+       "d": "2026 – 2030",
+       "sub": []
+      },
+      {
+       "t": "**Co-PI** — “Data-Driven Renewable Energy Design and Operation Optimization for Net-Zero Building Communities” (Korea–UK). KAIA, MOLIT; KRW 262.5M (Year 1)",
+       "d": "2024 – 2025",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Publications",
+   "groups": [
+    {
+     "title": "In Refereed International Journals (SCIE)",
+     "style": "num",
+     "items": [
+      {
+       "t": "Yun, J. Y., Moon, J. W., Bae, K. W., Kim, J. K., Lee, H. W., Kim, H. I., Sung, J. H., & **Kim, M.*** (2026). AI-driven non-intrusive occupant monitoring for occupant-centric control: A multi-domain review of thermal, air, and visual environments. Building and Environment, 299, 114673. https://doi.org/10.1016/j.buildenv.2026.114673",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, & Tzempelikos, A. (2022). Performance evaluation of non-intrusive luminance mapping towards human-centered daylighting control. Building and Environment, 213, 108857. https://doi.org/10.1016/j.buildenv.2022.108857",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, & Tzempelikos, A. (2021). Semi-automated luminance map re-projection via high dynamic range imaging and indoor space 3-D reconstruction. Automation in Construction, 129, 103812. https://doi.org/10.1016/j.autcon.2021.103812",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Konstantzos, I., Sadeghi, S. A., **Kim, M.**, Xiong, J., & Tzempelikos, A. (2020). The effect of lighting environment on task performance in buildings – A review. Energy and Buildings, 226, 110394. https://doi.org/10.1016/j.enbuild.2020.110394",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, Konstantzos, I., & Tzempelikos, A. (2020). Real-time daylight glare control using a low-cost, window-mounted HDRI sensor. Building and Environment, 177, 106912. https://doi.org/10.1016/j.buildenv.2020.106912",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Konstantzos, I., **Kim, M.**, & Tzempelikos, A. (2018). An integrated method and web tool to assess visual environment in spaces with window shades. Science and Technology for the Built Environment, 24(5), 470–482. https://doi.org/10.1080/23744731.2018.1438021",
+       "d": "",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "In Refereed International Conference Proceedings",
+     "style": "num",
+     "items": [
+      {
+       "t": "Yoon, D., … & **Kim, M.*** (2025). Sensitivity analysis of albedo input settings for vertical facades in community-scale solar irradiance simulation. Building Simulation 2025 (19th IBPSA Conference), Brisbane, Australia, August 2025.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, & Tzempelikos, A. (2022). A programmable image sensor for smart daylighting and glare control in buildings. Indoor Air 2020 Conference, Athens, Greece, May 2022.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, Zhang, H., Tzempelikos, A., Gasparella, A., & Cappelletti, F. (2022). New low-cost sensing network for indoor environmental monitoring and control in buildings. Indoor Air 2020 Conference, Athens, Greece, May 2022.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, & Tzempelikos, A. (2021). Non-intrusive luminance mapping via high dynamic range imaging and 3-D reconstruction. Journal of Physics: Conference Series, 2042(1), 012113 (CISBAT 2021, Lausanne, Switzerland). https://doi.org/10.1088/1742-6596/2042/1/012113",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Mah, D., **Kim, M.**, & Tzempelikos, A. (2021). Utilization of programmable cameras for web-based sensing and control of daylight in buildings. Journal of Physics: Conference Series, 2042(1), 012114 (CISBAT 2021, Lausanne, Switzerland). https://doi.org/10.1088/1742-6596/2042/1/012114",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Zhang, H., **Kim, M.**, Liu, X., & Tzempelikos, A. (2021). A comparison of sensing type and control complexity techniques for personalized thermal comfort. ASHRAE Transactions, 127(1).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, Konstantzos, I., & Tzempelikos, A. (2019). A low-cost stereo-fisheye camera sensor for daylighting and glare control. Journal of Physics: Conference Series, 1343(1), 012157 (CISBAT 2019, Lausanne, Switzerland). https://doi.org/10.1088/1742-6596/1343/1/012157",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "**Kim, M.**, Konstantzos, I., & Tzempelikos, A. (2018). A new control framework for the visual environment based on low-cost HDR luminance acquisition. 2018 Building Performance Analysis Conference and SimBuild (ASHRAE/IBPSA-USA), Chicago, IL, USA.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ],
+   "note": "* Corresponding author"
+  },
+  {
+   "title": "Honors and Awards",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "**Best Student Paper Award**, 17th Asia Lighting Conference (ALC 2026), Nagoya, Japan",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "**Merit Student Paper Award**, 17th Asia Lighting Conference (ALC 2026), Nagoya, Japan",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "**Best Student Paper Award**, 16th Asia Lighting Conference (ALC 2025), Chongqing, China",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "**Student Travel Award**, IBPSA Building Simulation 2025, Brisbane, Australia",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "**Oral Presentation Award**, KIAEBS 2025 Fall Annual Conference, Cheongju, Korea",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "**Gold Award** (Engineering Technology), 2025 Building Environment & Systems Technology Competition, KGBC & KIAEBS",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "**Bronze Award** (Engineering Technology), 2025 Building Environment & Systems Technology Competition, KGBC & KIAEBS",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "**Excellent Paper Presentation Award**, KIEAE 2025 Spring Annual Conference",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "**Gold Award** (Creative Idea), 2024 Building Environment & Systems Technology Competition, KGBC & KIAEBS",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "**Distinguished Service Award**, KIIEE – ALC 2024 Organizing Committee",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "**Townsend Endowment Grant**, Purdue University",
+       "d": "2021",
+       "sub": []
+      },
+      {
+       "t": "**Crooks Graduate Scholarship**, Purdue University",
+       "d": "2020",
+       "sub": []
+      },
+      {
+       "t": "**Outstanding Reviewer**, Journal of Architectural Engineering (ASCE)",
+       "d": "2019",
+       "sub": []
+      },
+      {
+       "t": "**PGSG Travel Grant**, Purdue University",
+       "d": "2019",
+       "sub": []
+      },
+      {
+       "t": "**School of Architecture Scholarship**, Carnegie Mellon University",
+       "d": "2014, 2015",
+       "sub": []
+      },
+      {
+       "t": "**Underwood Honors Scholarship**, Yonsei University",
+       "d": "2009",
+       "sub": []
+      },
+      {
+       "t": "**Yonsei Architecture Alumni Scholarship**, Yonsei University",
+       "d": "2009",
+       "sub": []
+      },
+      {
+       "t": "**Scholarship for Academic Excellence**, Yonsei University",
+       "d": "2008",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Professional Service",
+   "groups": [
+    {
+     "title": "Committee Appointments",
+     "style": "num",
+     "items": [
+      {
+       "t": "Member (appointment pending), Design Review Subcommittee, Technical Advisory Committee, Public Procurement Service (PPS)",
+       "d": "2027",
+       "sub": []
+      },
+      {
+       "t": "Member, Outdoor Advertising Review Committee, Dongjak-gu, Seoul",
+       "d": "2026 – 2028",
+       "sub": []
+      },
+      {
+       "t": "Member, Public Design Promotion Committee, Yeongdeungpo-gu, Seoul",
+       "d": "2026 – 2028",
+       "sub": []
+      },
+      {
+       "t": "Member, Smart City Committee, Yeonsu-gu, Incheon",
+       "d": "2026 – Present",
+       "sub": []
+      },
+      {
+       "t": "Member, Construction Engineering Comprehensive Evaluation Bidding Review Committee (2nd term), MOLIT",
+       "d": "2025 – 2026",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "Evaluation Committees",
+     "style": "num",
+     "items": [
+      {
+       "t": "Evaluator, Design Services Proposal Evaluation Committee, Gwangsan-gu, Gwangju",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Reviewer, Appeal Review Committee, Eureka Cluster International Joint R&D Special Evaluation, KIAT",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Proposal Reviewer, NRF Basic Research Program (Type A), National Research Foundation of Korea",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Proposal Reviewer, NRF Core Research Program (Type B), National Research Foundation of Korea",
+       "d": "2026",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "Review and Item Inspection",
+     "style": "num",
+     "items": [
+      {
+       "t": "Judge, 2026 ABEEK Capstone Design & Student Portfolio Competition",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Item Reviewer, Architectural Engineering Written-Exam Items for Recruitment",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Item Reviewer, Architectural Engineering Exam Items for Public-Sector Recruitment",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Judge, Lighting Fixture Design Competition, Korea Land & Housing Corporation (LH)",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Interviewer, Architectural Engineer Recruitment, Korea Electric Power Corporation (KEPCO)",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "Reviewer, Seoul Good Lighting Committee Member Selection, Seoul Metropolitan Government",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "Reviewer, Recruitment Document Screening, Grand Korea Leisure (GKL)",
+       "d": "2024",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "Advisory Roles",
+     "style": "num",
+     "items": [
+      {
+       "t": "NIGT – Promising technology selection for ZEB Grade-1 high-rise apartments (Stage 2)",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "NIGT – Promising technology selection for ZEB Grade-1 high-rise apartments (Stage 1)",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "NIGT – Element technology pool refinement for ZEB Grade-1 high-rise apartments",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "NIGT – Element technologies for ZEB Grade-1 high-rise apartments",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Sejong University – Human-centric lighting scenario assessment (Year 2)",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Korea Photonics Technology Institute (KOPTI) – Advisory meeting on Zhaga standard trends",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Sejong University – Human-centric lighting scenario assessment (Year 1)",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "Inha University – Building pressure-distribution-based airflow mapping (NRF project)",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "SUNY Korea – Indoor illuminance management, luminance and glare assessment",
+       "d": "2024",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "Academic Society Activities",
+     "style": "num",
+     "items": [
+      {
+       "t": "Director of General Affairs, Korean Institute of Architectural Sustainable Environment and Building Systems (KIAEBS)",
+       "d": "2025 – Present",
+       "sub": []
+      },
+      {
+       "t": "Board Member, KIAEBS",
+       "d": "2023 – 2024",
+       "sub": []
+      },
+      {
+       "t": "Director of Policy, Korea Institute of Ecological Architecture and Environment (KIEAE)",
+       "d": "2025 – Present",
+       "sub": []
+      },
+      {
+       "t": "Director of Academic Affairs, KIEAE",
+       "d": "2025 – Present",
+       "sub": []
+      },
+      {
+       "t": "Editorial Board Member, KIEAE",
+       "d": "2024 – Present",
+       "sub": []
+      },
+      {
+       "t": "International Director, Korean Institute of Illuminating and Electrical Installation Engineers (KIIEE)",
+       "d": "2026 – Present",
+       "sub": []
+      },
+      {
+       "t": "External Cooperation Director, KIIEE",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Editorial Board Member, KIIEE",
+       "d": "2025 – Present",
+       "sub": []
+      },
+      {
+       "t": "Board Member, Korea Green Building Council (KGBC)",
+       "d": "2024 – Present",
+       "sub": []
+      },
+      {
+       "t": "Associate Member, American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+       "d": "2026 – Present",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "Conference Organizing Committees",
+     "style": "num",
+     "items": [
+      {
+       "t": "Event Chair, IAQVEC 2029 Seoul",
+       "d": "2026 – Present",
+       "sub": []
+      },
+      {
+       "t": "Organizing Committee Member, 17th Asia Lighting Conference (ALC 2026), Nagoya, Japan",
+       "d": "2026",
+       "sub": []
+      },
+      {
+       "t": "Organizing Committee Member, 16th Asia Lighting Conference (ALC 2025), Chongqing, China",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Organizing Committee Member and Chair of Paper Editorial Committee, 15th Asia Lighting Conference (ALC 2024), Seoul, Korea",
+       "d": "2024",
+       "sub": []
+      },
+      {
+       "t": "Co-Chair, 6th International High Performance Buildings Conference at Purdue",
+       "d": "2021",
+       "sub": []
+      },
+      {
+       "t": "Session Vice-Chair, 5th International High Performance Buildings Conference at Purdue",
+       "d": "2018",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "International Journal Reviewer",
+     "style": "num",
+     "items": [
+      {
+       "t": "Reviewer, Architectural Engineering and Design Management (Taylor & Francis)",
+       "d": "2021 – Present",
+       "sub": []
+      },
+      {
+       "t": "Reviewer, Building and Environment (Elsevier)",
+       "d": "2020 – Present",
+       "sub": []
+      },
+      {
+       "t": "Reviewer, Journal of Architectural Engineering (ASCE)",
+       "d": "2019 – Present",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

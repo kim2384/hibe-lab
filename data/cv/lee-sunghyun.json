@@ -1,0 +1,97 @@
+{
+ "id": "lee-sunghyun",
+ "name": "Sunghyun Lee, B.S.",
+ "lines": [
+  "sunghyun05@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "Research Interests",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Building Envelopes",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Daylighting simulation with occupant-centric shading/lighting control strategies",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building performance modeling linking energy, daylight, and thermal comfort optimization",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Chung-Ang University, Seoul, Republic of Korea",
+       "d": "2024. 3 – Present",
+       "sub": [
+        "B.S., School of Architecture & Building Science"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Publication",
+   "groups": []
+  },
+  {
+   "title": "Professional Experience",
+   "groups": []
+  },
+  {
+   "title": "Research Experience",
+   "groups": []
+  },
+  {
+   "title": "Honors",
+   "groups": []
+  },
+  {
+   "title": "Research Tools",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Building Energy Simulation: Ladybug; honeybee; ClimateStudio",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Building Performance Analysis: RADIANCE.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Architectural Modeling: Rhino; Sketch Up; AutoCAD.",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}

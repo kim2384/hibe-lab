@@ -1,0 +1,231 @@
+{
+ "id": "yoon-daemin",
+ "name": "Daemin Yoon, M.S. Student",
+ "lines": [
+  "84 Heukseok-ro, Dongjak-gu, Seoul",
+  "Ydm900407@cau.ac.kr"
+ ],
+ "photo": "",
+ "sections": [
+  {
+   "title": "MASTER’S STUDENT",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Department of Architecture and Building Science, Chung-Ang University",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "RESEARCH INTERESTS",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Urban-Scale Solar Irradiance Simulation",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Human-Centric Lighting, including Glare and Light Pollution Assessment",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Light Environment Simulation Using HDR Imaging and Fisheye Lens Techniques",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Indoor Energy Performance Analysis and Building Energy Simulation",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "EDUCATION",
+   "groups": [
+    {
+     "title": "",
+     "style": "list",
+     "items": [
+      {
+       "t": "Chung-Ang University, Seoul, Korea",
+       "d": "Mar. 2020 – Feb. 2025",
+       "sub": [
+        "B.S., Department of Architecture and Building Science"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PUBLICATION",
+   "groups": [
+    {
+     "title": "Journal Articles",
+     "style": "num",
+     "items": [
+      {
+       "t": "Yoon, D., Cho, H., Jang, H., Kang, Y., & Kim, M. (2025). Sensitivity Analysis of Albedo Assumptions in Urban-Scale Solar Irradiance Simulations. The International Journal of The Korea Institute of Ecological Architecture and Environment, 25(2), 5-13. https://doi.org/10.12813/kieae.2025.25.2.005",
+       "d": "",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "title": "Conference proceedings",
+     "style": "num",
+     "items": [
+      {
+       "t": "Yoon, D., Kang, K., Jang, H., Cho, H., & Kim, M. (2025). Fisheye Image-Based Methodology for Effective Albedo Estimation in Urban Solar Irradiance Modeling. (presented in KIAEBS Autumn Conference 2025, Cheongju, Republic of Korea, November 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Kang, Y., Yoon, D., & Kim, M. (2025). Automated Solar Disk Definition Algorithm for High Dynamic Range Image-Based Daylighting Simulation. (presented in KIAEBS Autumn Conference 2025, Cheongju, Republic of Korea, November 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Jang, H., Cho, H., Yoon, D., & Kim, M. (2025). GIS-Based 3D Urban Modeling and Tensor Database Construction Process for Urban Solar Irradiance Analysis. (presented in KIAEBS Autumn Conference 2025, Cheongju, Republic of Korea, November 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Yoon, D., Kang, K., Jang, H., & Kim, M. (2025). Sensitivity Analysis of Albedo Input Settings for Vertical Facades in Community-Scale Solar Irradiance Simulation. (presented in Building Simulation Conference 2025, Brisbane, Australia, August 2025). https://doi.org/10.26868/25222708.2025.1773",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Yoon, D., Cho, H., Jang, H., & Kim, M. (2025). Sensitivity Study on Albedo Settings in Solar Irradiance Simulations via Image-Based Method. (presented in KIEAE Spring Conference 2025, Seoul, Republic of Korea, May 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Jang, H., Yoon, D., Cho, H., & Kim, M. (2025). Development of a Public GIS Information-Based Community Digital Twin Modeling Process for Optimized PV Design. (presented in KIEAE Spring Conference 2025, Seoul, Republic of Korea, May 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Yoon, D., & Kim, M. (2025). User-Friendly, Image-Based Lighting Module for Credible Daylight Simulation. (presented in KIEAE Spring Conference 2025, Seoul, Republic of Korea, May 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Yoon, D., Jang, H., Cho, H., Kang, Y., & Kim, M. (2025). Sensitivity Analysis of Albedo Parameters in Community-Scale Solar Irradiance Simulation. (presented in KSES Spring Conference 2025, Boryeong, Republic of Korea, April 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Jang, H., Cho, H., Yoon, D., & Kim, M. (2025). Open GIS Data-Driven Pipeline for Community-Scale Digital Twin Construction. (presented in KSES Spring Conference 2025, Boryeong, Republic of Korea, April 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Kang, K., Yoon, D., & Kim, M. (2025). Feasibility Study on Image-Based Lighting Method for Urban Daylighting and Solar Simulation. (presented in KSES Spring Conference 2025, Boryeong, Republic of Korea, April 2025).",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Yoon, D., Jang, H., Cho, H., & Kim, M. (2024). Community-Scale Rooftop PV Yield Simulation Pipelin Leveraging Public Database & GIS. (presented in KIAEBS Autumn Conference 2024, Jeju, Republic of Korea, November 2024).",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "HONORS AND AWARDS",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Student Travel Award, Building Simulation 2025",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Special Award, Energy Optimization Design Competition (KSES)",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Encouragement Award, Excellent Graduation Thesis Competition (AIK)",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Outstanding Paper Award, KIEAE Journal Vol.25 No.2(Wn.132)",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "Valedictorian, Chung-Ang University",
+       "d": "2025",
+       "sub": []
+      },
+      {
+       "t": "First Prize, Architectural Environmental Systems Technology Competition (KIAEBS)",
+       "d": "2024",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "TECHNICAL SKILLS",
+   "groups": [
+    {
+     "title": "",
+     "style": "dot",
+     "items": [
+      {
+       "t": "Building Simulation Tools: EnergyPlus; Radiance; ClimateStudio, Honeybee, Ladybug.",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "3D Modeling & BIM Toos: Rhino; Revit; AutoCAD; Navisworks",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Programming Languages: Python",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "GIS & Urban Analysis Tools: ArcGIS; QGIS",
+       "d": "",
+       "sub": []
+      },
+      {
+       "t": "Visualization Platforms: Unity",
+       "d": "",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-15"
+}
