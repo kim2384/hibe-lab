@@ -28,6 +28,17 @@ var CV_CSS=`
 .cv .note{font-size:12px;color:var(--cv-mute);margin:2px 0 0}
 @media (max-width:640px){.cv{padding:20px 15px;font-size:14px}.cv-hd h1{font-size:21px}.cv-ph{width:72px;height:88px}.cv ul.cols{columns:1}.cv-i{gap:10px}.cv-i .d{font-size:12.5px}}
 @media print{.cv{padding:0;max-width:none;font-size:10pt}}
+.cv-x{position:relative;border-radius:4px;outline:1px dashed transparent;outline-offset:2px}
+.cv-ed .cv-x:hover,.cv-ed .cv-x:focus-within{outline-color:#8fbfb2;background:#f3f9f6}
+.cv-tools{position:absolute;top:-4px;right:0;z-index:2;display:none;gap:2px;background:#fff;border:1px solid #cfe0da;border-radius:7px;padding:2px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.cv-x:hover>.cv-tools,.cv-x:focus-within>.cv-tools{display:flex}
+@media (hover:none){.cv-tools{display:flex;position:static;float:right;margin:0 0 2px 6px}}
+.cv-tools button{border:0;background:#e8f2ee;color:#0a4a40;border-radius:5px;min-width:30px;min-height:30px;font-size:14px;cursor:pointer}
+.cv-tools button[data-a=del]{color:#a12a2a}
+.cv-tools button:hover{background:#cfe5dd}
+.cv-add{display:block;margin:4px 0 8px;border:1px dashed #0f6b5c;background:#fff;color:#0f6b5c;border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer}
+.cv ul.cols li.cv-x{padding-right:4px}
+@media print{.cv-tools,.cv-add{display:none!important}.cv-x{outline:0!important;background:none!important}}
 `;
 function cvEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function cvMd(s){
@@ -43,24 +54,27 @@ function cvItem(it){
   return '<div class="cv-i"><div class="t">'+cvMd(it.t)+'</div>'+(it.d?'<div class="d">'+cvEsc(it.d)+'</div>':'')+'</div>'+
     (sub.length?'<ul class="sub">'+sub.map(function(x){return "<li>"+cvMd(x)+"</li>";}).join("")+"</ul>":"");
 }
-function cvGroup(g){
-  var items=(g.items||[]).filter(function(i){return String(i.t||"").trim()||String(i.d||"").trim();});
-  if(!items.length)return "";
+function cvTools(k){return '<span class="cv-tools"><button type="button" data-a="edit" data-k="'+k+'" title="수정">✎</button><button type="button" data-a="up" data-k="'+k+'" title="위로">↑</button><button type="button" data-a="down" data-k="'+k+'" title="아래로">↓</button><button type="button" data-a="del" data-k="'+k+'" title="삭제">✕</button></span>';}
+function cvGroup(g,si,gi,ed){
+  var rows=[];(g.items||[]).forEach(function(i,ii){if(String(i.t||"").trim()||String(i.d||"").trim()||ed)rows.push([i,ii]);});
+  if(!rows.length&&!ed)return "";
+  var k=function(ii){return si+"."+gi+"."+ii;},x=function(ii){return ed?' class="cv-x" data-k="'+k(ii)+'"':"";},T=function(ii){return ed?cvTools(k(ii)):"";};
   var b;
-  if(g.style==="num")b='<ol class="num">'+items.map(function(i){return "<li>"+cvItem(i)+"</li>";}).join("")+"</ol>";
-  else if(g.style==="dot")b='<ul class="dot">'+items.map(function(i){return "<li>"+cvItem(i)+"</li>";}).join("")+"</ul>";
-  else if(g.style==="cols")b='<ul class="cols">'+items.map(function(i){return "<li>"+cvMd(i.t)+"</li>";}).join("")+"</ul>";
-  else b=items.map(cvItem).join("");
-  return '<div class="cv-g">'+(g.title?"<h3>"+cvMd(g.title)+"</h3>":"")+b+"</div>";
+  if(g.style==="num")b='<ol class="num">'+rows.map(function(r){return "<li"+x(r[1])+">"+T(r[1])+cvItem(r[0])+"</li>";}).join("")+"</ol>";
+  else if(g.style==="dot")b='<ul class="dot">'+rows.map(function(r){return "<li"+x(r[1])+">"+T(r[1])+cvItem(r[0])+"</li>";}).join("")+"</ul>";
+  else if(g.style==="cols")b='<ul class="cols">'+rows.map(function(r){return "<li"+x(r[1])+">"+T(r[1])+cvMd(r[0].t)+"</li>";}).join("")+"</ul>";
+  else b=rows.map(function(r){return "<div"+x(r[1])+">"+T(r[1])+cvItem(r[0])+"</div>";}).join("");
+  return '<div class="cv-g">'+(g.title?"<h3>"+cvMd(g.title)+"</h3>":"")+b+(ed?'<button type="button" class="cv-add" data-a="add" data-k="'+si+"."+gi+'">+ 항목 추가</button>':"")+"</div>";
 }
 function cvRender(cv,opt){
-  opt=opt||{};
-  var secs=(cv.sections||[]).map(function(s){
-    var body=(s.groups||[]).map(cvGroup).join("");
+  opt=opt||{};var ed=!!opt.edit;
+  var secs=(cv.sections||[]).map(function(s,si){
+    var body=(s.groups||[]).map(function(g,gi){return cvGroup(g,si,gi,ed);}).join("");
     if(!body)return "";
     return '<section class="cv-s"><h2>'+cvEsc(s.title)+"</h2>"+body+(s.note?'<p class="note">'+cvMd(s.note)+"</p>":"")+"</section>";
   }).join("");
   var ph=cv.photo&&opt.photoSrc!==false?'<img class="cv-ph" alt="" src="'+cvEsc(opt.photoSrc||cv.photo)+'">':"";
-  return '<article class="cv"><header class="cv-hd"><div><h1>'+cvEsc(cv.name)+"</h1>"+
+  return '<article class="cv'+(ed?" cv-ed":"")+'"><header class="cv-hd'+(ed?' cv-x" data-k="hd':'')+'">'+(ed?'<span class="cv-tools"><button type="button" data-a="edit" data-k="hd" title="수정">✎</button></span>':"")+'<div><h1>'+cvEsc(cv.name)+"</h1>"+
     (cv.lines||[]).filter(function(l){return String(l).trim();}).map(function(l){return "<p>"+cvMd(l)+"</p>";}).join("")+"</div>"+ph+"</header>"+secs+"</article>";
 }
+
