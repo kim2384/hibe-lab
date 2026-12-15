@@ -14,7 +14,7 @@ html,body{margin:0;background:#eef4f1}
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;background:#0f6b5c;color:#fff;font:500 14px "Roboto","Noto Sans KR",sans-serif}
 .bar a,.bar button{display:inline-flex;align-items:center;color:#fff;font:inherit;text-decoration:none;background:rgba(255,255,255,.14);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:36px}
 .bar button:hover,.bar a:hover{background:rgba(255,255,255,.26)}
-.bar span{display:flex;gap:8px}
+.bar span{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 main{padding:18px 10px 40px}
 main .cv{box-shadow:0 1px 10px rgba(15,60,50,.12)}
 .msg{max-width:600px;margin:40px auto;font:16px "Roboto","Noto Sans KR",sans-serif;color:#33413c;text-align:center}
@@ -32,6 +32,17 @@ dialog .hint{font-size:12.5px;color:#5b6b66;margin:8px 0 0}
 dialog .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 dialog .btns button{font:inherit;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:#e3eeea;color:#0a4a40}
 dialog .btns .pri{background:#0f6b5c;color:#fff}
+#hD{width:min(880px,96vw)}
+#hL{max-height:62vh;overflow:auto;margin:6px 0 0;padding-right:4px}
+#hL h3{font-size:14px;margin:14px 0 4px;color:#0a4a40}
+.hc{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 8px;padding:8px;border-radius:8px;margin:0 0 6px;background:#f5f9f7}
+.hc.has{opacity:.6}
+.hc input[type=checkbox]{width:20px;height:20px;margin-top:2px}
+.hc .tx{font-size:14px;line-height:1.4}
+.hc .tx small{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#fde9c8;color:#7a4b00;font-size:12px}
+.hc select{grid-column:2;font:14px "Roboto","Noto Sans KR",sans-serif;border:1px solid #cfdcd7;border-radius:6px;padding:5px 6px;max-width:100%}
+.hf{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.hf input{width:auto;margin:0}.hf label{display:flex;gap:4px;align-items:center;font-size:13px;color:#33413c;margin:0}
 @media (max-width:640px){main{padding:0}main .cv{box-shadow:none}.upd{padding:0 15px 16px}}
 @page{size:A4;margin:14mm 14mm 14mm}
 @media print{.bar,.upd{display:none}html,body,main{background:#fff;padding:0}main .cv{box-shadow:none}}
@@ -39,12 +50,17 @@ dialog .btns .pri{background:#0f6b5c;color:#fff}
 <style id="cvcss"></style>
 </head>
 <body>
-<div class="bar"><a href="./#pi" id="back">← hibe lab</a><span><span class="st" id="st"></span><button type="button" id="edit" hidden>편집</button><button type="button" id="save" hidden disabled>저장</button><button type="button" id="pdf">PDF · Print</button></span></div>
+<div class="bar"><a href="./#pi" id="back">← hibe lab</a><span><span class="st" id="st"></span><button type="button" id="edit" hidden>편집</button><button type="button" id="hist" hidden>이력에서 추가</button><button type="button" id="save" hidden disabled>저장</button><button type="button" id="pdf">PDF · Print</button></span></div>
 <main id="out"><p class="msg">Loading…</p></main>
 <p class="upd" id="upd"></p>
 <dialog id="dlg"><form method="dialog" id="frm"><h2 id="dT">항목 수정</h2><div id="dF"></div>
 <p class="hint">굵게 **글자**, 링크 [이름](https://주소), DOI는 10.xxxx/… 만 적어도 링크가 됩니다.</p>
 <div class="btns"><button value="cancel" type="submit">취소</button><button value="ok" class="pri" type="submit">확인</button></div></form></dialog>
+<dialog id="hD"><form method="dialog" id="hF"><h2>홈페이지 이력에서 추가</h2>
+<p class="hint" style="margin:0">홈페이지의 논문·연구과제·수상 중 이 CV에 없는 것을 골라 넣습니다. 이미 있는 것으로 보이는 항목은 흐리게 맨 아래에 있습니다. 넣을 곳을 고른 뒤 추가를 누르세요(연도순으로 들어갑니다).</p>
+<div class="hf"><label><input type="checkbox" id="hShow"> 이미 있는 것도 보기</label></div>
+<div id="hL"></div>
+<div class="btns"><button value="cancel" type="submit">취소</button><button value="ok" class="pri" type="submit" id="hOk">추가</button></div></form></dialog>
 <script src="cv-render.js"></script>
 <script>
 {
@@ -69,7 +85,7 @@ dialog .btns .pri{background:#0f6b5c;color:#fff}
     try{const r=await gh("/repos/"+REPO);if(!r.ok)return;const perm=(await r.json()).permissions||{};if(!perm.push)return;
       const f=await gh("/repos/"+REPO+"/contents/"+path+"?ref=main");
       if(f.ok){const j=await f.json();sha=j.sha;cv=JSON.parse(b64d(j.content));draw();}
-      $("edit").hidden=false;$("save").hidden=false;
+      $("edit").hidden=false;$("hist").hidden=false;$("save").hidden=false;
     }catch(e){}
   })();
   const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -83,6 +99,71 @@ dialog .btns .pri{background:#0f6b5c;color:#fff}
       sha=j.content&&j.content.sha;dirty=false;st("저장됨 · 1~2분 뒤 홈페이지 반영");draw();
     }catch(e){st("저장 실패: 연결 확인");$("save").disabled=false;}
   };
+
+  /* 홈페이지 이력(논문·연구과제·수상)에서 CV에 없는 항목 골라 추가 */
+  let SRC=null;
+  const norm=t=>String(t||"").toLowerCase().replace(/\*\*|\[|\]\([^)]*\)/g," ").replace(/[^a-z0-9가-힣]+/g," ").trim();
+  async function srcLoad(){
+    if(SRC)return SRC;
+    const J=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+    const [pubs,projects,awardsJ,html]=await Promise.all([J("content/pubs.json"),J("content/projects.json"),J("content/awards.json"),fetch("./",{cache:"no-cache"}).then(r=>r.text()).catch(()=>"")]);
+    let awards=awardsJ;
+    if(!Array.isArray(awards)){const m=html.match(/const AWARDS = (\[[\s\S]*?\]);\n/);try{awards=m?JSON.parse(m[1]):[];}catch(e){awards=[];}}
+    const people={};(html.match(/name:"[^"]+", nameKo:"[^"]+"/g)||[]).forEach(x=>{const m=x.match(/name:"([^"]+)", nameKo:"([^"]+)"/);const [l,f]=m[1].split(/,\s*/);people[(l+"-"+(f||"").replace(/\s+/g,"")).toLowerCase()]={en:m[1],ko:m[2],cite:l+", "+(f||"").trim()[0]+"."};});
+    return SRC={pubs:pubs||[],projects:projects||[],awards:awards||[],people};
+  }
+  const yr=t=>{const m=String(t).match(/(19|20)\d{2}/);return m?+m[0]:0;};
+  function cands(S){
+    const pi=id==="pi",me=pi?{cite:"Kim, M.",ko:"김영수",en:"Kim, Michael"}:S.people[id]||null,out=[];
+    const mine=a=>!me||pi||String(a).includes(me.cite);
+    S.pubs.forEach(p=>{if(!mine(p.authors))return;
+      let au=String(p.authors||"");const own=me&&me.cite;
+      if(own&&au.includes(own)){const star=p.corr&&p.corr===own?"*":"";au=au.replace(own,pi?"**"+own+star+"**":own+star);}
+      else if(p.corr&&au.includes(p.corr))au=au.replace(p.corr,p.corr+"*");
+      const v=String(p.venue||"").trim();
+      const t=au+" ("+p.year+"). "+String(p.title||"").trim().replace(/\.?$/,".")+(v?" "+v.replace(/\.?$/,"."):"")+(p.doi?" https://doi.org/"+p.doi:"");
+      out.push({kind:{sci:"journal",kci:"kjournal",intconf:"conf",domconf:"dconf"}[p.cat]||"conf",label:{sci:"국제 저널",kci:"국내 저널",intconf:"국제 학술대회",domconf:"국내 학술대회"}[p.cat]||"논문",key:p.title,doi:p.doi||"",item:{t,d:"",sub:[]},year:+p.year||0});});
+    S.projects.forEach(p=>{const yrs=String(p.period||"").replace(/(\d{4})\.\d{1,2}/g,"$1");
+      const t=pi?"**"+(p.role||"Co-PI")+"** — “"+p.title+"”. "+[p.funder,p.amount].filter(Boolean).join("; "):p.title+(p.funderKo||p.funder?", "+(p.funderKo||p.funder):"");
+      out.push({kind:"project",label:"연구과제",key:p.title,item:{t,d:pi?yrs:String(p.period||""),sub:[]},year:yr(p.period)});});
+    S.awards.forEach(a=>{const txt=(a.title||"")+" "+(a.text||"");if(!pi&&me&&!(txt.includes(me.ko)||txt.includes(me.en)||txt.includes(me.cite)))return;
+      const title=String(a.title||"").replace(/\s*\((\d{4})\.\d{2}\.\d{2}\)\s*$/,"").trim();
+      out.push({kind:"award",label:"수상",key:title,item:{t:title,d:String(a.date||"").slice(0,4),sub:[]},year:yr(a.date)});});
+    const items=[];cv.sections.forEach(s=>s.groups.forEach(g=>g.items.forEach(i=>items.push(norm(i.t+" "+(i.sub||[]).join(" "))))));
+    const all=items.join(" | ");
+    const DS=[];cv.sections.forEach(s=>s.groups.forEach(g=>g.items.forEach(i=>{if(i.d)DS.push(norm(i.d));})));
+    out.forEach(c=>{const k=norm(c.key),w=k.split(" ").filter(x=>x.length>2);
+      if(c.doi&&all.includes(norm(c.doi))){c.has=true;return;}
+      if(k.length>12&&all.includes(k.slice(0,Math.min(k.length,60)))){c.has=true;return;}
+      let best=0;items.forEach(t=>{const T=new Set(t.split(" "));const hit=w.filter(x=>T.has(x)).length;best=Math.max(best,w.length?hit/w.length:0);});
+      c.has=best>=.9;c.maybe=!c.has&&(best>=.5||(c.kind==="project"&&DS.includes(norm(c.item.d))));});
+    return out;
+  }
+  function groupsList(){const L=[];cv.sections.forEach((s,si)=>s.groups.forEach((g,gi)=>L.push([si+"."+gi,s.title+(g.title?" › "+g.title:""),(s.title+" "+g.title).toLowerCase()])));return L;}
+  const NEW={journal:["Publications","International Journal Articles","num"],kjournal:["Publications","Domestic Journal Articles (KCI)","num"],conf:["Publications","International Conference Proceedings","num"],dconf:["Publications","Domestic Conference Proceedings","num"],project:["Research Projects","","list"],award:["Honors and Awards","","list"]};
+  function guess(kind,L){const isJ=/journal|저널|학술지/,isC=/conference|proceeding|학술대회|학회|발표/,dom=/kci|domestic|국내/,intl=/international|sci|국제/;
+    const ok={journal:x=>isJ.test(x)&&!isC.test(x)&&!dom.test(x),kjournal:x=>isJ.test(x)&&!isC.test(x)&&!(intl.test(x)&&!dom.test(x)),conf:x=>isC.test(x)&&!dom.test(x),dconf:x=>isC.test(x)&&!(intl.test(x)&&!dom.test(x)),project:x=>/project|과제|research experience|연구 경력/.test(x),award:x=>/award|honor|수상/.test(x)}[kind];
+    const hit=L.find(x=>ok(x[2]));return hit?hit[0]:"new";}
+  let CANDS=[];
+  function hDraw(){
+    const L=groupsList(),show=$("hShow").checked,order=["journal","kjournal","conf","dconf","project","award"],names={journal:"국제 저널",kjournal:"국내 저널",conf:"국제 학술대회",dconf:"국내 학술대회",project:"연구과제",award:"수상"};
+    let h="";order.forEach(k=>{const cs=CANDS.map((c,n)=>[c,n]).filter(x=>x[0].kind===k&&(show||!x[0].has)).sort((a,b)=>(a[0].has-b[0].has)||(b[0].year-a[0].year));
+      if(!cs.length)return;h+="<h3>"+names[k]+" ("+cs.filter(x=>!x[0].has).length+")</h3>";
+      const g=guess(k,L);
+      cs.forEach(([c,n])=>{h+='<label class="hc'+(c.has?" has":"")+'"><input type="checkbox" data-n="'+n+'"><span class="tx">'+cvMd(c.item.t)+(c.item.d?" · "+esc(c.item.d):"")+(c.maybe?"<small>비슷한 항목 있음</small>":"")+(c.has?"<small>이미 있음</small>":"")+'</span><select data-n="'+n+'" aria-label="넣을 곳">'+L.map(x=>'<option value="'+x[0]+'"'+(x[0]===g?" selected":"")+">"+esc(x[1])+"</option>").join("")+'<option value="new"'+(g==="new"?" selected":"")+'>새로 만들기: '+esc(NEW[k][0]+(NEW[k][1]?" › "+NEW[k][1]:""))+'</option></select></label>';});});
+    $("hL").innerHTML=h||'<p class="hint">추가할 새 항목이 없습니다. 홈페이지 이력이 모두 CV에 들어 있습니다.</p>';
+  }
+  $("hShow").onchange=hDraw;
+  $("hist").onclick=async()=>{$("hist").disabled=true;st("이력 불러오는 중…");const S=await srcLoad();$("hist").disabled=false;st(dirty?"저장 안 됨":"");CANDS=cands(S);hDraw();$("hD").showModal();};
+  $("hF").addEventListener("submit",e=>{if(!(e.submitter&&e.submitter.value==="ok"))return;
+    const picks=[...$("hL").querySelectorAll("input[type=checkbox]:checked")].map(x=>+x.dataset.n);if(!picks.length)return;
+    picks.forEach(n=>{const c=CANDS[n];let to=$("hL").querySelector('select[data-n="'+n+'"]').value,g;
+      if(to==="new"){const [st_,gt,sty]=NEW[c.kind];let s=cv.sections.find(x=>x.title.toLowerCase()===st_.toLowerCase());if(!s){s={title:st_,groups:[]};cv.sections.push(s);}
+        g=s.groups.find(x=>x.title===gt);if(!g){g={title:gt,style:sty,items:[]};s.groups.push(g);}}
+      else{const p=to.split(".").map(Number);g=cv.sections[p[0]].groups[p[1]];}
+      const it=JSON.parse(JSON.stringify(c.item)),y=c.year;let at=g.items.findIndex(i=>{const iy=yr(i.d)||yr(i.t);return iy&&y&&iy<y;});
+      if(at<0)g.items.push(it);else g.items.splice(at,0,it);});
+    if(!editing)$("edit").click();mark();st("추가함 · 저장을 눌러야 반영됩니다");});
   window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
   /* 항목 수정 창 */
   let onOk=null;
