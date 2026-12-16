@@ -81,6 +81,8 @@ input:disabled,textarea:disabled,select:disabled{background:#f6faf8;color:var(--
 .gbg b{position:absolute;top:0;bottom:0;background:#f3f8f6}
 .gbg u{position:absolute;top:0;bottom:0;border-left:2px solid var(--acc)}
 .gbody .gr{border-top:1px solid #edf4f1}
+.gstu{background:var(--soft2)}
+.gstu .gl{background:var(--soft2);gap:8px}
 .gl .dot{width:14px;height:14px;border-radius:50%;flex:none}
 .gl .nm{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;background:none;border:0;color:var(--ink);padding:0;min-height:44px;text-align:left;flex:1;font-weight:400}
 .b2{position:absolute;top:7px;height:32px;border-radius:8px;color:#fff;font-size:13px;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;cursor:grab;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.15)}
@@ -172,6 +174,15 @@ footer{color:var(--mut);font-size:14px}
 .tp textarea{min-height:90px}
 .tp button{min-height:40px;padding:0;background:var(--soft);color:var(--g1)}
 @media(max-width:600px){.tp .tr{grid-template-columns:2em minmax(0,1fr) 44px}.tp .tr select{grid-column:2/3;grid-row:2}}
+#allList .st{background:#fff;border-radius:14px;padding:16px 18px;margin-top:12px}
+#allList .st h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px;font-size:20px}
+#allList .st h3 span{font-size:13px;font-weight:400;color:var(--mut)}
+#allList .st h3 button{margin-left:auto}
+#allList h4{margin:12px 0 4px;font-size:14px;color:var(--g1)}
+#allList ol,#allList ul{margin:0;padding-left:1.4em}
+#allList li{margin:2px 0}
+#allList .d{white-space:pre-wrap;color:var(--mut);font-size:14px}
+#allList .fbv{background:#fff7ef;border-radius:8px;padding:8px 10px;font-size:14px;margin-top:10px;white-space:pre-wrap}
 #achList li{display:grid;grid-template-columns:2.2em minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px 10px}
 #achList li b{font-size:20px;color:var(--g2);text-align:center;font-weight:900}
 #achList li input{border-color:transparent;background:#f6faf8}
@@ -188,8 +199,9 @@ footer{color:var(--mut);font-size:14px}
   <div class="vt tabs" role="tablist" aria-label="양식"><button type="button" role="tab" id="tabU" aria-selected="true">학부생</button><button type="button" role="tab" id="tabG" aria-selected="false">대학원생</button></div>
   <p class="lead" id="lead">이름을 넣고 시작한 뒤, 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.</p>
   <div class="who" id="ownerBox" hidden>
-   <label for="pick" style="margin:0">학생 계획 보기 (교수)</label>
+   <label for="pick" style="margin:0">학생 계획 보기 (P.I.)</label>
    <select id="pick"><option value="">학생 선택</option></select>
+   <button type="button" class="sm" id="allBtn">전체 모아보기</button>
    <button type="button" class="ghost sm" id="pickDel" hidden>이 계획 삭제</button>
    <span class="note" id="pickNote"></span>
   </div>
@@ -232,6 +244,14 @@ footer{color:var(--mut);font-size:14px}
  </div>
 </header>
 
+<section class="band" id="allView" hidden><div class="in">
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h2 style="margin:0">학생 계획 전체</h2>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="allKind" aria-label="구분" style="width:auto"><option value="">전체</option><option value="ug">학부생</option><option value="grad">대학원생</option></select><button type="button" class="ghost" id="allCopy">전체 텍스트 복사</button><button type="button" class="ghost" id="allClose">닫기</button></div></div>
+ <p class="note" id="allNote"></p>
+ <div class="vt" role="tablist" aria-label="보기" style="margin:10px 0"><button type="button" role="tab" id="avL" aria-selected="true">내용</button><button type="button" role="tab" id="avG" aria-selected="false">병합 간트차트</button></div>
+ <div id="allList"></div>
+ <div class="gw" id="allGw" hidden><div class="g" id="allG"></div></div>
+</div></section>
 <main id="form" hidden>
 <section class="band" id="interest"><div class="in">
  <h2>관심 연구 분야</h2>
@@ -242,7 +262,7 @@ footer{color:var(--mut);font-size:14px}
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>hibe lab, 중앙대학교 건축학부. 이름만으로 저장되니 다른 사람의 이름으로 들어가지 말아 주세요. <a href="./" style="color:var(--g1)">홈페이지로</a></p></div></footer>
+<footer class="band"><div class="in"><p>hibe lab, 중앙대학교 건축학부. 이름만으로 저장되니 다른 사람의 이름으로 들어가지 말아 주세요. <button type="button" class="ghost sm" id="admLogin" style="margin-left:6px">P.I. 로그인</button> <a href="./" style="color:var(--g1)">홈페이지로</a></p></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -292,12 +312,22 @@ function gbg(){
  const t=new Date();t.setHours(0,0,0,0);const ti=W.findIndex(w=>t>=w.a&&t<=new Date(w.b.getFullYear(),w.b.getMonth(),w.b.getDate()+1));
  if(ti>=0){const f=(t-W[ti].a)/(7*864e5);h+=`<u style="left:${((ti+f)/NW*100)}%" title="오늘"></u>`}
  return h}
-function drawGantt(){
- const G=S.gantt=S.gantt||[];const sem=[[0,2,"v","겨울방학"],[2,6,"s1","1학기"],[6,8,"v","여름방학"],[8,12,"s2","2학기"]];
+function gHead(){const sem=[[0,2,"v","겨울방학"],[2,6,"s1","1학기"],[6,8,"v","여름방학"],[8,12,"s2","2학기"]];
  const st=mi=>W.findIndex(w=>w.mi===mi),en=mi=>mi>=12?NW:W.findIndex(w=>w.mi===mi);
- let h=`<div class="gh"><div class="gr"><div class="gl">2027년</div><div class="gt"><div class="gsem">${sem.map(([a,b,c,t])=>`<span class="${c}" style="left:${pc(st(a))};width:calc(${pc(en(b))} - ${pc(st(a))})">${t}</span>`).join("")}</div>
+ return `<div class="gh"><div class="gr"><div class="gl">2027년</div><div class="gt"><div class="gsem">${sem.map(([a,b,c,t])=>`<span class="${c}" style="left:${pc(st(a))};width:calc(${pc(en(b))} - ${pc(st(a))})">${t}</span>`).join("")}</div>
  <div class="gmon">${MONTHS.map(({m},mi)=>`<span style="left:${pc(st(mi))};width:calc(${pc(en(mi+1))} - ${pc(st(mi))})">${m}월</span>`).join("")}</div>
- </div></div></div>`;
+ </div></div></div>`}
+function drawMerged(L){
+ let h=gHead()+`<div class="gbody"><div class="gbg">${gbg()}</div>`;let n=0;
+ L.forEach(r=>{const G=(r.plan?.gantt||[]).filter(g=>g.s!=null);
+  h+=`<div class="gr gstu"><div class="gl"><b>${esc(disp(r.name))}</b><span class="note">${kindOf(r.name)==="grad"?"대학원":"학부"}</span></div><div class="gt" style="height:30px;cursor:default"></div></div>`;
+  if(!G.length)h+=`<div class="gr"><div class="gl note" style="padding-left:22px">일정 없음</div><div class="gt" style="height:34px;cursor:default"></div></div>`;
+  G.forEach(g=>{n++;h+=`<div class="gr"><div class="gl" style="padding-left:22px"><span class="dot" style="background:${esc(g.c)}"></span><span class="nm" style="min-height:0;cursor:default">${esc(g.name||"")}</span></div><div class="gt" style="cursor:default"><div class="b2" style="left:${pc(g.s)};width:${pc(g.e-g.s+1)};background:${esc(g.c)};cursor:default" title="${esc(rng(g))}">${esc(g.name||"")}</div></div></div>`})});
+ $("allG").innerHTML=h+`</div>`;
+}
+function drawGantt(){
+ const G=S.gantt=S.gantt||[];
+ let h=gHead();
  h+=`<div class="gbody"><div class="gbg">${gbg()}</div>`;
  if(!G.length)h+=`<div class="gempty">아직 목표가 없습니다. 위 칸에 목표를 적고 엔터를 누르면 여기 한 줄이 생기고, 그 줄을 끌어 기간을 정합니다.</div>`;
  G.forEach((g,r)=>{h+=`<div class="gr"><div class="gl"><span class="dot" style="background:${esc(g.c)}"></span><button type="button" class="nm" data-pick="${r}">${esc(g.name||"(이름 없음)")}</button></div>
@@ -455,10 +485,40 @@ $("fbText").addEventListener("input",()=>{if(!isOwner||!viewing)return;clearTime
 async function ownerList(){
  try{const j=await call({act:"adminList"});const sel=$("pick");sel.innerHTML='<option value="">학생 선택</option>';
   (j.list||[]).forEach(r=>{const o=document.createElement("option");o.value=r.name;o.textContent=(r.name.startsWith("grad|")?"[대학원] "+r.name.slice(5):"[학부] "+r.name)+(r.updated?" · "+new Date(r.updated).toLocaleDateString("ko-KR"):"");sel.appendChild(o)});
-  isOwner=true;$("ownerBox").hidden=false;$("pickNote").textContent=(j.list||[]).length?`${j.list.length}명`:"아직 저장한 학생이 없습니다"}catch(e){}}
+  isOwner=true;$("ownerBox").hidden=false;$("admLogin").hidden=true;$("pickNote").textContent=(j.list||[]).length?`${j.list.length}명`:"아직 저장한 학생이 없습니다"}catch(e){}}
 $("pick").onchange=async e=>{const n=e.target.value;if(!n)return;gsel=-1;ghist=[];
- status("불러오는 중…");try{const j=await call({act:"adminGet",name:n});S={...blank(),...j.plan};readOnly=true;viewing=n;loaded=false;applyMode(n.startsWith("grad|"));
+ status("불러오는 중…");try{const j=await call({act:"adminGet",name:n});S={...blank(),...j.plan};readOnly=true;viewing=n;loaded=false;applyMode(n.startsWith("grad|"));$("allView").hidden=true;
   $("login").hidden=true;$("who").hidden=false;$("whoName").textContent=n+" (읽기 전용)";showEditor(true);render();showFb(j.feedback,j.fbat);$("pickDel").hidden=false;status("읽기 전용으로 보는 중")}catch(x){status("불러오지 못했습니다: "+x.message)}};
+let ALL=[];
+const kindOf=n=>n.startsWith("grad|")?"grad":"ug",disp=n=>n.startsWith("grad|")?n.slice(5):n;
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function drawAll(){
+ const k=$("allKind").value;const L=ALL.filter(r=>!k||kindOf(r.name)===k);const box=$("allList");box.textContent="";
+ $("allNote").textContent=`${L.length}명 · 최근 저장순`;drawMerged(L);
+ L.forEach(r=>{const p=r.plan||{};const d=el("div",null,"st");const h=el("h3",disp(r.name));
+  h.appendChild(el("span",(kindOf(r.name)==="grad"?"대학원생":"학부생")+(r.updated?" · "+new Date(r.updated).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" 저장":"")));
+  const b=el("button","열기·의견","ghost sm");b.type="button";b.onclick=()=>{$("pick").value=r.name;$("pick").dispatchEvent(new Event("change"))};h.appendChild(b);d.appendChild(h);
+  const sec=(title,items,fn,ordered)=>{if(!items?.length)return;d.appendChild(el("h4",title));const ol=el(ordered?"ol":"ul");items.forEach(x=>{const li=el("li");fn(li,x);ol.appendChild(li)});d.appendChild(ol)};
+  sec("수행하고자 하는 연구주제",p.topics,(li,t)=>{li.appendChild(el("b",t.t||""));li.appendChild(el("span"," · "+(t.st||"")));if(t.d?.trim())li.appendChild(el("div",t.d.trim(),"d"))},1);
+  sec("2027년에 이루고 싶은 것",p.achieve,(li,a)=>{li.textContent=a.t+(a.n?.trim()?" ("+a.n.trim()+")":"")},1);
+  sec("관심 연구 분야",(p.areas||[]).length?[p.areas.join(", ")]:[],(li,a)=>li.textContent=a);
+  if(p.interestText?.trim()){d.appendChild(el("h4","관심 주제"));d.appendChild(el("div",p.interestText.trim(),"d"))}
+  sec("일정 (간트차트)",(p.gantt||[]).filter(g=>g.s!=null),(li,g)=>li.textContent=`${g.name}: ${rng(g)}`);
+  if(!p.topics?.length&&!p.achieve?.length&&!(p.gantt||[]).length&&!p.areas?.length&&!p.interestText)d.appendChild(el("p","아직 적은 내용이 없습니다.","note"));
+  if(r.feedback)d.appendChild(el("div","내 의견: "+r.feedback,"fbv"));
+  box.appendChild(d)});
+}
+$("allBtn").onclick=async()=>{status("불러오는 중…");try{const j=await call({act:"adminAll"});ALL=(j.list||[]).sort((a,b)=>(b.updated||0)-(a.updated||0));
+ showEditor(false);$("who").hidden=true;$("login").hidden=true;$("fbBox").hidden=true;$("allView").hidden=false;drawAll();$("allView").scrollIntoView();status("")}catch(e){toast("불러오지 못했습니다: "+e.message)}};
+$("allKind").onchange=drawAll;
+let allV="l";function setAllV(v){allV=v;$("allList").hidden=v!=="l";$("allGw").hidden=v!=="g";$("avL").setAttribute("aria-selected",v==="l");$("avG").setAttribute("aria-selected",v==="g")}
+$("avL").onclick=()=>setAllV("l");$("avG").onclick=()=>setAllV("g");
+$("allClose").onclick=()=>{$("allView").hidden=true;if(NAME&&!readOnly)start(NAME);else{$("login").hidden=false}};
+$("allCopy").onclick=async()=>{const k=$("allKind").value;const t=ALL.filter(r=>!k||kindOf(r.name)===k).map(r=>asText({...r.plan,name:disp(r.name)+(kindOf(r.name)==="grad"?" (대학원생)":" (학부생)")})+(r.feedback?"\n\n교수 의견: "+r.feedback:"")).join("\n\n---\n\n");
+ try{await navigator.clipboard.writeText(t);toast("전체를 복사했습니다")}catch(e){const b=$("copyBox");b.value=t;b.style.display="block";b.select();toast("아래 글을 선택해 복사하세요")}};
+const GH_AUTH="https://hibe-admin.hyde1207.workers.dev";
+$("admLogin").onclick=()=>{const w=window.open(`${GH_AUTH}/auth?origin=${encodeURIComponent(location.origin)}`,"hibeLogin","width=520,height=720");if(!w)toast("팝업이 막혔습니다. 이 사이트의 팝업을 허용해 주세요.")};
+window.addEventListener("message",e=>{if(e.origin!==new URL(GH_AUTH).origin||!e.data?.hibeGithubToken)return;TOK=e.data.hibeGithubToken;try{sessionStorage.setItem("hibeGh",TOK)}catch(x){}ownerList().then(()=>toast(isOwner?"P.I. 로그인됨":"P.I. 계정이 아닙니다"))});
 let delArm=0;
 $("pickDel").onclick=async()=>{if(!viewing)return;if(Date.now()-delArm>3000){delArm=Date.now();toast("한 번 더 누르면 "+viewing+"의 계획이 삭제됩니다");return}
  try{await call({act:"adminDelete",name:viewing});toast("삭제했습니다");viewing=null;showEditor(false);$("who").hidden=true;$("login").hidden=false;ownerList()}catch(e){toast("삭제 실패: "+e.message)}};
