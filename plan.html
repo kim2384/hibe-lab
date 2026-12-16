@@ -141,7 +141,9 @@ footer{color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .vt{display:inline-flex;background:var(--soft2);border-radius:12px;padding:3px}
 .vt button{background:transparent;color:var(--g1);min-height:40px}
-.vt button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tabs{margin:4px 0 14px}
+.tabs button{min-width:110px;font-size:16px}
+.vt button[aria-selected=true],.vt button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .newg{display:flex;gap:8px;flex:1 1 320px;max-width:520px}
 .newg input{flex:1}
 .cal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
@@ -161,6 +163,15 @@ footer{color:var(--mut);font-size:14px}
 .ach .chips .chip{font-size:14px;min-height:38px}
 .ach .chip::before{content:"+ ";color:var(--g2);font-weight:700}
 #achList{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.tp{background:#fff;border-radius:14px;padding:14px;margin-top:10px;display:grid;gap:8px}
+.tp .tr{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 44px;gap:8px;align-items:center}
+.tp .tr b{font-size:20px;color:var(--g2);text-align:center;font-weight:900}
+.tp input,.tp textarea,.tp select{border-color:transparent;background:#f6faf8}
+.tp .t{font-weight:700;font-size:17px}
+.tp select{width:auto}
+.tp textarea{min-height:90px}
+.tp button{min-height:40px;padding:0;background:var(--soft);color:var(--g1)}
+@media(max-width:600px){.tp .tr{grid-template-columns:2em minmax(0,1fr) 44px}.tp .tr select{grid-column:2/3;grid-row:2}}
 #achList li{display:grid;grid-template-columns:2.2em minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px 10px}
 #achList li b{font-size:20px;color:var(--g2);text-align:center;font-weight:900}
 #achList li input{border-color:transparent;background:#f6faf8}
@@ -173,8 +184,9 @@ footer{color:var(--mut);font-size:14px}
 <body>
 <header class="top band">
  <div class="in">
-  <h1>학부연구생 연구계획</h1>
-  <p class="lead">이름을 넣고 시작한 뒤, 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.</p>
+  <h1 id="h1">학부연구생 연구계획</h1>
+  <div class="vt tabs" role="tablist" aria-label="양식"><button type="button" role="tab" id="tabU" aria-selected="true">학부생</button><button type="button" role="tab" id="tabG" aria-selected="false">대학원생</button></div>
+  <p class="lead" id="lead">이름을 넣고 시작한 뒤, 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.</p>
   <div class="who" id="ownerBox" hidden>
    <label for="pick" style="margin:0">학생 계획 보기 (교수)</label>
    <select id="pick"><option value="">학생 선택</option></select>
@@ -184,6 +196,17 @@ footer{color:var(--mut);font-size:14px}
   <form class="nmrow" id="login"><label for="f_name">이름</label><div class="newg"><input id="f_name" autocomplete="name" placeholder="이름을 적고 시작" required><button type="submit">시작</button></div>
    <p class="note" style="margin-top:6px">이름만으로 저장되고 다음에 같은 이름을 넣으면 이어서 씁니다. 같은 이름의 학생이 있으면 이름 뒤에 학번 끝자리를 붙여 주세요.</p></form>
   <p class="nmrow" id="who" hidden><b id="whoName" style="font-size:20px"></b> <span class="note">의 계획</span> <button type="button" class="ghost sm" id="logout">다른 이름으로</button></p>
+ <div class="fb" id="fbBox" hidden>
+  <h3>교수님 의견</h3>
+  <textarea id="fbText" placeholder="학생 계획에 대한 의견을 적으면 학생 화면에 보입니다."></textarea>
+  <p class="note" id="fbNote"></p>
+ </div>
+  <section class="ach" id="topicSec" hidden>
+   <h2>수행하고자 하는 연구주제</h2>
+   <p class="hint" style="margin-bottom:10px">하고 싶은 연구주제를 주제마다 하나씩 추가하세요. 제목만 써도 되고, 아래 칸에 연구 질문, 방법, 목표 학술지처럼 생각나는 대로 적으면 됩니다. 개수 제한은 없습니다.</p>
+   <div class="newg" id="tpAdd"><input id="tpNew" placeholder="연구주제 제목 입력 후 엔터 (예: HDR 영상 기반 실시간 눈부심 예측)" aria-label="연구주제 제목"><button type="button" id="tpBtn">추가</button></div>
+   <div id="tpList"></div>
+  </section>
   <section class="ach" id="ach" hidden>
    <h2>2027년에 이루고 싶은 것</h2>
    <p class="hint" style="margin-bottom:10px">2027년이 끝날 때 이뤘으면 하는 목표를 적으세요. 아래 예시를 누르면 바로 추가되고, 목록에 없으면 직접 적으면 됩니다. 개수 제한은 없습니다.</p>
@@ -216,11 +239,6 @@ footer{color:var(--mut);font-size:14px}
  <div class="chips areas" id="areas"></div>
  <div class="addc"><input id="add-areas" data-addg="areas" placeholder="직접 입력 (예: 스마트 글라스, 도시 열섬)" aria-label="관심 분야 직접 추가"><button type="button" class="ghost" data-addb="areas">추가</button></div>
  <label for="f_it">관심 주제를 자유롭게</label><textarea id="f_it" data-k="interestText" placeholder="예: 강의실 창가 자리는 왜 오후에 눈부실까?"></textarea>
- <div class="fb" id="fbBox" hidden>
-  <h3>교수님 의견</h3>
-  <textarea id="fbText" placeholder="학생 계획에 대한 의견을 적으면 학생 화면에 보입니다."></textarea>
-  <p class="note" id="fbNote"></p>
- </div>
 </div></section>
 </main>
 
@@ -238,8 +256,12 @@ function weeks(y,m){const out=[];let d=new Date(y,m-1,1);d.setDate(d.getDate()-(
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let S=blank(),readOnly=false,viewing=null,db=null,user=null,me=null,isOwner=false,loaded=false,timer=null;
-function blank(){return{name:"",achieve:[],areas:[],custom:{},interestText:"",gantt:[]}}
-const ACH=["국제학술대회 발표","국내학술대회 발표","SCIE 논문 게재","KCI 논문 게재","학술대회 수상","공모전 참가·수상","특허 출원","연구과제 참여","대학원 진학 준비","영어 논문 읽기 습관"];
+let GRAD=new URLSearchParams(location.search).get("t")==="grad";let gradView=GRAD;
+const STAGES=["아이디어","문헌 조사","방법 설계","데이터 수집·실험","분석","논문 작성","투고·심사"];
+function blank(){return{name:"",topics:[],achieve:[],areas:[],custom:{},interestText:"",gantt:[]}}
+const ACH_UG=["국제학술대회 발표","국내학술대회 발표","SCIE 논문 게재","KCI 논문 게재","학술대회 수상","공모전 참가·수상","특허 출원","연구과제 참여","대학원 진학 준비","영어 논문 읽기 습관"];
+const ACH_GR=["SCIE 논문 게재 (주저자)","SCIE 논문 투고","국제학술대회 발표","국내학술대회 발표","KCI 논문 게재","학위논문 계획서 발표","학위논문 심사·졸업","연구과제 제안서 작성","학술대회 수상","특허 출원","해외 방문 연구·연수"];
+let ACH=GRAD?ACH_GR:ACH_UG;
 function drawAch(){
  $("achQuick").innerHTML=readOnly?"":ACH.map(t=>`<button type="button" class="chip" data-ach="${esc(t)}">${esc(t)}</button>`).join("");
  $("achAdd").hidden=readOnly;
@@ -369,7 +391,24 @@ $("form").addEventListener("click",e=>{if(readOnly)return;
  const c=e.target.closest(".chip");if(c){const a=S.areas=S.areas||[];const i=a.indexOf(c.dataset.v);i<0?a.push(c.dataset.v):a.splice(i,1);c.setAttribute("aria-pressed",i<0);changed()}});
 $("f_it").addEventListener("input",e=>{S.interestText=e.target.value;changed()});
 
-function render(){drawAch();
+function drawTopics(){
+ const T=S.topics||[];$("tpAdd").hidden=readOnly;
+ $("tpList").innerHTML=T.length?T.map((t,i)=>`<div class="tp"><div class="tr"><b>${i+1}</b><input class="t" data-ti="${i}" data-tf="t" aria-label="연구주제 ${i+1} 제목"><select data-ti="${i}" data-tf="st" aria-label="진행 단계">${STAGES.map(x=>`<option>${x}</option>`).join("")}</select>${readOnly?"":`<button type="button" data-tdel="${i}" aria-label="연구주제 ${i+1} 삭제">✕</button>`}</div>
+  <textarea data-ti="${i}" data-tf="d" aria-label="연구주제 ${i+1} 내용" placeholder="연구 질문, 왜 중요한지, 방법(실험·시뮬레이션·데이터), 목표 학술지나 학회 등 자유롭게"></textarea></div>`).join(""):`<p class="note" style="margin-top:10px">아직 적은 연구주제가 없습니다.</p>`;
+ $("tpList").querySelectorAll("[data-ti]").forEach(el=>{el.value=T[el.dataset.ti][el.dataset.tf]||(el.dataset.tf==="st"?STAGES[0]:"");el.disabled=readOnly});
+}
+function addTopic(){const el=$("tpNew");const t=el.value.trim();if(!t||readOnly)return;S.topics=S.topics||[];S.topics.push({t,d:"",st:STAGES[0]});el.value="";drawTopics();changed();$("tpList").querySelector(`textarea[data-ti="${S.topics.length-1}"]`)?.focus()}
+$("tpBtn").onclick=addTopic;$("tpNew").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();addTopic()}});
+$("tpList").addEventListener("input",e=>{const el=e.target;if(el.dataset.ti==null)return;S.topics[el.dataset.ti][el.dataset.tf]=el.value;changed()});
+$("tpList").addEventListener("click",e=>{const d=e.target.closest("[data-tdel]");if(!d||readOnly)return;const i=+d.dataset.tdel;
+ if(Date.now()-(d._arm||0)>3000&&S.topics[i].d?.trim()){d._arm=Date.now();toast("내용이 있는 주제입니다. 한 번 더 누르면 지워집니다");return}S.topics.splice(i,1);drawTopics();changed()});
+function applyMode(g){gradView=g;ACH=g?ACH_GR:ACH_UG;
+ $("h1").textContent=g?"대학원생 연구계획":"학부연구생 연구계획";document.title=(g?"대학원생":"학부연구생")+" 연구계획 · hibe lab";
+ $("lead").textContent=g?"이름을 넣고 시작한 뒤, 수행하고자 하는 연구주제와 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.":"이름을 넣고 시작한 뒤, 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.";
+ $("achNew").placeholder=g?"직접 입력 후 엔터 (예: Building and Environment 투고)":"직접 입력 후 엔터 (예: ASHRAE 학회 포스터 발표)";
+ $("tabU").setAttribute("aria-selected",!g);$("tabG").setAttribute("aria-selected",g);
+}
+function render(){drawAch();drawTopics();$("topicSec").hidden=!gradView||$("ach").hidden;$("form").hidden=gradView||$("ach").hidden;
 [["f_it","interestText"]].forEach(([id,k])=>{const el=$(id);if(document.activeElement!==el)el.value=S[k]||"";el.disabled=readOnly});
  renderChips();drawGantt();$("copy").hidden=false;
 }
@@ -379,6 +418,7 @@ function changed(){if(readOnly)return;status("저장 대기…");clearTimeout(ti
 $("copy").onclick=async()=>{const t=asText(S);const b=$("copyBox");b.value=t;
  try{await navigator.clipboard.writeText(t);toast("복사했습니다")}catch(e){b.style.display="block";b.focus();b.select();toast("아래 글을 선택해 복사하세요")}};
 function asText(s){const L=[`# ${s.name||"(이름)"} 연구계획 (2027년)`];
+ if(s.topics?.length){L.push("","## 수행하고자 하는 연구주제");s.topics.forEach((t,i)=>{L.push(`${i+1}. ${t.t} [${t.st||STAGES[0]}]`);if(t.d?.trim())L.push("   "+t.d.trim().replace(/\n/g,"\n   "))});L.push("")}
  if(s.areas?.length)L.push("관심 분야: "+s.areas.join(", "));if(s.interestText?.trim())L.push("관심 주제: "+s.interestText.trim());
  L.push("","## 2027년에 이루고 싶은 것");(s.achieve||[]).forEach((a,i)=>L.push(`${i+1}. ${a.t}${a.n?.trim()?" ("+a.n.trim()+")":""}`));
  L.push("","## 일정");(s.gantt||[]).forEach(g=>{L.push(`- ${g.name||"(이름 없음)"}: ${rng(g)}`);if(g.note?.trim())L.push("  "+g.note.trim().replace(/\n/g,"\n  "))});
@@ -392,21 +432,21 @@ async function call(body){const r=await fetch(API+"/plan",{method:"POST",headers
 async function save(){
  if(readOnly||!NAME||!loaded)return;if(saving){again=true;return}
  saving=true;status("저장 중…");
- try{const j=await call({act:"save",name:NAME,plan:S});status("저장됨 "+new Date(j.updated).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}))}
+ try{const j=await call({act:"save",name:(GRAD?"grad|":"")+NAME,plan:{...S,kind:GRAD?"grad":"ug"}});status("저장됨 "+new Date(j.updated).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}))}
  catch(e){status("저장 실패: "+e.message+" (이 기기에는 임시 저장됨)")}
  saving=false;if(again){again=false;save()}}
 function showFb(text,at){const box=$("fbBox"),t=$("fbText");t.value=text||"";$("fbNote").textContent=at?"마지막 수정 "+new Date(at).toLocaleString("ko-KR"):"";box.hidden=!(isOwner&&readOnly)&&!text;t.disabled=!(isOwner&&readOnly)}
-function showEditor(on){$("ach").hidden=!on;$("gantt").hidden=!on;$("form").hidden=!on}
+function showEditor(on){$("ach").hidden=!on;$("gantt").hidden=!on;$("topicSec").hidden=!on||!gradView;$("form").hidden=!on||gradView}
 async function start(name){
- NAME=name.replace(/\s+/g," ").trim();if(!NAME)return;readOnly=false;viewing=null;gsel=-1;ghist=[];
+ NAME=name.replace(/\s+/g," ").trim();if(!NAME)return;applyMode(GRAD);readOnly=false;viewing=null;gsel=-1;ghist=[];
  $("login").hidden=true;$("who").hidden=false;$("whoName").textContent=NAME;$("pick").value="";$("pickDel").hidden=true;
- try{localStorage.setItem("hibe-plan-name",NAME)}catch(e){}
+ try{localStorage.setItem((GRAD?"hibe-gplan-name":"hibe-plan-name"),NAME)}catch(e){}
  status("불러오는 중…");loaded=false;showEditor(true);S=blank();render();
- try{const j=await call({act:"load",name:NAME});S={...blank(),...j.plan,name:NAME};loaded=true;render();showFb(j.feedback,j.fbat);
+ try{const j=await call({act:"load",name:(GRAD?"grad|":"")+NAME});S={...blank(),...j.plan,name:NAME};loaded=true;render();showFb(j.feedback,j.fbat);
   status(j.isNew?"새 계획입니다. 목표를 추가하면 자동 저장됩니다":"저장된 계획을 불러왔습니다")}
  catch(e){status("불러오지 못했습니다: "+e.message)}}
 $("login").addEventListener("submit",e=>{e.preventDefault();start($("f_name").value)});
-$("logout").onclick=()=>{NAME="";loaded=false;try{localStorage.removeItem("hibe-plan-name")}catch(e){}$("who").hidden=true;$("login").hidden=false;$("f_name").value="";showEditor(false);$("f_name").focus()};
+$("logout").onclick=()=>{$("fbBox").hidden=true;NAME="";loaded=false;try{localStorage.removeItem((GRAD?"hibe-gplan-name":"hibe-plan-name"))}catch(e){}$("who").hidden=true;$("login").hidden=false;$("f_name").value="";showEditor(false);$("f_name").focus()};
 // changed(): 자동 저장(1초 뒤)
 // 교수(홈페이지 관리자 로그인 토큰)가 열면 학생 목록
 let fbTimer=null;
@@ -414,20 +454,28 @@ $("fbText").addEventListener("input",()=>{if(!isOwner||!viewing)return;clearTime
  try{const j=await call({act:"adminFeedback",name:viewing,text:$("fbText").value});$("fbNote").textContent="의견 저장됨 "+new Date(j.fbat).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}catch(e){$("fbNote").textContent="의견 저장 실패: "+e.message}},900)});
 async function ownerList(){
  try{const j=await call({act:"adminList"});const sel=$("pick");sel.innerHTML='<option value="">학생 선택</option>';
-  (j.list||[]).forEach(r=>{const o=document.createElement("option");o.value=r.name;o.textContent=r.name+(r.updated?" · "+new Date(r.updated).toLocaleDateString("ko-KR"):"");sel.appendChild(o)});
+  (j.list||[]).forEach(r=>{const o=document.createElement("option");o.value=r.name;o.textContent=(r.name.startsWith("grad|")?"[대학원] "+r.name.slice(5):"[학부] "+r.name)+(r.updated?" · "+new Date(r.updated).toLocaleDateString("ko-KR"):"");sel.appendChild(o)});
   isOwner=true;$("ownerBox").hidden=false;$("pickNote").textContent=(j.list||[]).length?`${j.list.length}명`:"아직 저장한 학생이 없습니다"}catch(e){}}
 $("pick").onchange=async e=>{const n=e.target.value;if(!n)return;gsel=-1;ghist=[];
- status("불러오는 중…");try{const j=await call({act:"adminGet",name:n});S={...blank(),...j.plan};readOnly=true;viewing=n;loaded=false;
+ status("불러오는 중…");try{const j=await call({act:"adminGet",name:n});S={...blank(),...j.plan};readOnly=true;viewing=n;loaded=false;applyMode(n.startsWith("grad|"));
   $("login").hidden=true;$("who").hidden=false;$("whoName").textContent=n+" (읽기 전용)";showEditor(true);render();showFb(j.feedback,j.fbat);$("pickDel").hidden=false;status("읽기 전용으로 보는 중")}catch(x){status("불러오지 못했습니다: "+x.message)}};
 let delArm=0;
 $("pickDel").onclick=async()=>{if(!viewing)return;if(Date.now()-delArm>3000){delArm=Date.now();toast("한 번 더 누르면 "+viewing+"의 계획이 삭제됩니다");return}
  try{await call({act:"adminDelete",name:viewing});toast("삭제했습니다");viewing=null;showEditor(false);$("who").hidden=true;$("login").hidden=false;ownerList()}catch(e){toast("삭제 실패: "+e.message)}};
 
 try{const v=localStorage.getItem("hibe-plan-view");if(v==="c")setView("c")}catch(e){}
+function setTab(g){if(g===GRAD&&!readOnly)return;
+ clearTimeout(timer);if(NAME&&loaded&&!readOnly)save();
+ GRAD=g;try{history.replaceState(null,"",g?"?t=grad":location.pathname)}catch(e){}
+ readOnly=false;viewing=null;$("pick").value="";$("pickDel").hidden=true;$("fbBox").hidden=true;applyMode(g);
+ let n="";try{n=localStorage.getItem(g?"hibe-gplan-name":"hibe-plan-name")||""}catch(e){}
+ n=n||NAME;if(n)start(n);else{NAME="";loaded=false;showEditor(false);$("who").hidden=true;$("login").hidden=false}}
+$("tabU").onclick=()=>setTab(false);$("tabG").onclick=()=>setTab(true);
+applyMode(GRAD);
 try{TOK=sessionStorage.getItem("hibeGh")}catch(e){}
 if(!TOK)try{TOK=window.opener&&window.opener.GH_TOKEN}catch(e){}
 if(TOK)ownerList();
-let saved="";try{saved=localStorage.getItem("hibe-plan-name")||""}catch(e){}
+let saved="";try{saved=localStorage.getItem((GRAD?"hibe-gplan-name":"hibe-plan-name"))||""}catch(e){}
 if(saved)start(saved);
 }
 </script>
