@@ -144,7 +144,7 @@ footer{color:var(--mut);font-size:14px}
 .vt{display:inline-flex;background:var(--soft2);border-radius:12px;padding:3px}
 .vt button{background:transparent;color:var(--g1);min-height:40px}
 .tabs{margin:4px 0 14px}
-.tabs button{min-width:110px;font-size:16px}
+.tabs button{min-width:130px;font-size:16px}
 .vt button[aria-selected=true],.vt button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .newg{display:flex;gap:8px;flex:1 1 320px;max-width:520px}
 .newg input{flex:1}
@@ -196,7 +196,8 @@ footer{color:var(--mut);font-size:14px}
 <header class="top band">
  <div class="in">
   <h1 id="h1">학부연구생 연구계획</h1>
-  <div class="vt tabs" role="tablist" aria-label="양식"><button type="button" role="tab" id="tabU" aria-selected="true">학부생</button><button type="button" role="tab" id="tabG" aria-selected="false">대학원생</button></div>
+  <div class="vt tabs" role="tablist" aria-label="2027년 기준 신분"><button type="button" role="tab" id="tabU" aria-selected="true">학부생 (2027년)</button><button type="button" role="tab" id="tabG" aria-selected="false">대학원생 (2027년)</button></div>
+  <p class="note" style="margin:-6px 0 12px">2027년 기준 신분으로 고르세요. 예: 2027년 3월 대학원에 입학할 예정이면 대학원생, 2027년에도 학부에 다니면 학부생.</p>
   <p class="lead" id="lead">이름을 넣고 시작한 뒤, 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.</p>
   <div class="who" id="ownerBox" hidden>
    <label for="pick" style="margin:0">학생 계획 보기 (P.I.)</label>
