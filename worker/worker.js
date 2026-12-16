@@ -13,6 +13,7 @@
 //   RESEND_API_KEY        메일 발송 서비스 Resend의 API 키         (Secret)
 //   TURNSTILE_SECRET      Cloudflare Turnstile(스팸 방지)의 Secret key (Secret)
 //   APPLY_TO              지원서를 받을 메일 주소                   (일반 변수, Resend 가입 메일과 같아야 함)
+//   학부연구생 연구계획(plan.html)과 방문자 통계는 D1 바인딩 DB를 씀 (plans 표는 처음 쓸 때 자동 생성)
 //
 // 역할
 //   P.I.·관리자: 저장소에 쓰기 권한이 있는 GitHub 계정. 모든 메뉴를 직접 저장.
@@ -382,6 +383,51 @@ Apply the request. Return in "fields" only the fields you change, each with its 
     }
 
     // 9. 지원서 (Join us 양식): 스팸 검사(Turnstile) 후 교수님 메일로 보냄. 성적증명서 PDF 첨부
+    // 9. 학부연구생 연구계획(plan.html): 계정 없이 이름만으로 저장. 교수(관리자)는 GitHub 로그인으로 전체 보기·의견
+    if (url.pathname === "/plan") {
+      const h = cors(env, req);
+      if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
+      if (req.method !== "POST") return json({ error: "POST only" }, 405, h);
+      if (!h["Access-Control-Allow-Origin"]) return json({ error: "허용되지 않은 사이트입니다." }, 403, {});
+      if (!env.DB) return json({ error: "저장소(D1)가 연결되지 않았습니다." }, 501, h);
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS plans (name TEXT PRIMARY KEY, data TEXT, feedback TEXT, fbat INTEGER, updated INTEGER)").run();
+      const b = await req.json().catch(() => ({}));
+      const name = String(b.name || "").replace(/\s+/g, " ").trim().slice(0, 40);
+      const row = name ? await env.DB.prepare("SELECT * FROM plans WHERE name = ?").bind(name).first() : null;
+      const out = (r) => ({ name: r.name, plan: JSON.parse(r.data || "{}"), feedback: r.feedback || "", fbat: r.fbat || 0, updated: r.updated || 0 });
+      const act = String(b.act || "");
+      // 관리자: 목록·보기·의견·삭제
+      if (act.startsWith("admin")) {
+        const me = await who(req, env);
+        if (!me || me.role !== "admin") return json({ error: "관리자만 할 수 있습니다." }, 403, h);
+        if (act === "adminList") {
+          const r = await env.DB.prepare("SELECT name, updated, fbat FROM plans ORDER BY name").all();
+          return json({ list: r.results || [] }, 200, h);
+        }
+        if (!row) return json({ error: "없는 이름입니다." }, 404, h);
+        if (act === "adminGet") return json(out(row), 200, h);
+        if (act === "adminFeedback") {
+          const t = String(b.text || "").slice(0, 5000), now = Date.now();
+          await env.DB.prepare("UPDATE plans SET feedback = ?, fbat = ? WHERE name = ?").bind(t, now, name).run();
+          return json({ ok: true, fbat: now }, 200, h);
+        }
+        if (act === "adminDelete") {
+          await env.DB.prepare("DELETE FROM plans WHERE name = ?").bind(name).run();
+          return json({ ok: true }, 200, h);
+        }
+        return json({ error: "알 수 없는 요청" }, 400, h);
+      }
+      // 학생: 이름만으로 불러오기·저장 (비밀번호 없음, 서로 고치지 않는다는 믿음으로 운영 — MK 결정 2026-12-16)
+      if (!name) return json({ error: "이름을 입력해 주세요." }, 400, h);
+      if (act === "save") {
+        const data = JSON.stringify(b.plan || {}), now = Date.now();
+        if (data.length > 200000) return json({ error: "계획이 너무 깁니다." }, 413, h);
+        await env.DB.prepare("INSERT INTO plans (name, data, updated) VALUES (?, ?, ?) ON CONFLICT(name) DO UPDATE SET data = excluded.data, updated = excluded.updated").bind(name, data, now).run();
+        return json({ ok: true, updated: now }, 200, h);
+      }
+      return json(row ? { ...out(row), isNew: false } : { name, plan: {}, feedback: "", fbat: 0, updated: 0, isNew: true }, 200, h);
+    }
+
     if (url.pathname === "/apply") {
       const o = (req.headers.get("Origin") || "").replace(/\/$/, "");
       const h = origins(env).includes(o) ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" } : null;
