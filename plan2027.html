@@ -174,6 +174,15 @@ footer{color:var(--mut);font-size:14px}
 .tp textarea{min-height:90px}
 .tp button{min-height:40px;padding:0;background:var(--soft);color:var(--g1)}
 @media(max-width:600px){.tp .tr{grid-template-columns:2em minmax(0,1fr) 44px}.tp .tr select{grid-column:2/3;grid-row:2}}
+.dbt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px;min-width:640px}
+.dbt th,.dbt td{padding:10px 12px;text-align:left;border-bottom:1px solid #e3eeea;white-space:nowrap}
+.dbt th{font-size:13px;color:var(--mut);font-weight:500;background:var(--soft)}
+.dbt td.n{text-align:center}
+.dbt input[type=checkbox]{width:20px;height:20px}
+.dbt button{min-height:34px;padding:0 10px;font-size:14px}
+.dbt button.del{background:#fbeaea;color:#a33}
+.dbt button.del.arm{background:#c33;color:#fff}
+#delSel.arm{background:#c33;color:#fff}
 #allList .st{background:#fff;border-radius:14px;padding:16px 18px;margin-top:12px}
 #allList .st h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px;font-size:20px}
 #allList .st h3 span{font-size:13px;font-weight:400;color:var(--mut)}
@@ -196,7 +205,7 @@ footer{color:var(--mut);font-size:14px}
 <header class="top band">
  <div class="in">
   <h1 id="h1">학부연구생 연구계획</h1>
-  <div class="vt tabs" role="tablist" aria-label="2027년 기준 신분"><button type="button" role="tab" id="tabU" aria-selected="true">학부생 (2027년)</button><button type="button" role="tab" id="tabG" aria-selected="false">대학원생 (2027년)</button></div>
+  <div class="vt tabs" role="tablist" aria-label="2027년 기준 신분"><button type="button" role="tab" id="tabU" aria-selected="true">학부생 (2027년)</button><button type="button" role="tab" id="tabG" aria-selected="false">대학원생 (2027년)</button><button type="button" role="tab" id="tabP" aria-selected="false" hidden>P.I.</button></div>
   <p class="note" style="margin:-6px 0 12px">2027년 기준 신분으로 고르세요. 예: 2027년 3월 대학원에 입학할 예정이면 대학원생, 2027년에도 학부에 다니면 학부생.</p>
   <p class="lead" id="lead">이름을 넣고 시작한 뒤, 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.</p>
   <div class="who" id="ownerBox" hidden>
@@ -208,7 +217,7 @@ footer{color:var(--mut);font-size:14px}
   </div>
   <form class="nmrow" id="login"><label for="f_name">이름</label><div class="newg"><input id="f_name" autocomplete="name" placeholder="이름을 적고 시작" required><button type="submit">시작</button></div>
    <p class="note" style="margin-top:6px">이름만으로 저장되고 다음에 같은 이름을 넣으면 이어서 씁니다. 같은 이름의 학생이 있으면 이름 뒤에 학번 끝자리를 붙여 주세요.</p></form>
-  <p class="nmrow" id="who" hidden><b id="whoName" style="font-size:20px"></b> <span class="note">의 계획</span> <button type="button" class="ghost sm" id="logout">다른 이름으로</button></p>
+  <p class="nmrow" id="who" hidden><b id="whoName" style="font-size:20px"></b> <span class="note">의 계획</span> <button type="button" class="ghost sm" id="logout">다른 이름으로</button><button type="button" class="ghost sm" id="backPI" hidden>← P.I. 목록</button></p>
  <div class="fb" id="fbBox" hidden>
   <h3>교수님 의견</h3>
   <textarea id="fbText" placeholder="학생 계획에 대한 의견을 적으면 학생 화면에 보입니다."></textarea>
@@ -246,11 +255,13 @@ footer{color:var(--mut);font-size:14px}
 </header>
 
 <section class="band" id="allView" hidden><div class="in">
- <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h2 style="margin:0">학생 계획 전체</h2>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="allKind" aria-label="구분" style="width:auto"><option value="">전체</option><option value="ug">학부생</option><option value="grad">대학원생</option></select><button type="button" class="ghost" id="allCopy">전체 텍스트 복사</button><button type="button" class="ghost" id="allClose">닫기</button></div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h2 style="margin:0">학생 기록 관리 (P.I.)</h2>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="allKind" aria-label="구분" style="width:auto"><option value="">전체</option><option value="ug">학부생</option><option value="grad">대학원생</option></select><button type="button" class="ghost" id="allCopy">전체 텍스트 복사</button><button type="button" class="ghost" id="allReload">새로고침</button></div></div>
  <p class="note" id="allNote"></p>
- <div class="vt" role="tablist" aria-label="보기" style="margin:10px 0"><button type="button" role="tab" id="avL" aria-selected="true">내용</button><button type="button" role="tab" id="avG" aria-selected="false">병합 간트차트</button></div>
- <div id="allList"></div>
+ <div class="vt" role="tablist" aria-label="보기" style="margin:10px 0"><button type="button" role="tab" id="avT" aria-selected="true">관리</button><button type="button" role="tab" id="avL" aria-selected="false">내용</button><button type="button" role="tab" id="avG" aria-selected="false">병합 간트차트</button></div>
+ <div id="allTbl"><div class="scroll"><table class="dbt"><thead><tr><th><input type="checkbox" id="chkAll" aria-label="전체 선택"></th><th>이름</th><th>구분</th><th>마지막 저장</th><th>목표</th><th>연구주제</th><th>일정</th><th>의견</th><th></th></tr></thead><tbody id="dbRows"></tbody></table></div>
+ <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button type="button" class="ghost" id="delSel" disabled>선택 삭제</button><span class="note">삭제는 되돌릴 수 없습니다. 버튼을 두 번 눌러야 지워집니다.</span></div></div>
+ <div id="allList" hidden></div>
  <div class="gw" id="allGw" hidden><div class="g" id="allG"></div></div>
 </div></section>
 <main id="form" hidden>
@@ -461,12 +472,13 @@ let NAME="",TOK=null,saving=false,again=false;
 async function call(body){const r=await fetch(API+"/plan",{method:"POST",headers:{"Content-Type":"application/json",...(TOK&&String(body.act||"").startsWith("admin")?{Authorization:"Bearer "+TOK}:{})},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("오류 "+r.status));return j}
 async function save(){
- if(readOnly||!NAME||!loaded)return;if(saving){again=true;return}
+ if(readOnly||!loaded||!(NAME||viewing))return;if(saving){again=true;return}
  saving=true;status("저장 중…");
- try{const j=await call({act:"save",name:(GRAD?"grad|":"")+NAME,plan:{...S,kind:GRAD?"grad":"ug"}});status("저장됨 "+new Date(j.updated).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}))}
+ const body=viewing?{act:"adminSave",name:viewing,plan:{...S,kind:kindOf(viewing)}}:{act:"save",name:(GRAD?"grad|":"")+NAME,plan:{...S,kind:GRAD?"grad":"ug"}};
+ try{const j=await call(body);status("저장됨 "+new Date(j.updated).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}))}
  catch(e){status("저장 실패: "+e.message+" (이 기기에는 임시 저장됨)")}
  saving=false;if(again){again=false;save()}}
-function showFb(text,at){const box=$("fbBox"),t=$("fbText");t.value=text||"";$("fbNote").textContent=at?"마지막 수정 "+new Date(at).toLocaleString("ko-KR"):"";box.hidden=!(isOwner&&readOnly)&&!text;t.disabled=!(isOwner&&readOnly)}
+function showFb(text,at){const box=$("fbBox"),t=$("fbText");t.value=text||"";$("fbNote").textContent=at?"마지막 수정 "+new Date(at).toLocaleString("ko-KR"):"";box.hidden=!(isOwner&&viewing)&&!text;t.disabled=!(isOwner&&viewing)}
 function showEditor(on){$("ach").hidden=!on;$("gantt").hidden=!on;$("topicSec").hidden=!on||!gradView;$("form").hidden=!on||gradView}
 async function start(name){
  NAME=name.replace(/\s+/g," ").trim();if(!NAME)return;applyMode(GRAD);readOnly=false;viewing=null;gsel=-1;ghist=[];
@@ -486,16 +498,16 @@ $("fbText").addEventListener("input",()=>{if(!isOwner||!viewing)return;clearTime
 async function ownerList(){
  try{const j=await call({act:"adminList"});const sel=$("pick");sel.innerHTML='<option value="">학생 선택</option>';
   (j.list||[]).forEach(r=>{const o=document.createElement("option");o.value=r.name;o.textContent=(r.name.startsWith("grad|")?"[대학원] "+r.name.slice(5):"[학부] "+r.name)+(r.updated?" · "+new Date(r.updated).toLocaleDateString("ko-KR"):"");sel.appendChild(o)});
-  isOwner=true;$("ownerBox").hidden=false;$("admLogin").hidden=true;$("pickNote").textContent=(j.list||[]).length?`${j.list.length}명`:"아직 저장한 학생이 없습니다"}catch(e){}}
-$("pick").onchange=async e=>{const n=e.target.value;if(!n)return;gsel=-1;ghist=[];
- status("불러오는 중…");try{const j=await call({act:"adminGet",name:n});S={...blank(),...j.plan};readOnly=true;viewing=n;loaded=false;applyMode(n.startsWith("grad|"));$("allView").hidden=true;
-  $("login").hidden=true;$("who").hidden=false;$("whoName").textContent=n+" (읽기 전용)";showEditor(true);render();showFb(j.feedback,j.fbat);$("pickDel").hidden=false;status("읽기 전용으로 보는 중")}catch(x){status("불러오지 못했습니다: "+x.message)}};
+  isOwner=true;$("tabP").hidden=false;$("admLogin").hidden=true;$("pickNote").textContent=(j.list||[]).length?`${j.list.length}명`:"아직 저장한 학생이 없습니다"}catch(e){}}
+$("pick").onchange=async e=>{const n=e.target.value;if(!n)return;clearTimeout(timer);loaded=false;gsel=-1;ghist=[];
+ status("불러오는 중…");try{const j=await call({act:"adminGet",name:n});clearTimeout(timer);S={...blank(),...j.plan};readOnly=false;viewing=n;loaded=true;applyMode(n.startsWith("grad|"));$("allView").hidden=true;
+  $("login").hidden=true;$("who").hidden=false;$("whoName").textContent=n+" (읽기 전용)";showEditor(true);render();showFb(j.feedback,j.fbat);$("logout").hidden=true;$("backPI").hidden=false;$("whoName").textContent=disp(n)+" (P.I. 편집 중)";status("P.I.로 편집 중 · 고치면 학생 기록에 바로 저장됩니다")}catch(x){status("불러오지 못했습니다: "+x.message)}};
 let ALL=[];
 const kindOf=n=>n.startsWith("grad|")?"grad":"ug",disp=n=>n.startsWith("grad|")?n.slice(5):n;
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function drawAll(){
  const k=$("allKind").value;const L=ALL.filter(r=>!k||kindOf(r.name)===k);const box=$("allList");box.textContent="";
- $("allNote").textContent=`${L.length}명 · 최근 저장순`;drawMerged(L);
+ $("allNote").textContent=`${L.length}명 · 최근 저장순`;drawMerged(L);drawRows(L);
  L.forEach(r=>{const p=r.plan||{};const d=el("div",null,"st");const h=el("h3",disp(r.name));
   h.appendChild(el("span",(kindOf(r.name)==="grad"?"대학원생":"학부생")+(r.updated?" · "+new Date(r.updated).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" 저장":"")));
   const b=el("button","열기·의견","ghost sm");b.type="button";b.onclick=()=>{$("pick").value=r.name;$("pick").dispatchEvent(new Event("change"))};h.appendChild(b);d.appendChild(h);
@@ -509,12 +521,39 @@ function drawAll(){
   if(r.feedback)d.appendChild(el("div","내 의견: "+r.feedback,"fbv"));
   box.appendChild(d)});
 }
-$("allBtn").onclick=async()=>{status("불러오는 중…");try{const j=await call({act:"adminAll"});ALL=(j.list||[]).sort((a,b)=>(b.updated||0)-(a.updated||0));
- showEditor(false);$("who").hidden=true;$("login").hidden=true;$("fbBox").hidden=true;$("allView").hidden=false;drawAll();$("allView").scrollIntoView();status("")}catch(e){toast("불러오지 못했습니다: "+e.message)}};
+async function openPI(){
+ clearTimeout(timer);if(loaded&&!readOnly)save();
+ $("tabU").setAttribute("aria-selected",false);$("tabG").setAttribute("aria-selected",false);$("tabP").setAttribute("aria-selected",true);
+ showEditor(false);$("who").hidden=true;$("login").hidden=true;$("fbBox").hidden=true;$("allView").hidden=false;$("lead").hidden=true;
+ status("불러오는 중…");try{const j=await call({act:"adminAll"});ALL=(j.list||[]).sort((a,b)=>(b.updated||0)-(a.updated||0));drawAll();status("")}catch(e){toast("불러오지 못했습니다: "+e.message)}}
+$("tabP").onclick=openPI;$("allReload").onclick=openPI;
+$("backPI").onclick=async()=>{clearTimeout(timer);if(viewing&&loaded)await save();loaded=false;readOnly=false;viewing=null;$("backPI").hidden=true;$("logout").hidden=false;openPI()};
+const sel=new Set();
+function drawRows(L){const tb=$("dbRows");tb.textContent="";
+ for(const n of [...sel])if(!ALL.some(r=>r.name===n))sel.delete(n);
+ if(!L.length){const tr=el("tr");const td=el("td","저장된 학생 기록이 없습니다.","note");td.colSpan=9;tr.appendChild(td);tb.appendChild(tr)}
+ L.forEach(r=>{const p=r.plan||{};const tr=el("tr");
+  const c=el("input");c.type="checkbox";c.checked=sel.has(r.name);c.setAttribute("aria-label",disp(r.name)+" 선택");c.onchange=()=>{c.checked?sel.add(r.name):sel.delete(r.name);syncSel()};
+  const td0=el("td");td0.appendChild(c);tr.appendChild(td0);
+  tr.appendChild(el("td",disp(r.name)));tr.appendChild(el("td",kindOf(r.name)==="grad"?"대학원생":"학부생"));
+  tr.appendChild(el("td",r.updated?new Date(r.updated).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"-"));
+  [(p.achieve||[]).length,(p.topics||[]).length,(p.gantt||[]).filter(g=>g.s!=null).length].forEach(v=>tr.appendChild(el("td",String(v),"n")));
+  tr.appendChild(el("td",r.feedback?"있음":"-","n"));
+  const td=el("td");const o=el("button","열기·의견","ghost");o.type="button";o.onclick=()=>{$("pick").value=r.name;if($("pick").value!==r.name){const op=el("option",r.name);op.value=r.name;$("pick").appendChild(op);$("pick").value=r.name}$("pick").dispatchEvent(new Event("change"))};
+  const d=el("button","삭제","del");d.type="button";d.style.marginLeft="6px";d.onclick=async()=>{if(!d.classList.contains("arm")){d.classList.add("arm");d.textContent="정말 삭제";setTimeout(()=>{d.classList.remove("arm");d.textContent="삭제"},3000);return}
+   await delNames([r.name])};
+  td.appendChild(o);td.appendChild(d);tr.appendChild(td);tb.appendChild(tr)});
+ syncSel()}
+function syncSel(){const b=$("delSel");b.disabled=!sel.size;b.textContent=sel.size?`선택 삭제 (${sel.size}명)`:"선택 삭제";b.classList.remove("arm");
+ const vis=[...document.querySelectorAll("#dbRows input[type=checkbox]")];$("chkAll").checked=vis.length>0&&vis.every(x=>x.checked)}
+$("chkAll").onchange=e=>{const k=$("allKind").value;ALL.filter(r=>!k||kindOf(r.name)===k).forEach(r=>e.target.checked?sel.add(r.name):sel.delete(r.name));drawAll()};
+$("delSel").onclick=async()=>{const b=$("delSel");if(!sel.size)return;if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent=`정말 ${sel.size}명 삭제`;setTimeout(()=>{if(b.classList.contains("arm"))syncSel()},3000);return}
+ await delNames([...sel])};
+async function delNames(names){let ok=0;for(const n of names){try{await call({act:"adminDelete",name:n});ok++;sel.delete(n);ALL=ALL.filter(r=>r.name!==n)}catch(e){toast("삭제 실패: "+disp(n)+" · "+e.message)}}
+ if(ok)toast(ok+"명의 기록을 삭제했습니다");drawAll();ownerList()}
 $("allKind").onchange=drawAll;
-let allV="l";function setAllV(v){allV=v;$("allList").hidden=v!=="l";$("allGw").hidden=v!=="g";$("avL").setAttribute("aria-selected",v==="l");$("avG").setAttribute("aria-selected",v==="g")}
-$("avL").onclick=()=>setAllV("l");$("avG").onclick=()=>setAllV("g");
-$("allClose").onclick=()=>{$("allView").hidden=true;if(NAME&&!readOnly)start(NAME);else{$("login").hidden=false}};
+function setAllV(v){$("allTbl").hidden=v!=="t";$("allList").hidden=v!=="l";$("allGw").hidden=v!=="g";["T","L","G"].forEach(x=>$("av"+x).setAttribute("aria-selected",v===x.toLowerCase()))}
+$("avT").onclick=()=>setAllV("t");$("avL").onclick=()=>setAllV("l");$("avG").onclick=()=>setAllV("g");
 $("allCopy").onclick=async()=>{const k=$("allKind").value;const t=ALL.filter(r=>!k||kindOf(r.name)===k).map(r=>asText({...r.plan,name:disp(r.name)+(kindOf(r.name)==="grad"?" (대학원생)":" (학부생)")})+(r.feedback?"\n\n교수 의견: "+r.feedback:"")).join("\n\n---\n\n");
  try{await navigator.clipboard.writeText(t);toast("전체를 복사했습니다")}catch(e){const b=$("copyBox");b.value=t;b.style.display="block";b.select();toast("아래 글을 선택해 복사하세요")}};
 const GH_AUTH="https://hibe-admin.hyde1207.workers.dev";
@@ -525,10 +564,10 @@ $("pickDel").onclick=async()=>{if(!viewing)return;if(Date.now()-delArm>3000){del
  try{await call({act:"adminDelete",name:viewing});toast("삭제했습니다");viewing=null;showEditor(false);$("who").hidden=true;$("login").hidden=false;ownerList()}catch(e){toast("삭제 실패: "+e.message)}};
 
 try{const v=localStorage.getItem("hibe-plan-view");if(v==="c")setView("c")}catch(e){}
-function setTab(g){if(g===GRAD&&!readOnly)return;
- clearTimeout(timer);if(NAME&&loaded&&!readOnly)save();
+function setTab(g){const fromPI=!$("allView").hidden;if(g===GRAD&&!viewing&&!fromPI)return;$("allView").hidden=true;$("lead").hidden=false;$("tabP").setAttribute("aria-selected",false);$("backPI").hidden=true;$("logout").hidden=false;
+ clearTimeout(timer);if(loaded&&!readOnly)save();
  GRAD=g;try{history.replaceState(null,"",g?"?t=grad":location.pathname)}catch(e){}
- readOnly=false;viewing=null;$("pick").value="";$("pickDel").hidden=true;$("fbBox").hidden=true;applyMode(g);
+ readOnly=false;viewing=null;$("pick").value="";$("fbBox").hidden=true;applyMode(g);
  let n="";try{n=localStorage.getItem(g?"hibe-gplan-name":"hibe-plan-name")||""}catch(e){}
  n=n||NAME;if(n)start(n);else{NAME="";loaded=false;showEditor(false);$("who").hidden=true;$("login").hidden=false}}
 $("tabU").onclick=()=>setTab(false);$("tabG").onclick=()=>setTab(true);

@@ -411,6 +411,12 @@ Apply the request. Return in "fields" only the fields you change, each with its 
         }
         if (!row) return json({ error: "없는 이름입니다." }, 404, h);
         if (act === "adminGet") return json(out(row), 200, h);
+        if (act === "adminSave") {
+          const data = JSON.stringify(b.plan || {}), now = Date.now();
+          if (data.length > 200000) return json({ error: "계획이 너무 깁니다." }, 413, h);
+          await env.DB.prepare("UPDATE plans SET data = ?, updated = ? WHERE name = ?").bind(data, now, name).run();
+          return json({ ok: true, updated: now }, 200, h);
+        }
         if (act === "adminFeedback") {
           const t = String(b.text || "").slice(0, 5000), now = Date.now();
           await env.DB.prepare("UPDATE plans SET feedback = ?, fbat = ? WHERE name = ?").bind(t, now, name).run();
