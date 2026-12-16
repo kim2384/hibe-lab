@@ -13,7 +13,7 @@
 //   RESEND_API_KEY        메일 발송 서비스 Resend의 API 키         (Secret)
 //   TURNSTILE_SECRET      Cloudflare Turnstile(스팸 방지)의 Secret key (Secret)
 //   APPLY_TO              지원서를 받을 메일 주소                   (일반 변수, Resend 가입 메일과 같아야 함)
-//   학부연구생 연구계획(plan.html)과 방문자 통계는 D1 바인딩 DB를 씀 (plans 표는 처음 쓸 때 자동 생성)
+//   연구계획(plan2027.html)과 방문자 통계는 D1 바인딩 DB를 씀 (plans 표는 처음 쓸 때 자동 생성)
 //
 // 역할
 //   P.I.·관리자: 저장소에 쓰기 권한이 있는 GitHub 계정. 모든 메뉴를 직접 저장.
@@ -383,7 +383,7 @@ Apply the request. Return in "fields" only the fields you change, each with its 
     }
 
     // 9. 지원서 (Join us 양식): 스팸 검사(Turnstile) 후 교수님 메일로 보냄. 성적증명서 PDF 첨부
-    // 9. 학부연구생 연구계획(plan.html): 계정 없이 이름만으로 저장. 교수(관리자)는 GitHub 로그인으로 전체 보기·의견
+    // 9. 연구계획(plan2027.html): 계정 없이 이름만으로 저장. 교수(관리자)는 GitHub 로그인으로 전체 보기·의견
     if (url.pathname === "/plan") {
       const h = cors(env, req);
       if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
@@ -399,10 +399,15 @@ Apply the request. Return in "fields" only the fields you change, each with its 
       // 관리자: 목록·보기·의견·삭제
       if (act.startsWith("admin")) {
         const me = await who(req, env);
-        if (!me || me.role !== "admin") return json({ error: "관리자만 할 수 있습니다." }, 403, h);
+        // 학생 계획 DB는 저장소 주인(P.I.)만 (MK 결정 2026-12-16)
+        if (!me || me.role !== "admin" || me.login.toLowerCase() !== String(env.GITHUB_REPO || "").split("/")[0].toLowerCase()) return json({ error: "P.I.만 볼 수 있습니다." }, 403, h);
         if (act === "adminList") {
           const r = await env.DB.prepare("SELECT name, updated, fbat FROM plans ORDER BY name").all();
           return json({ list: r.results || [] }, 200, h);
+        }
+        if (act === "adminAll") {
+          const r = await env.DB.prepare("SELECT * FROM plans ORDER BY name").all();
+          return json({ list: (r.results || []).map(out) }, 200, h);
         }
         if (!row) return json({ error: "없는 이름입니다." }, 404, h);
         if (act === "adminGet") return json(out(row), 200, h);
