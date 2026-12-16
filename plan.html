@@ -156,13 +156,25 @@ footer{color:var(--mut);font-size:14px}
 .und{margin-top:12px;font-size:14px;color:var(--mut)}
 .und button{margin:4px 6px 0 0}
 .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ach{margin-top:22px}
+.ach h2{margin-bottom:4px}
+.ach .chips .chip{font-size:14px;min-height:38px}
+.ach .chip::before{content:"+ ";color:var(--g2);font-weight:700}
+#achList{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+#achList li{display:grid;grid-template-columns:2.2em minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px 10px}
+#achList li b{font-size:20px;color:var(--g2);text-align:center;font-weight:900}
+#achList li input{border-color:transparent;background:#f6faf8}
+#achList li .t{font-weight:500}
+#achList li button{min-height:40px;padding:0;background:var(--soft);color:var(--g1)}
+@media(max-width:600px){#achList li{grid-template-columns:2em minmax(0,1fr) 44px}#achList li .n{grid-column:2/3}}
+.gsec h2{margin-top:28px}
 </style>
 </head>
 <body>
 <header class="top band">
  <div class="in">
   <h1>학부연구생 연구계획</h1>
-  <p class="lead">2027년 2학기가 끝날 때까지 하고 싶은 일을 목표로 추가하고, 간트차트에서 막대를 끌어 기간을 정하세요. 월별 보기는 자동으로 만들어집니다. 구체적이지 않아도 괜찮고, 쓰는 대로 저장됩니다.</p>
+  <p class="lead">이름을 넣고 시작한 뒤, 2027년에 이루고 싶은 목표를 자유롭게 적어 보세요. 시기를 정해 두고 싶은 일은 아래 간트차트에 그려도 됩니다. 쓰는 대로 저장됩니다.</p>
   <div class="who" id="ownerBox" hidden>
    <label for="pick" style="margin:0">학생 계획 보기 (교수)</label>
    <select id="pick"><option value="">학생 선택</option></select>
@@ -172,7 +184,16 @@ footer{color:var(--mut);font-size:14px}
   <form class="nmrow" id="login"><label for="f_name">이름</label><div class="newg"><input id="f_name" autocomplete="name" placeholder="이름을 적고 시작" required><button type="submit">시작</button></div>
    <p class="note" style="margin-top:6px">이름만으로 저장되고 다음에 같은 이름을 넣으면 이어서 씁니다. 같은 이름의 학생이 있으면 이름 뒤에 학번 끝자리를 붙여 주세요.</p></form>
   <p class="nmrow" id="who" hidden><b id="whoName" style="font-size:20px"></b> <span class="note">의 계획</span> <button type="button" class="ghost sm" id="logout">다른 이름으로</button></p>
-  <section class="gsec" id="gantt" aria-label="2027년 목표" hidden>
+  <section class="ach" id="ach" hidden>
+   <h2>2027년에 이루고 싶은 것</h2>
+   <p class="hint" style="margin-bottom:10px">2027년이 끝날 때 이뤘으면 하는 목표를 적으세요. 아래 예시를 누르면 바로 추가되고, 목록에 없으면 직접 적으면 됩니다. 개수 제한은 없습니다.</p>
+   <div class="chips" id="achQuick"></div>
+   <div class="newg" id="achAdd"><input id="achNew" placeholder="직접 입력 후 엔터 (예: ASHRAE 학회 포스터 발표)" aria-label="목표 직접 입력"><button type="button" id="achBtn">추가</button></div>
+   <ol id="achList"></ol>
+  </section>
+  <section class="gsec" id="gantt" aria-label="2027년 목표 일정" hidden>
+   <h2>언제 할지 (선택)</h2>
+   <p class="hint" style="margin-bottom:10px">시기를 대략 정해 두고 싶은 일이 있으면 간트차트에 막대로 그려 두세요. 비워 둬도 됩니다.</p>
    <div class="gtool">
     <div class="newg" id="newg"><input id="gNew" placeholder="새 목표 입력 후 엔터 (예: Python 기초 익히기)" aria-label="새 목표"><button type="button" id="gAdd">추가</button></div>
     <div class="vt" role="group" aria-label="보기"><button type="button" id="vG" aria-pressed="true">간트차트</button><button type="button" id="vC" aria-pressed="false">월별 보기</button></div>
@@ -217,7 +238,22 @@ function weeks(y,m){const out=[];let d=new Date(y,m-1,1);d.setDate(d.getDate()-(
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let S=blank(),readOnly=false,viewing=null,db=null,user=null,me=null,isOwner=false,loaded=false,timer=null;
-function blank(){return{name:"",areas:[],custom:{},interestText:"",gantt:[]}}
+function blank(){return{name:"",achieve:[],areas:[],custom:{},interestText:"",gantt:[]}}
+const ACH=["국제학술대회 발표","국내학술대회 발표","SCIE 논문 게재","KCI 논문 게재","학술대회 수상","공모전 참가·수상","특허 출원","연구과제 참여","대학원 진학 준비","영어 논문 읽기 습관"];
+function drawAch(){
+ $("achQuick").innerHTML=readOnly?"":ACH.map(t=>`<button type="button" class="chip" data-ach="${esc(t)}">${esc(t)}</button>`).join("");
+ $("achAdd").hidden=readOnly;
+ const A=S.achieve||[];
+ $("achList").innerHTML=A.length?A.map((a,i)=>`<li><b>${i+1}</b><input class="t" data-ai="${i}" data-af="t" aria-label="목표 ${i+1}"><input class="n" data-ai="${i}" data-af="n" placeholder="메모 (선택: 어느 학회, 몇 편 등)" aria-label="목표 ${i+1} 메모">${readOnly?"":`<button type="button" data-adel="${i}" aria-label="목표 ${i+1} 삭제">✕</button>`}</li>`).join(""):`<li style="display:block;color:var(--mut)">아직 적은 목표가 없습니다.</li>`;
+ $("achList").querySelectorAll("[data-ai]").forEach(el=>{el.value=A[el.dataset.ai][el.dataset.af]||"";el.disabled=readOnly});
+}
+function addAch(t){t=String(t||"").trim();if(!t||readOnly)return;S.achieve=S.achieve||[];S.achieve.push({t,n:""});drawAch();changed();
+ const l=$("achList").querySelector(`[data-ai="${S.achieve.length-1}"][data-af="n"]`);l&&l.focus()}
+$("achQuick").addEventListener("click",e=>{const c=e.target.closest("[data-ach]");if(c)addAch(c.dataset.ach)});
+$("achBtn").onclick=()=>{addAch($("achNew").value);$("achNew").value=""};
+$("achNew").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();addAch(e.target.value);e.target.value=""}});
+$("achList").addEventListener("input",e=>{const el=e.target;if(el.dataset.ai==null)return;S.achieve[el.dataset.ai][el.dataset.af]=el.value;changed()});
+$("achList").addEventListener("click",e=>{const d=e.target.closest("[data-adel]");if(d&&!readOnly){S.achieve.splice(+d.dataset.adel,1);drawAch();changed()}});
 // ---------- gantt ----------
 const W=MONTHS.flatMap(({y,m},mi)=>weeks(y,m).map(([a,b],wi)=>({a,b,mi,wi,m})));
 const NW=W.length,pc=i=>(i/NW*100)+"%";
@@ -333,7 +369,7 @@ $("form").addEventListener("click",e=>{if(readOnly)return;
  const c=e.target.closest(".chip");if(c){const a=S.areas=S.areas||[];const i=a.indexOf(c.dataset.v);i<0?a.push(c.dataset.v):a.splice(i,1);c.setAttribute("aria-pressed",i<0);changed()}});
 $("f_it").addEventListener("input",e=>{S.interestText=e.target.value;changed()});
 
-function render(){
+function render(){drawAch();
 [["f_it","interestText"]].forEach(([id,k])=>{const el=$(id);if(document.activeElement!==el)el.value=S[k]||"";el.disabled=readOnly});
  renderChips();drawGantt();$("copy").hidden=false;
 }
@@ -344,7 +380,8 @@ $("copy").onclick=async()=>{const t=asText(S);const b=$("copyBox");b.value=t;
  try{await navigator.clipboard.writeText(t);toast("복사했습니다")}catch(e){b.style.display="block";b.focus();b.select();toast("아래 글을 선택해 복사하세요")}};
 function asText(s){const L=[`# ${s.name||"(이름)"} 연구계획 (2027년)`];
  if(s.areas?.length)L.push("관심 분야: "+s.areas.join(", "));if(s.interestText?.trim())L.push("관심 주제: "+s.interestText.trim());
- L.push("","## 목표");(s.gantt||[]).forEach(g=>{L.push(`- ${g.name||"(이름 없음)"}: ${rng(g)}`);if(g.note?.trim())L.push("  "+g.note.trim().replace(/\n/g,"\n  "))});
+ L.push("","## 2027년에 이루고 싶은 것");(s.achieve||[]).forEach((a,i)=>L.push(`${i+1}. ${a.t}${a.n?.trim()?" ("+a.n.trim()+")":""}`));
+ L.push("","## 일정");(s.gantt||[]).forEach(g=>{L.push(`- ${g.name||"(이름 없음)"}: ${rng(g)}`);if(g.note?.trim())L.push("  "+g.note.trim().replace(/\n/g,"\n  "))});
  L.push("","## 월별");MONTHS.forEach(({m},mi)=>{const a=(s.gantt||[]).filter(g=>g.s!=null&&W[g.s].mi<=mi&&W[g.e].mi>=mi).map(g=>g.name);if(a.length)L.push(`- ${m}월: ${a.join(", ")}`)});
  return L.join("\n")}
 
@@ -359,7 +396,7 @@ async function save(){
  catch(e){status("저장 실패: "+e.message+" (이 기기에는 임시 저장됨)")}
  saving=false;if(again){again=false;save()}}
 function showFb(text,at){const box=$("fbBox"),t=$("fbText");t.value=text||"";$("fbNote").textContent=at?"마지막 수정 "+new Date(at).toLocaleString("ko-KR"):"";box.hidden=!(isOwner&&readOnly)&&!text;t.disabled=!(isOwner&&readOnly)}
-function showEditor(on){$("gantt").hidden=!on;$("form").hidden=!on}
+function showEditor(on){$("ach").hidden=!on;$("gantt").hidden=!on;$("form").hidden=!on}
 async function start(name){
  NAME=name.replace(/\s+/g," ").trim();if(!NAME)return;readOnly=false;viewing=null;gsel=-1;ghist=[];
  $("login").hidden=true;$("who").hidden=false;$("whoName").textContent=NAME;$("pick").value="";$("pickDel").hidden=true;
