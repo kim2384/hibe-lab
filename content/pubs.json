@@ -1,6 +1,20 @@
 [
  {
   "cat": "sci",
+  "year": 2027,
+  "authors": "Yoon, D., Kang, K., Jang, H., Cho, H., & Kim, M.",
+  "title": "Image-based diagnosis of solar irradiance errors induced by the uniform albedo assumption in urban simulation",
+  "venue": "Sustainable Cities and Society, 154, 108213",
+  "doi": "10.1016/j.scs.2026.108213",
+  "summary": "This study examines when the common uniform albedo assumption of 0.2 can be relied on in urban solar irradiance simulation, by comparing it with a material-resolved synthetic district in Magok, Seoul at 21,621 rooftop and south-facing facade sensors. Using 180° fisheye images rendered at each sensor, a newly devised spatial albedo error (SAE) explained 83–97% of the variation in absolute annual error, whereas sky view factor mainly flagged obstructed views. Facade errors were large and dispersed while rooftop errors were small except on roofs overlooked by taller buildings, and annual reflected radiance maps explained outliers and the timing of hourly error peaks. A sensor-specific weighted-mean albedo reduced the facade RMSE from 65.8 kWh/m² (best district-wide constant) to 27.7 kWh/m².",
+  "corr": "Kim, M.",
+  "cover": "images/uploads/papers/1797469529764-rtsiat-1400.webp",
+  "pdf": "",
+  "oa": "",
+  "added": "2026-12-17"
+ },
+ {
+  "cat": "sci",
   "year": 2026,
   "authors": "Yun, J., Moon, J., Bae, K., Kim, J., Lee, H., Kim, H., Sung, J., & Kim, M.",
   "title": "AI-driven non-intrusive occupant monitoring for occupant-centric control: A multi-domain review of thermal, air, and visual environments",
