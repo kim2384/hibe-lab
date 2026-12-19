@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "source": "Google Scholar (via SerpApi)",
-  "total": 422,
+  "total": 425,
   "h_index": 7,
   "i10_index": 5,
   "articles": [
@@ -57,7 +57,13 @@
       "title": "AI-Driven Non-Intrusive Occupant Monitoring for Occupant-Centric Control: A Multi-Domain Review of Thermal, Air, and Visual Environments",
       "key": "aidrivennonintrusiveoccupantmonitoringforoccupantcentriccontrolamultidomainreviewofthermalairandvisualenvironments",
       "year": "2026",
-      "cites": 4
+      "cites": 5
+    },
+    {
+      "title": "Sensitivity Analysis of Albedo Assumptions in Urban-Scale Solar Irradiance Simulations",
+      "key": "sensitivityanalysisofalbedoassumptionsinurbanscalesolarirradiancesimulations",
+      "year": "2025",
+      "cites": 2
     },
     {
       "title": "New low-cost sensing network for indoor environmental monitoring and control in buildings",
@@ -66,8 +72,8 @@
       "cites": 2
     },
     {
-      "title": "Sensitivity Analysis of Albedo Assumptions in Urban-Scale Solar Irradiance Simulations",
-      "key": "sensitivityanalysisofalbedoassumptionsinurbanscalesolarirradiancesimulations",
+      "title": "Sensitivity analysis of albedo input settings for vertical facades in community-scale solar irradiance simulation",
+      "key": "sensitivityanalysisofalbedoinputsettingsforverticalfacadesincommunityscalesolarirradiancesimulation",
       "year": "2025",
       "cites": 1
     },
@@ -76,12 +82,6 @@
       "key": "developmentofmobileapptoenablelocalupdateonmappingapiconstructionsitesmonitoringthroughdigitaltwin",
       "year": "2023",
       "cites": 1
-    },
-    {
-      "title": "Sensitivity analysis of albedo input settings for vertical facades in community-scale solar irradiance simulation",
-      "key": "sensitivityanalysisofalbedoinputsettingsforverticalfacadesincommunityscalesolarirradiancesimulation",
-      "year": "2025",
-      "cites": 0
     },
     {
       "title": "Luminance Monitoring and Daylighting Control in Buildings Using Low-Cost Cameras",
