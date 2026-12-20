@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "source": "Google Scholar (via SerpApi)",
-  "total": 425,
+  "total": 426,
   "h_index": 7,
   "i10_index": 5,
   "articles": [
@@ -27,7 +27,7 @@
       "title": "Semi-automated luminance map re-projection via high dynamic range imaging and indoor space 3-D reconstruction",
       "key": "semiautomatedluminancemapreprojectionviahighdynamicrangeimagingandindoorspace3dreconstruction",
       "year": "2021",
-      "cites": 28
+      "cites": 29
     },
     {
       "title": "An integrated method and web tool to assess visual environment in spaces with window shades",
