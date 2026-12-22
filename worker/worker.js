@@ -429,6 +429,13 @@ Apply the request. Return in "fields" only the fields you change, each with its 
         return json({ error: "알 수 없는 요청" }, 400, h);
       }
       // 학생: 이름만으로 불러오기·저장 (비밀번호 없음, 서로 고치지 않는다는 믿음으로 운영 — MK 결정 2026-12-16)
+      // 학생: 이미 작성한 학생 이름 목록(내용 없이) — 이름을 골라 이어 쓰기 (MK 요청 2026-12-22)
+      if (act === "names") {
+        const g = b.kind === "grad";
+        const r = await env.DB.prepare("SELECT name, updated FROM plans ORDER BY name").all();
+        const list = (r.results || []).filter((x) => String(x.name).startsWith("grad|") === g).map((x) => ({ name: g ? String(x.name).slice(5) : x.name, updated: x.updated || 0 }));
+        return json({ list }, 200, h);
+      }
       if (!name) return json({ error: "이름을 입력해 주세요." }, 400, h);
       if (act === "save") {
         const data = JSON.stringify(b.plan || {}), now = Date.now();

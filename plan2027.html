@@ -148,6 +148,9 @@ footer{color:var(--mut);font-size:14px}
 .vt button[aria-selected=true],.vt button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .newg{display:flex;gap:8px;flex:1 1 320px;max-width:520px}
 .newg input{flex:1}
+.nlist{margin-top:16px}.nlist h3{font-size:15px;font-weight:500;margin:0 0 8px}.nlist .chips{display:flex;flex-wrap:wrap;gap:8px}
+.nlist .chip small{display:inline;margin-left:6px}
+.saveb{display:inline-flex;align-items:center;gap:8px;margin-left:6px}
 .cal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
 .cm{background:#fff;border-radius:14px;padding:14px}
 .cm h3{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:20px}
@@ -216,8 +219,9 @@ footer{color:var(--mut);font-size:14px}
    <span class="note" id="pickNote"></span>
   </div>
   <form class="nmrow" id="login"><label for="f_name">이름</label><div class="newg"><input id="f_name" autocomplete="name" placeholder="이름을 적고 시작" required><button type="submit">시작</button></div>
-   <p class="note" style="margin-top:6px">이름만으로 저장되고 다음에 같은 이름을 넣으면 이어서 씁니다. 같은 이름의 학생이 있으면 이름 뒤에 학번 끝자리를 붙여 주세요.</p></form>
-  <p class="nmrow" id="who" hidden><b id="whoName" style="font-size:20px"></b> <span class="note">의 계획</span> <button type="button" class="ghost sm" id="logout">다른 이름으로</button><button type="button" class="ghost sm" id="backPI" hidden>← P.I. 목록</button></p>
+   <p class="note" style="margin-top:6px">이름만으로 저장되고 다음에 같은 이름을 넣으면 이어서 씁니다. 같은 이름의 학생이 있으면 이름 뒤에 학번 끝자리를 붙여 주세요.</p>
+   <div class="nlist" id="nameList" hidden><h3>이미 작성한 학생이면 내 이름을 누르세요</h3><div class="chips" id="nameChips"></div></div></form>
+  <p class="nmrow" id="who" hidden><b id="whoName" style="font-size:20px"></b> <span class="note">의 계획</span> <button type="button" class="ghost sm" id="logout">다른 이름으로</button><button type="button" class="ghost sm" id="backPI" hidden>← P.I. 목록</button><span class="saveb"><button type="button" class="sm" id="saveNow">저장</button><span class="note" id="st2"></span></span></p>
  <div class="fb" id="fbBox" hidden>
   <h3>교수님 의견</h3>
   <textarea id="fbText" placeholder="학생 계획에 대한 의견을 적으면 학생 화면에 보입니다."></textarea>
@@ -454,7 +458,7 @@ function render(){drawAch();drawTopics();$("topicSec").hidden=!gradView||$("ach"
 [["f_it","interestText"]].forEach(([id,k])=>{const el=$(id);if(document.activeElement!==el)el.value=S[k]||"";el.disabled=readOnly});
  renderChips();drawGantt();$("copy").hidden=false;
 }
-function status(t){$("st").textContent=t}
+function status(t){$("st").textContent=t;$("st2").textContent=t}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
 function changed(){if(readOnly)return;status("저장 대기…");clearTimeout(timer);timer=setTimeout(save,1000);try{localStorage.setItem("hibe-plan-draft",JSON.stringify(S))}catch(e){}}
 $("copy").onclick=async()=>{const t=asText(S);const b=$("copyBox");b.value=t;
@@ -489,8 +493,20 @@ async function start(name){
   status(j.isNew?"새 계획입니다. 목표를 추가하면 자동 저장됩니다":"저장된 계획을 불러왔습니다")}
  catch(e){status("불러오지 못했습니다: "+e.message)}}
 $("login").addEventListener("submit",e=>{e.preventDefault();start($("f_name").value)});
-$("logout").onclick=()=>{$("fbBox").hidden=true;NAME="";loaded=false;try{localStorage.removeItem((GRAD?"hibe-gplan-name":"hibe-plan-name"))}catch(e){}$("who").hidden=true;$("login").hidden=false;$("f_name").value="";showEditor(false);$("f_name").focus()};
-// changed(): 자동 저장(1초 뒤)
+$("logout").onclick=()=>{$("fbBox").hidden=true;NAME="";loaded=false;try{localStorage.removeItem((GRAD?"hibe-gplan-name":"hibe-plan-name"))}catch(e){}$("who").hidden=true;$("login").hidden=false;loadNames();$("f_name").value="";showEditor(false);$("f_name").focus()};
+// changed(): 자동 저장(1초 뒤). 저장 버튼·Ctrl+S로 바로 저장
+async function saveNow(){if(readOnly||!loaded){toast("먼저 이름을 고르거나 입력해 주세요");return}clearTimeout(timer);await save();toast($("st").textContent.startsWith("저장됨")?"저장했습니다":$("st").textContent)}
+$("saveNow").onclick=saveNow;
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"&&!$("who").hidden){e.preventDefault();saveNow()}});
+// 이미 작성한 학생 이름 목록(내용 없이): 골라서 이어 쓰기
+let namesSeq=0;
+async function loadNames(){const box=$("nameList"),c=$("nameChips"),my=++namesSeq;
+ try{const j=await call({act:"names",kind:GRAD?"grad":"ug"});if(my!==namesSeq)return;c.innerHTML="";
+  (j.list||[]).forEach(r=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=r.name;
+   if(r.updated){const sm=document.createElement("small");sm.textContent=new Date(r.updated).toLocaleDateString("ko-KR",{month:"numeric",day:"numeric"});b.appendChild(sm)}
+   b.onclick=()=>start(r.name);c.appendChild(b)});
+  box.hidden=!(j.list||[]).length}
+ catch(e){if(my===namesSeq)box.hidden=true}}
 // 교수(홈페이지 관리자 로그인 토큰)가 열면 학생 목록
 let fbTimer=null;
 $("fbText").addEventListener("input",()=>{if(!isOwner||!viewing)return;clearTimeout(fbTimer);fbTimer=setTimeout(async()=>{
@@ -561,7 +577,7 @@ $("admLogin").onclick=()=>{const w=window.open(`${GH_AUTH}/auth?origin=${encodeU
 window.addEventListener("message",e=>{if(e.origin!==new URL(GH_AUTH).origin||!e.data?.hibeGithubToken)return;TOK=e.data.hibeGithubToken;try{sessionStorage.setItem("hibeGh",TOK)}catch(x){}ownerList().then(()=>toast(isOwner?"P.I. 로그인됨":"P.I. 계정이 아닙니다"))});
 let delArm=0;
 $("pickDel").onclick=async()=>{if(!viewing)return;if(Date.now()-delArm>3000){delArm=Date.now();toast("한 번 더 누르면 "+viewing+"의 계획이 삭제됩니다");return}
- try{await call({act:"adminDelete",name:viewing});toast("삭제했습니다");viewing=null;showEditor(false);$("who").hidden=true;$("login").hidden=false;ownerList()}catch(e){toast("삭제 실패: "+e.message)}};
+ try{await call({act:"adminDelete",name:viewing});toast("삭제했습니다");viewing=null;showEditor(false);$("who").hidden=true;$("login").hidden=false;loadNames();ownerList()}catch(e){toast("삭제 실패: "+e.message)}};
 
 try{const v=localStorage.getItem("hibe-plan-view");if(v==="c")setView("c")}catch(e){}
 function setTab(g){const fromPI=!$("allView").hidden;if(g===GRAD&&!viewing&&!fromPI)return;$("allView").hidden=true;$("lead").hidden=false;$("tabP").setAttribute("aria-selected",false);$("backPI").hidden=true;$("logout").hidden=false;
@@ -569,14 +585,14 @@ function setTab(g){const fromPI=!$("allView").hidden;if(g===GRAD&&!viewing&&!fro
  GRAD=g;try{history.replaceState(null,"",g?"?t=grad":location.pathname)}catch(e){}
  readOnly=false;viewing=null;$("pick").value="";$("fbBox").hidden=true;applyMode(g);
  let n="";try{n=localStorage.getItem(g?"hibe-gplan-name":"hibe-plan-name")||""}catch(e){}
- n=n||NAME;if(n)start(n);else{NAME="";loaded=false;showEditor(false);$("who").hidden=true;$("login").hidden=false}}
+ n=n||NAME;if(n)start(n);else{NAME="";loaded=false;showEditor(false);$("who").hidden=true;$("login").hidden=false;loadNames()}}
 $("tabU").onclick=()=>setTab(false);$("tabG").onclick=()=>setTab(true);
 applyMode(GRAD);
 try{TOK=sessionStorage.getItem("hibeGh")}catch(e){}
 if(!TOK)try{TOK=window.opener&&window.opener.GH_TOKEN}catch(e){}
 if(TOK)ownerList();
 let saved="";try{saved=localStorage.getItem((GRAD?"hibe-gplan-name":"hibe-plan-name"))||""}catch(e){}
-if(saved)start(saved);
+if(saved)start(saved);else loadNames();
 }
 </script>
 </body>
