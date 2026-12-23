@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "source": "Google Scholar (via SerpApi)",
-  "total": 427,
+  "total": 429,
   "h_index": 7,
   "i10_index": 5,
   "articles": [
@@ -9,7 +9,7 @@
       "title": "The effect of lighting environment on task performance in buildings–A review",
       "key": "theeffectoflightingenvironmentontaskperformanceinbuildingsareview",
       "year": "2020",
-      "cites": 252
+      "cites": 253
     },
     {
       "title": "Real-time daylight glare control using a low-cost, window-mounted HDRI sensor",
@@ -60,6 +60,12 @@
       "cites": 5
     },
     {
+      "title": "Sensitivity analysis of albedo input settings for vertical facades in community-scale solar irradiance simulation",
+      "key": "sensitivityanalysisofalbedoinputsettingsforverticalfacadesincommunityscalesolarirradiancesimulation",
+      "year": "2025",
+      "cites": 2
+    },
+    {
       "title": "Sensitivity Analysis of Albedo Assumptions in Urban-Scale Solar Irradiance Simulations",
       "key": "sensitivityanalysisofalbedoassumptionsinurbanscalesolarirradiancesimulations",
       "year": "2025",
@@ -70,12 +76,6 @@
       "key": "newlowcostsensingnetworkforindoorenvironmentalmonitoringandcontrolinbuildings",
       "year": "2023",
       "cites": 2
-    },
-    {
-      "title": "Sensitivity analysis of albedo input settings for vertical facades in community-scale solar irradiance simulation",
-      "key": "sensitivityanalysisofalbedoinputsettingsforverticalfacadesincommunityscalesolarirradiancesimulation",
-      "year": "2025",
-      "cites": 1
     },
     {
       "title": "Development of mobile app to enable local update on mapping API: Construction sites monitoring through digital twin",
