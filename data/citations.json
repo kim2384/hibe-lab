@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "source": "Google Scholar (via SerpApi)",
   "total": 429,
   "h_index": 7,
@@ -84,9 +84,33 @@
       "cites": 1
     },
     {
+      "title": "Image-based diagnosis of solar irradiance errors induced by the uniform albedo assumption in urban simulation",
+      "key": "imagebaseddiagnosisofsolarirradianceerrorsinducedbytheuniformalbedoassumptioninurbansimulation",
+      "year": "2026",
+      "cites": 0
+    },
+    {
+      "title": "A Physics-Structured Surrogate Model for Hourly Solar Irradiance on Urban Building Surfaces",
+      "key": "aphysicsstructuredsurrogatemodelforhourlysolarirradianceonurbanbuildingsurfaces",
+      "year": "2026",
+      "cites": 0
+    },
+    {
+      "title": "Eye-Level Vertical Illuminance as an Indicator for Integrated Assessment of Glare and Circadian Lighting in Sidelit Open-Plan Offices",
+      "key": "eyelevelverticalilluminanceasanindicatorforintegratedassessmentofglareandcircadianlightinginsidelitopenplanoffices",
+      "year": "2026",
+      "cites": 0
+    },
+    {
       "title": "Luminance Monitoring and Daylighting Control in Buildings Using Low-Cost Cameras",
       "key": "luminancemonitoringanddaylightingcontrolinbuildingsusinglowcostcameras",
       "year": "2021",
+      "cites": 0
+    },
+    {
+      "title": "Effects of Fisheye FOV and Resolution on Equivalent Albedo Approximation for Urban Facade Solar Irradiance Simulation",
+      "key": "effectsoffisheyefovandresolutiononequivalentalbedoapproximationforurbanfacadesolarirradiancesimulation",
+      "year": "",
       "cites": 0
     },
     {
