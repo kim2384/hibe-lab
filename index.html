@@ -626,6 +626,59 @@ body{font-size:14.5px;line-height:1.6}
 .post h3{font-size:10.5px;line-height:1.3}
 .post p,.post .sample,.post .del{display:none}
 }
+/* 스마트폰: 세로 여백을 줄여 촘촘하게 (2026-12-24). 데스크톱은 그대로 */
+@media (max-width:560px){
+header .wrap{padding-block:6px}
+section.page{padding-block:12px 24px}
+.page-title{margin-bottom:10px}
+footer .wrap{padding-block:12px;gap:4px 12px}
+.feed-end{padding:12px 0}
+/* 홈 */
+.hero{padding-top:8px}.news{padding-block:6px 20px}
+/* About */
+.about-page .ab-h,.ab-h{margin:16px 0 6px}.about-page .ab-h:first-of-type{margin-top:0}
+.about-page .tag{margin-bottom:6px}.ab-p{margin-bottom:8px;line-height:1.65}
+.areas-band{padding-bottom:0}.areas-band .area-card{padding:12px 14px}
+/* People: 탭 아래 바로 내용, P.I.는 사진 왼쪽·소개 오른쪽 */
+.tabs{margin:-6px 0 14px}.tabs a{padding:7px 18px}
+.pi-head{grid-template-columns:auto minmax(0,1fr);gap:14px;margin-bottom:18px}
+.pi-head p{margin:0 0 6px;line-height:1.45}.pi-head .pi-role{margin:2px 0 6px}
+.contact{gap:2px 10px!important;font-size:13px}
+.cv-grid{gap:18px}.cv-grid h3{margin-bottom:8px;padding-bottom:4px}
+.tl{gap:6px}.plain{gap:2px}
+.group-title{margin:20px 0 8px}.tabs+.group-title{margin-top:0}
+.members{gap:8px}.member{padding:10px}
+.member .avatar{margin-bottom:6px}.member ul.m-ints{margin-top:5px;gap:2px}.member .m-links{padding-top:8px}
+/* Projects: 보기 탭과 과제 필터를 한 줄에 */
+.proj-page{display:flex;flex-wrap:wrap;align-items:stretch}
+.proj-page>*{flex:0 0 100%;min-width:0}
+.proj-page .proj-head{display:contents}
+.proj-page .page-title{flex:0 0 100%;margin-bottom:6px}
+.proj-page .pstats{flex:0 0 100%;gap:8px 28px;margin-bottom:6px}.ps{gap:2px}
+.proj-page .proj-tabbar{order:1;flex:1 0 auto;margin:0 0 12px}
+.proj-page .proj-side{order:2;flex:0 0 auto;align-items:center;border-bottom:1px solid var(--line);margin:0 0 12px}
+.proj-page #carView,.proj-page .proj-list{order:3}
+.proj-page .tabs button{padding:8px 12px}
+.proj-page .seg{gap:4px;flex-wrap:nowrap}.proj-page .seg button{font-size:12px;padding:5px 10px;white-space:nowrap}
+.track{padding-block:0}.slide .cap{padding:12px 14px 4px}
+.car-nav{margin-top:10px}.proj-list{gap:8px}.proj-row{padding:10px}
+/* Publications */
+.pub-tools input{padding-block:7px}.pub-ctl{gap:8px 4px;margin-bottom:8px}
+.legend{font-size:13px;margin:0;min-height:0}
+.pub-group h3{margin:14px 0 6px}.pgal{margin-top:0}
+.pub{padding:10px 0;gap:2px 12px;line-height:1.45}.pub .open{margin-top:2px}
+/* Awards·Activities: 제목과 필터를 한 줄에 */
+.aw-head{margin-bottom:10px}
+.yr-pick select{padding-block:5px}
+.act-page{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.act-page>*{grid-column:1/-1}
+.act-page>.page-title{grid-column:1;margin:0 0 10px}.act-page>.act-bar{grid-column:2;margin:0 0 10px}
+/* Join us */
+.lead{margin:0 0 12px;line-height:1.55}
+.join-grid{gap:12px;margin:12px 0 16px}.join-card{padding:0}.join-card h3{margin-bottom:5px}.join-card ul{gap:3px}
+.apply{padding:16px;gap:8px}.apply-form{margin-top:14px;padding:14px 15px;gap:10px}
+.loc{margin-top:14px}
+}
 </style>
 </head>
 <body>
@@ -911,7 +964,7 @@ const views = {
   },
   projects(){
     const info=i=>SITE.projectInfo?.[i];
-    return `<section class="page wrap"><div class="proj-head">${head("","Projects")}${projStats()}<div class="proj-side"><div class="seg" id="projFilter">${[["on","Ongoing","수행 중"],["done","Completed","완료"],["all","All","전체"]].map(([k,en,kr])=>`<button type="button" data-f="${k}" aria-pressed="${PROJFILTER===k}">${T(en,kr)}</button>`).join("")}</div></div></div>
+    return `<section class="page wrap proj-page"><div class="proj-head">${head("","Projects")}${projStats()}<div class="proj-side"><div class="seg" id="projFilter">${[["on","Ongoing","수행 중"],["done","Completed","완료"],["all","All","전체"]].map(([k,en,kr])=>`<button type="button" data-f="${k}" aria-pressed="${PROJFILTER===k}">${T(en,kr)}</button>`).join("")}</div></div></div>
       <div class="proj-tabbar"><div class="tabs proj-tabs" role="tablist">${[["car","Carousel","카로셀"],["list","List","목록"]].map(([k,en,kr])=>`<button type="button" role="tab" data-v="${k}" aria-selected="${PROJVIEW===k}">${T(en,kr)}</button>`).join("")}</div></div>
       <div id="carView"${PROJVIEW==="list"?" hidden":""}><div class="car-wrap"><button class="car-arrow l" id="prev" aria-label="${T("Previous","이전 과제")}">‹</button><button class="car-arrow r" id="next" aria-label="${T("Next","다음 과제")}">›</button>
       <div class="track" id="track">${pList().map(([t,i])=>`<article class="slide" data-i="${i}" role="button" tabindex="-1" aria-label="${esc(t)}">${SITE.projectImgs?.[i]?`<div class="img has"><img src="${SITE.projectImgs[i]}" alt="" draggable="false"${i?' loading="lazy"':""}></div>`:`<div class="img"><span>${T("Project image (to be replaced)","과제 이미지 (원본으로 교체 예정)")}</span></div>`}
@@ -938,7 +991,7 @@ const views = {
       <div class="ig agal" id="igGrid"></div><div class="sentinel" id="awSentinel"></div><div class="feed-end" id="awEnd" hidden></div></section>`;
   },
   activities(){
-    return `<section class="page wrap">${head("","Activities")}
+    return `<section class="page wrap act-page">${head("","Activities")}
       <div class="act-bar"><div class="seg cyc" id="actSeg">${(()=>{ACTSHOW=actCats().filter(c=>OLD_POSTS.some(p=>p.cat===c.k)||c.s).some(c=>c.k===ACTFILTER)?ACTFILTER:"all";return "";})()}<button aria-pressed="${ACTSHOW==="all"}" data-c="all">${T("All","전체")}</button>${actCats().filter(c=>OLD_POSTS.some(p=>p.cat===c.k)||c.s).map(c=>`<button aria-pressed="${ACTSHOW===c.k}" data-c="${esc(c.k)}"><span class="l-full">${esc(T(c.en,c.ko))}</span><span class="l-short">${esc(actCatShort(c.k))}</span></button>`).join("")}</div>
         </div>
       <div class="feed" id="feed"></div><div class="sentinel" id="sentinel"></div><div class="feed-end" id="feedEnd" hidden></div></section>`;
