@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "source": "Google Scholar (via SerpApi)",
   "total": 429,
   "h_index": 7,
@@ -105,6 +105,12 @@
       "title": "Luminance Monitoring and Daylighting Control in Buildings Using Low-Cost Cameras",
       "key": "luminancemonitoringanddaylightingcontrolinbuildingsusinglowcostcameras",
       "year": "2021",
+      "cites": 0
+    },
+    {
+      "title": "Systematic Quantification of Occupant Visual Field Errors in Image-Based Daylight Simulation",
+      "key": "systematicquantificationofoccupantvisualfielderrorsinimagebaseddaylightsimulation",
+      "year": "",
       "cites": 0
     },
     {
