@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "source": "Google Scholar (via SerpApi)",
   "total": 429,
   "h_index": 7,
@@ -105,6 +105,12 @@
       "title": "Luminance Monitoring and Daylighting Control in Buildings Using Low-Cost Cameras",
       "key": "luminancemonitoringanddaylightingcontrolinbuildingsusinglowcostcameras",
       "year": "2021",
+      "cites": 0
+    },
+    {
+      "title": "A Generative Augmentation Framework for 3D Urban Digital Twins Leveraging Conditional Diffusion Model",
+      "key": "agenerativeaugmentationframeworkfor3durbandigitaltwinsleveragingconditionaldiffusionmodel",
+      "year": "",
       "cites": 0
     },
     {
